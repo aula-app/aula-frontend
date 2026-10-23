@@ -91,6 +91,9 @@ export const TEST_IDS = {
   ARCHIVE_CANCEL: 'archive-cancel',
   RESTORE_MESSAGE_BUTTON: 'restore-message-button',
 
+  // Updates (Updates view)
+  UPDATE_TYPE_FILTER: 'update-type-filter',
+
   // Toast notifications (Toast)
   TOAST_ERROR: 'toast-error',
   TOAST_SUCCESS: 'toast-success',
