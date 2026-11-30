@@ -23,7 +23,7 @@
     "dev": "vite",
     "dev:local": "vite --config vite.config.local.mts",
     "check-type": "tsc --noEmit",
-  "lint": "eslint --quiet .",
+    "lint": "eslint --quiet .",
     "build": "tsc && NODE_OPTIONS=--max-old-space-size=3072 vite build",
     "build-app": "tsc && vite build --mode app",
     "build-single": "vite build --mode single",
