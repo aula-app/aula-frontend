@@ -20,24 +20,24 @@ const VoteResults = ({ results, users = 0, className }: VoteResultsProps) => {
   const { t } = useTranslation();
 
   if (!results) return null;
-  const { counts, total, voters } = results;
+  const { tally, totalVotesCount, votersCount } = results;
 
-  // Votes carry a weight, so their sum can outrun the head count. Widening the scale keeps the
-  // segments inside the track and the non-voter share at zero rather than negative.
-  const eligible = Math.max(voters || Number(users) || 0, total);
-  if (eligible <= 0) return null;
+  const electorate = votersCount || users;
+  // Weighted votes can add up to more than the electorate; the track then stretches to fit them.
+  const eligible = Math.max(electorate, totalVotesCount);
+  if (eligible === 0) return null;
 
   const segments: { tone: Tone; icon: ICON_TYPE; count: number; name: string }[] = [
-    { tone: 'success', icon: 'for', count: counts.for, name: t('votes.for') },
-    { tone: 'warning', icon: 'neutral', count: counts.neutral, name: t('votes.neutral') },
-    { tone: 'error', icon: 'against', count: counts.against, name: t('votes.against') },
-    { tone: 'neutral', icon: 'clock', count: eligible - total, name: t('v2.scopes.ideas.stats.notVoted') },
+    { tone: 'success', icon: 'for', count: tally.for, name: t('votes.for') },
+    { tone: 'warning', icon: 'neutral', count: tally.neutral, name: t('votes.neutral') },
+    { tone: 'error', icon: 'against', count: tally.against, name: t('votes.against') },
+    { tone: 'neutral', icon: 'clock', count: eligible - totalVotesCount, name: t('v2.scopes.ideas.stats.notVoted') },
   ];
 
   return (
     <div
       role="group"
-      aria-label={t('v2.scopes.ideas.stats.voteTurnout', { num: total, total: eligible })}
+      aria-label={t('v2.scopes.ideas.stats.voteTurnout', { num: totalVotesCount, total: eligible })}
       data-testid={TEST_IDS.VOTE_RESULTS}
       className={twMerge('flex overflow-hidden', className)}
     >

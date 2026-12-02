@@ -4,11 +4,11 @@ import { useEffect, useState } from 'react';
 
 export interface VoteResultsState {
   /** Weighted votes cast, per option. */
-  counts: Record<(typeof votingOptions)[number], number>;
+  tally: Record<(typeof votingOptions)[number], number>;
   /** Total weight cast. */
-  total: number;
+  totalVotesCount: number;
   /** Eligible voters, as the endpoint counts them: room members plus the roles that vote everywhere. */
-  voters: number;
+  votersCount: number;
 }
 
 /** The vote distribution on an idea, or null until the counts are in. */
@@ -24,13 +24,13 @@ export const useVoteResults = (idea_id: string, enabled = true): VoteResultsStat
       if (!active) return;
       // An idea nobody voted on comes back with no data at all, which is itself a result: all zeros.
       setResults({
-        counts: {
+        tally: {
           against: Number(data?.votes_negative) || 0,
           neutral: Number(data?.votes_neutral) || 0,
           for: Number(data?.votes_positive) || 0,
         },
-        total: Number(data?.total_votes) || 0,
-        voters: Number(data?.voters_count) || 0,
+        totalVotesCount: Number(data?.total_votes) || 0,
+        votersCount: Number(data?.voters_count) || 0,
       });
     });
 

@@ -6,9 +6,9 @@ import { VoteResultsState } from './useVoteResults';
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 
 const results = (overrides: Partial<VoteResultsState> = {}): VoteResultsState => ({
-  counts: { against: 1, neutral: 2, for: 3 },
-  total: 6,
-  voters: 12,
+  tally: { against: 1, neutral: 2, for: 3 },
+  totalVotesCount: 6,
+  votersCount: 12,
   ...overrides,
 });
 
@@ -43,12 +43,12 @@ describe('VoteResults', () => {
   });
 
   it('falls back to the room count when the stats carry no electorate', () => {
-    const { container } = render(<VoteResults results={results({ voters: 0 })} users={12} />);
+    const { container } = render(<VoteResults results={results({ votersCount: 0 })} users={12} />);
     expect((segments(container)[3] as HTMLElement).style.width).toBe('50%');
   });
 
   it('drops an option nobody chose rather than drawing an empty slice of it', () => {
-    const { container } = render(<VoteResults results={results({ counts: { against: 0, neutral: 2, for: 3 } })} />);
+    const { container } = render(<VoteResults results={results({ tally: { against: 0, neutral: 2, for: 3 } })} />);
     expect(segments(container).map((span) => span.className.match(/bg-[a-z]+/)?.[0])).toEqual([
       'bg-success',
       'bg-warning',
@@ -57,7 +57,7 @@ describe('VoteResults', () => {
   });
 
   it('leaves out the non-voters when weighted votes outrun the roll', () => {
-    const { container } = render(<VoteResults results={results({ total: 20, voters: 12 })} />);
+    const { container } = render(<VoteResults results={results({ totalVotesCount: 20, votersCount: 12 })} />);
     expect(segments(container)).toHaveLength(3);
   });
 
@@ -67,7 +67,7 @@ describe('VoteResults', () => {
   });
 
   it('draws nothing when nobody was eligible to vote', () => {
-    const { container } = render(<VoteResults results={results({ total: 0, voters: 0 })} />);
+    const { container } = render(<VoteResults results={results({ totalVotesCount: 0, votersCount: 0 })} />);
     expect(container.firstChild).toBeNull();
   });
 });
