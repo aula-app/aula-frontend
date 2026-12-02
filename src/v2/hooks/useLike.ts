@@ -44,7 +44,7 @@ export const useLike = ({ id, sumLikes, getStatus, add, remove }: UseLikeOptions
     };
   }, [id]);
 
-  const count = sumLikes + Number(liked) - Number(initial);
+  const count = liked === initial ? sumLikes : sumLikes + (liked ? 1 : -1);
 
   const toggle = async () => {
     if (pending) return;
