@@ -134,7 +134,7 @@ const Comments: React.FC<CommentsProps> = ({ idea_id, phase }) => {
         />
       )}
 
-      {!isLoading && !error && comments.length === 0 && (
+      {canAddComments && !isLoading && !error && comments.length === 0 && (
         <FeedbackState
           image="/img/Paula_schlafend.svg"
           alt={t('v2.alt.sleeping')}

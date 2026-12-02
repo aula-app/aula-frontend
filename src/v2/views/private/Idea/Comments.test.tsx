@@ -71,4 +71,12 @@ describe('Comments', () => {
     await waitFor(() => expect(queryByTestId('idea-comments-empty-state')).toBeTruthy());
     expect(queryByTestId('comment-bubble')).toBeNull();
   });
+
+  it('drops the empty state once commenting has closed', async () => {
+    commentsState = { comments: [], isLoading: false, error: null };
+    const { queryByTestId } = renderAt('20');
+
+    await waitFor(() => expect(queryByTestId(TEST_IDS.ADD_COMMENT_BUTTON)).toBeNull());
+    expect(queryByTestId('idea-comments-empty-state')).toBeNull();
+  });
 });
