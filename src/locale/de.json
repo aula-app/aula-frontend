@@ -185,7 +185,6 @@
         },
         "types": {
           "label": "Typ",
-          "selected": "Ausgewählte Typen",
           "votes": "Stimmen",
           "comments": "Kommentare"
         }
