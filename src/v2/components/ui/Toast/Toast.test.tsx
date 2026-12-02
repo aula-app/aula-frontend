@@ -2,6 +2,7 @@ import { AppStore, useAppStore } from '@/store';
 import { ToastMessage } from '@/store/AppStore';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useEffect } from 'react';
 import { MemoryRouter, NavigateFunction, useNavigate } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import Toast from './Toast';
@@ -12,7 +13,10 @@ vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => k
 let navigate: NavigateFunction;
 
 const Navigator = () => {
-  navigate = useNavigate();
+  const routerNavigate = useNavigate();
+  useEffect(() => {
+    navigate = routerNavigate;
+  }, [routerNavigate]);
   return null;
 };
 
