@@ -142,6 +142,7 @@ export const ICONS = {
   strikethrough: HiStrikethrough,
   undo: HiArrowUturnLeft,
   unarchive: LuArchiveRestore,
+  updates: HiOutlineBell,
   user: HiOutlineUser,
   users: HiOutlineUserGroup,
   voting: VotingIcon,
