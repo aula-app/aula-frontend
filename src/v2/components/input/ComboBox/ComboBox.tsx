@@ -95,6 +95,7 @@ const ComboBox = ({
           >
             <TagList
               items={selectedItems.filter((item): item is SelectOption => item != null)}
+              dependencies={[isDisabled]}
               data-testid={dataTestId ? `${dataTestId}-tags` : undefined}
               className="flex flex-wrap gap-1 empty:hidden"
             >
