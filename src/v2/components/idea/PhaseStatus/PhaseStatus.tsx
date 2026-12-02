@@ -5,19 +5,14 @@ import { PhaseStatus as PhaseStatusType } from './getPhaseStatus';
 
 interface PhaseStatusProps {
   status: PhaseStatusType;
-  /** Icon only; still labelled for screen readers. */
-  iconOnly?: boolean;
   className?: string;
 }
 
-const PhaseStatus = ({ status, iconOnly = false, className }: PhaseStatusProps) => {
+const PhaseStatus = ({ status, className }: PhaseStatusProps) => {
   const { t } = useTranslation();
-  const label = t(status.label);
 
   return (
     <span
-      role={iconOnly ? 'img' : undefined}
-      aria-label={iconOnly ? label : undefined}
       className={twMerge(
         'inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-2xl rounded-b-none p-1 px-3',
         'text-xs font-medium',
@@ -25,8 +20,8 @@ const PhaseStatus = ({ status, iconOnly = false, className }: PhaseStatusProps) 
         className
       )}
     >
-      <Icon type={status.icon} className={iconOnly ? undefined : '-mx-1'} aria-hidden="true" />
-      {!iconOnly && <span className="ml-1">{label}</span>}
+      <Icon type={status.icon} className="-mx-1" aria-hidden="true" />
+      <span className="ml-1">{t(status.label)}</span>
     </span>
   );
 };

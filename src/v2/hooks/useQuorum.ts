@@ -1,15 +1,14 @@
 import { getQuorum } from '@/services/vote';
+import { RoomPhases } from '@/types/SettingsTypes';
+import { PHASE, POST_APPROVAL_PHASES } from '@/utils';
 import { useEffect, useState } from 'react';
 
-const APPROVAL = 20;
-const VOTING = 30;
-
 /** Percentage; 0 means none. */
-export const useQuorum = (phase: string | undefined): number => {
+export const useQuorum = (phase?: `${RoomPhases}`): number => {
   const [quorum, setQuorum] = useState(0);
 
   useEffect(() => {
-    if (Number(phase) === APPROVAL) {
+    if (phase === PHASE.approval) {
       setQuorum(0);
       return;
     }
@@ -17,7 +16,8 @@ export const useQuorum = (phase: string | undefined): number => {
     let active = true;
     getQuorum().then((response) => {
       if (!active || !response.data) return;
-      const configured = Number(phase) >= VOTING ? response.data.quorum_votes : response.data.quorum_wild_ideas;
+      const configured =
+        !!phase && POST_APPROVAL_PHASES.includes(phase) ? response.data.quorum_votes : response.data.quorum_wild_ideas;
       setQuorum(Number(configured) || 0);
     });
     return () => {

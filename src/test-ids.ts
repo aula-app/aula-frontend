@@ -19,8 +19,9 @@ export const TEST_IDS = {
   SEARCH_BUTTON: 'search-button',
   SORT_SELECT: 'sort-select',
   SORT_BUTTON: 'sort-button',
-  SORT_DIRECTION_BUTTON: 'sort-direction-button',
+  SORT_DIRECTION_BUTTON: 'sort-select-direction',
   SCOPE_CONTROLS: 'scope-controls',
+  SCOPE_TITLE: 'scope-title',
 
   // Filtering (FilterBar)
   FILTER_TOGGLE_BUTTON: 'filter-toggle-button',
@@ -31,6 +32,14 @@ export const TEST_IDS = {
 
   // Dialogs / confirmations (ConfirmDialog, DataDelete)
   CONFIRM_BUTTON: 'confirm-button',
+  APPROVE_BUTTON: 'approve-button',
+  REJECT_BUTTON: 'reject-button',
+  ADVANCE_PHASE_BUTTON: 'advance-phase-button',
+  ADVANCE_PHASE_CONFIRM: 'advance-phase-confirm',
+  ADVANCE_PHASE_CANCEL: 'advance-phase-cancel',
+  VOTE_RESULTS: 'vote-results',
+  WINNER_BUTTON: 'winner-button',
+  NOT_WINNER_BUTTON: 'not-winner-button',
   CANCEL_BUTTON: 'cancel-button',
   DELETE_BUTTON: 'delete-button',
 
@@ -53,11 +62,37 @@ export const TEST_IDS = {
   DELETE_IDEA_CONFIRM: 'delete-idea-confirm',
   DELETE_IDEA_CANCEL: 'delete-idea-cancel',
 
+  // Comment actions (v2 Comment, Comments section)
+  ADD_COMMENT_BUTTON: 'add-comment-button',
+  COMMENT_FORM: 'comment-form',
+  COMMENT_FORM_SUBMIT: 'confirm-comment-button',
+  COMMENT_FORM_CANCEL: 'cancel-comment-button',
+  COMMENT_MORE_MENU: 'comment-more-options',
+  COMMENT_MORE_OPTIONS_PANEL: 'comment-more-options-panel',
+
   // Offline state (PublicOfflineView)
   SCHOOL_OFFLINE_VIEW: 'school-offline-view',
 
   // Reports (ReportCard)
   ARCHIVE_REPORT_BUTTON: 'archive-report-button',
+
+  // Data requests (RequestActions)
+  REJECT_REQUEST_BUTTON: 'cancel-request',
+  CONFIRM_REQUEST_BUTTON: 'confirm-request',
+  CONFIRM_REQUEST_DIALOG: 'confirm-request-dialog',
+  CONFIRM_REQUEST_CANCEL: 'cancel-request-action',
+  CONFIRM_REQUEST_ACTION: 'confirm-request-action',
+
+  // Messages (Messages view, MessageDetail)
+  MESSAGE_TYPE_FILTER: 'message-type-filter',
+  MESSAGE_STATUS_FILTER: 'message-status-filter',
+  ARCHIVE_MESSAGE_BUTTON: 'archive-message-button',
+  ARCHIVE_CONFIRM: 'archive-confirm',
+  ARCHIVE_CANCEL: 'archive-cancel',
+  RESTORE_MESSAGE_BUTTON: 'restore-message-button',
+
+  // Updates (Updates view)
+  UPDATE_TYPE_FILTER: 'update-type-filter',
 
   // Toast notifications (Toast)
   TOAST_ERROR: 'toast-error',

@@ -1,11 +1,9 @@
 import { IdeaType } from '@/types/Scopes';
-import { toVerdict } from '@/utils';
+import { RoomPhases } from '@/types/SettingsTypes';
+import { PHASE, POST_APPROVAL_PHASES, toVerdict } from '@/utils';
 
-const VOTING_PHASE = 30;
-const RESULTS_PHASE = 40;
+export const inTheRunning = (ideas: IdeaType[], phase: `${RoomPhases}`): IdeaType[] =>
+  POST_APPROVAL_PHASES.includes(phase) ? ideas.filter((idea) => idea.approved !== -1) : ideas;
 
-export const inTheRunning = (ideas: IdeaType[], phase: number): IdeaType[] =>
-  phase >= VOTING_PHASE ? ideas.filter((idea) => idea.approved !== -1) : ideas;
-
-export const countSettled = (ideas: IdeaType[], phase: number): number =>
-  ideas.filter((idea) => (phase === RESULTS_PHASE ? toVerdict(idea.is_winner) !== null : idea.approved !== 0)).length;
+export const countSettled = (ideas: IdeaType[], phase: `${RoomPhases}`): number =>
+  ideas.filter((idea) => (phase === PHASE.results ? toVerdict(idea.is_winner) !== null : idea.approved !== 0)).length;
