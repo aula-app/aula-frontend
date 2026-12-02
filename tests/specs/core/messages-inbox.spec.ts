@@ -75,11 +75,11 @@ test('Admin filters the inbox by type and archives from the card', async ({ newP
     await expect(RequestCards).toHaveCount(1);
   });
 
-  await test.step('Removing a type from the filter hides its messages', async () => {
+  await test.step('Unchecking a type hides its messages', async () => {
     await SearchField.fill('');
     await expect(RequestCards.first()).toBeVisible();
 
-    await adminPage.getByTestId(`${TEST_IDS.MESSAGE_TYPE_FILTER}-remove-requests`).click();
+    await adminPage.getByTestId(`${TEST_IDS.MESSAGE_TYPE_FILTER}-requests`).click();
 
     await expect(RequestCards).toHaveCount(0);
     await expect(BugCards.first()).toBeVisible();
@@ -99,6 +99,7 @@ test('Admin filters the inbox by type and archives from the card', async ({ newP
   await test.step('Admin archives the bug report from its card', async () => {
     await reporting.searchMessages(adminPage, bugReport);
     await BugCards.getByRole('button').click();
+    await adminPage.getByRole('alertdialog').getByTestId(TEST_IDS.ARCHIVE_CONFIRM).click();
 
     await reporting.expectNoMessages(adminPage);
   });

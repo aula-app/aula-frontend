@@ -49,16 +49,16 @@ const Dashboard = forwardRef<HTMLElement, DashboardProps>(({ open, onOpenChange 
           <ActivityLink
             to="/messages"
             icon="message"
-            label={t('ui.navigation.messages')}
+            label={t('ui.navigation.inbox')}
             count={messageCount}
-            badgeClass="bg-info text-info-fg"
+            badgeClass="bg-messages text-messages-fg"
           />
           <ActivityLink
             to="/updates"
             icon="bell"
             label={t('ui.navigation.updates')}
             count={updateCount}
-            badgeClass="bg-discussion text-discussion-fg"
+            badgeClass="bg-updates text-updates-fg"
           />
         </nav>
       </div>

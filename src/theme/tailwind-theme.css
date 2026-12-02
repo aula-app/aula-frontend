@@ -79,6 +79,13 @@
   --color-results-light: hsl(134, 72%, 91%);
   --color-results-fg: hsl(134, 55%, 27%);
 
+  /* --- Activity counters --- */
+  --color-messages: hsl(25, 20%, 74%);
+  --color-messages-fg: hsl(20, 40%, 15%);
+
+  --color-updates: hsl(325, 75%, 88%);
+  --color-updates-fg: hsl(325, 65%, 26%);
+
   /* --- Utility --- */
   --color-shadow: rgba(0, 0, 0, 0.05);
   --color-input-border: hsl(215, 15%, 72%);
@@ -153,6 +160,13 @@
   --color-results-active: hsl(134, 58%, 20%);
   --color-results-light: hsl(134, 32%, 24%);
   --color-results-fg: hsl(134, 60%, 66%);
+
+  /* --- Activity counters --- */
+  --color-messages: hsl(25, 22%, 26%);
+  --color-messages-fg: hsl(28, 40%, 88%);
+
+  --color-updates: hsl(325, 40%, 24%);
+  --color-updates-fg: hsl(325, 80%, 88%);
 
   /* --- Utility --- */
   --color-shadow: hsla(0, 0%, 100%, 10%);
@@ -235,6 +249,13 @@
   --color-results-active: var(--color-results-active);
   --color-results-light: var(--color-results-light);
   --color-results-fg: var(--color-results-fg);
+
+  /* --- Activity counters --- */
+  --color-messages: var(--color-messages);
+  --color-messages-fg: var(--color-messages-fg);
+
+  --color-updates: var(--color-updates);
+  --color-updates-fg: var(--color-updates-fg);
 
   /* --- Utility --- */
   --color-shadow: var(--color-shadow);
