@@ -11,27 +11,27 @@ export interface VoteResultsState {
   votersCount: number;
 }
 
+const NO_VOTES: VoteResultsState = { tally: { against: 0, neutral: 0, for: 0 }, totalVotesCount: 0, votersCount: 0 };
+
 /** The vote distribution on an idea, or null until the counts are in. */
 export const useVoteResults = (idea_id: string, enabled = true): VoteResultsState | null => {
-  const [results, setResults] = useState<VoteResultsState | null>(null);
+  const [fetched, setFetched] = useState<{ idea_id: string; results: VoteResultsState } | null>(null);
 
   useEffect(() => {
-    setResults(null);
     if (!enabled) return;
 
     let active = true;
     getVoteResults(idea_id).then(({ data }) => {
       if (!active) return;
-      // An idea nobody voted on comes back with no data at all, which is itself a result: all zeros.
-      setResults({
-        tally: {
-          against: Number(data?.votes_negative) || 0,
-          neutral: Number(data?.votes_neutral) || 0,
-          for: Number(data?.votes_positive) || 0,
-        },
-        totalVotesCount: Number(data?.total_votes) || 0,
-        votersCount: Number(data?.voters_count) || 0,
-      });
+      // An idea nobody voted on comes back with `data: false`, which is itself a result: all zeros.
+      const results = data
+        ? {
+            tally: { against: data.votes_negative, neutral: data.votes_neutral, for: data.votes_positive },
+            totalVotesCount: data.total_votes,
+            votersCount: data.voters_count,
+          }
+        : NO_VOTES;
+      setFetched({ idea_id, results });
     });
 
     return () => {
@@ -39,5 +39,5 @@ export const useVoteResults = (idea_id: string, enabled = true): VoteResultsStat
     };
   }, [idea_id, enabled]);
 
-  return results;
+  return enabled && fetched?.idea_id === idea_id ? fetched.results : null;
 };
