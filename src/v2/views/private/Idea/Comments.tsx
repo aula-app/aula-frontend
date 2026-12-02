@@ -1,7 +1,8 @@
 import { addComment } from '@/services/comments';
 import { TEST_IDS } from '@/test-ids';
 import { CommentType } from '@/types/Scopes';
-import { checkPermissions } from '@/utils';
+import { RoomPhases } from '@/types/SettingsTypes';
+import { checkPermissions, PRE_APPROVAL_PHASES } from '@/utils';
 import Fab from '@/v2/components/button/Fab/Fab';
 import Comment from '@/v2/components/comment/Comment';
 import SortSelect from '@/v2/components/input/SortSelect';
@@ -24,7 +25,7 @@ const commentsFilterConfig: ListFilterConfig<CommentType> = {
 interface CommentsProps {
   idea_id: string;
   /** Phase the idea sits in. Commenting closes once approval starts. */
-  phase: string;
+  phase: `${RoomPhases}`;
 }
 
 const Comments: React.FC<CommentsProps> = ({ idea_id, phase }) => {
@@ -43,7 +44,7 @@ const Comments: React.FC<CommentsProps> = ({ idea_id, phase }) => {
     setReversed,
   } = useListFilter(comments, commentsFilterConfig, `idea-comments-${idea_id}`);
 
-  const canAddComments = checkPermissions('comments', 'create') && Number(phase) < 20;
+  const canAddComments = checkPermissions('comments', 'create') && PRE_APPROVAL_PHASES.includes(phase);
   const addCommentLabel = t('v2.ui.actions.add', { var: t('v2.scopes.comments.singular') });
 
   const handleAddComment = async (data: any): Promise<boolean> => {

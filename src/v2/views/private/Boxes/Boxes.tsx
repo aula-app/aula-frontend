@@ -2,7 +2,7 @@ import { addBox } from '@/services/boxes';
 import { TEST_IDS } from '@/test-ids';
 import { BoxType } from '@/types/Scopes';
 import { RoomPhases } from '@/types/SettingsTypes';
-import { checkPermissions } from '@/utils';
+import { checkPermissions, PHASE } from '@/utils';
 import Fab from '@/v2/components/button/Fab/Fab';
 import SortSelect from '@/v2/components/input/SortSelect';
 import TextInput from '@/v2/components/input/TextInput';
@@ -32,7 +32,7 @@ const boxesFilterConfig: ListFilterConfig<BoxType> = {
 const Boxes: React.FC = () => {
   const { t } = useTranslation();
   const { room_id, phase } = useParams<{ room_id: string; phase: `${RoomPhases}` }>();
-  const currentPhase = phase ?? '0';
+  const currentPhase = phase ?? PHASE.wild;
   const { openModal, closeModal } = useModal();
   const { toast } = useToast();
   const { boxes, isLoading, error, refetch } = useBoxesByRoom(room_id, currentPhase);
@@ -56,7 +56,7 @@ const Boxes: React.FC = () => {
   };
 
   const allIdeas = useMemo(() => Object.values(boxIdeas).flat(), [boxIdeas]);
-  const votes = useIdeaVotes(allIdeas, currentPhase === '30');
+  const votes = useIdeaVotes(allIdeas, currentPhase === PHASE.voting);
 
   const addBoxLabel = t('v2.ui.actions.add', { var: t('v2.scopes.boxes.singular') });
 

@@ -1,5 +1,6 @@
 import { TEST_IDS } from '@/test-ids';
 import { CommentType } from '@/types/Scopes';
+import { RoomPhases } from '@/types/SettingsTypes';
 import { render, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -31,7 +32,7 @@ vi.mock('@/utils', async (importOriginal) => ({
   checkPermissions: () => true,
 }));
 
-const renderAt = (phase: string) =>
+const renderAt = (phase: `${RoomPhases}`) =>
   render(
     <MemoryRouter>
       <Comments idea_id="i1" phase={phase} />

@@ -2,7 +2,7 @@ import { editBox } from '@/services/boxes';
 import { TEST_IDS } from '@/test-ids';
 import { BoxType } from '@/types/Scopes';
 import { RoomPhases } from '@/types/SettingsTypes';
-import { phases } from '@/utils';
+import { PHASE, phases, toPhase } from '@/utils';
 import Button from '@/v2/components/button/Button';
 import Dialog from '@/v2/components/ui/Dialog';
 import Icon from '@/v2/components/ui/Icon';
@@ -11,7 +11,12 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { twMerge } from 'tailwind-merge';
 
-const PHASE_STEP = 10;
+const NEXT_PHASE: Partial<Record<`${RoomPhases}`, `${RoomPhases}`>> = {
+  [PHASE.wild]: PHASE.discussion,
+  [PHASE.discussion]: PHASE.approval,
+  [PHASE.approval]: PHASE.voting,
+  [PHASE.voting]: PHASE.results,
+};
 
 interface PhaseAdvanceProps {
   box: BoxType;
@@ -28,8 +33,10 @@ const PhaseAdvance = ({ box, onAdvanced, className }: PhaseAdvanceProps) => {
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
 
-  const next = (Number(box.phase_id) + PHASE_STEP) as RoomPhases;
-  const color = phases[`${next}`] ?? 'wild';
+  const next = NEXT_PHASE[toPhase(box.phase_id)];
+  if (!next) return null;
+
+  const color = phases[next] ?? 'wild';
   const name = t(`phases.name-${next}`);
 
   const advance = async () => {
@@ -38,7 +45,7 @@ const PhaseAdvance = ({ box, onAdvanced, className }: PhaseAdvanceProps) => {
       const response = await editBox({
         topic_id: box.hash_id,
         room_id: box.room_hash_id,
-        phase_id: next,
+        phase_id: Number(next),
         name: box.name,
         description_public: box.description_public,
       });

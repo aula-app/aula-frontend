@@ -1,7 +1,7 @@
 import { addIdea } from '@/services/ideas';
 import { TEST_IDS } from '@/test-ids';
 import { IdeaType } from '@/types/Scopes';
-import { checkPermissions } from '@/utils';
+import { checkPermissions, PHASE } from '@/utils';
 import Fab from '@/v2/components/button/Fab/Fab';
 import Idea from '@/v2/components/idea/Idea';
 import SortSelect from '@/v2/components/input/SortSelect';
@@ -30,7 +30,7 @@ const Ideas: React.FC = () => {
   const { t } = useTranslation();
   const { room_id } = useParams<{ room_id: string }>();
   const { openModal, closeModal } = useModal();
-  const quorum = useQuorum('0');
+  const quorum = useQuorum(PHASE.wild);
   const users = useRoomUsers(room_id);
   const { ideas, isLoading, error, refetch } = useIdeasByRoom(room_id);
   const [formError, setFormError] = useState<string | null>(null);

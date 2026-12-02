@@ -1,4 +1,5 @@
 import { RoomPhases } from '@/types/SettingsTypes';
+import { PHASE } from '@/utils';
 import ActivityLink from '@/v2/components/dashboard/ActivityLink';
 import PhaseCountLink from '@/v2/components/dashboard/PhaseCountLink';
 import Alert from '@/v2/components/ui/Alert';
@@ -10,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { twMerge } from 'tailwind-merge';
 import { useDashboard } from './useDashboard';
 
-const DASHBOARD_PHASES: `${RoomPhases}`[] = ['0', '10', '20', '30'];
+const DASHBOARD_PHASES: `${RoomPhases}`[] = [PHASE.wild, PHASE.discussion, PHASE.approval, PHASE.voting];
 
 interface DashboardProps {
   open: boolean;

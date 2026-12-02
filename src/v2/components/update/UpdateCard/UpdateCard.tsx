@@ -1,5 +1,4 @@
-import { RoomPhases } from '@/types/SettingsTypes';
-import { phases } from '@/utils';
+import { phases, toPhase } from '@/utils';
 import Link from '@/v2/components/navigation/Link';
 import Icon, { ICON_TYPE } from '@/v2/components/ui/Icon/Icon';
 import { useId } from 'react';
@@ -15,7 +14,7 @@ interface UpdateCardProps {
 const VOTE_KEYS: (keyof VoteTally)[] = ['for', 'against', 'neutral'];
 
 const getIdeaPath = ({ room_id, phase_id, topic_id, idea_id }: IdeaUpdate) =>
-  `/room/${room_id}/phase/${phase_id ?? 0}${topic_id ? `/idea-box/${topic_id}` : ''}/idea/${idea_id}`;
+  `/room/${room_id}/phase/${toPhase(phase_id)}${topic_id ? `/idea-box/${topic_id}` : ''}/idea/${idea_id}`;
 
 const Activity = ({ icon, label }: { icon: ICON_TYPE; label: string }) => (
   <span className="flex items-center gap-1">
@@ -27,7 +26,7 @@ const Activity = ({ icon, label }: { icon: ICON_TYPE; label: string }) => (
 const UpdateCard = ({ update }: UpdateCardProps) => {
   const { t } = useTranslation();
   const titleId = useId();
-  const phase = phases[`${update.phase_id ?? 0}` as `${RoomPhases}`] ?? 'wild';
+  const phase = phases[toPhase(update.phase_id)] ?? 'wild';
   const votes = countVotes(update);
   const voteBreakdown = VOTE_KEYS.filter((key) => update.votes[key] > 0)
     .map((key) => t(`v2.scopes.updates.activity.${key}`, { count: update.votes[key] }))

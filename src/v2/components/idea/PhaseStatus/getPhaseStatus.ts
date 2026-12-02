@@ -1,6 +1,6 @@
 import { IdeaType } from '@/types/Scopes';
 import { PhaseType, RoomPhases } from '@/types/SettingsTypes';
-import { phases, toVerdict, Vote } from '@/utils';
+import { PHASE, phases, POST_APPROVAL_PHASES, toVerdict, Vote } from '@/utils';
 import { ICON_TYPE } from '@/v2/components/ui/Icon/Icon';
 
 /** Palette a status paints in, for the bars that follow it. */
@@ -51,18 +51,18 @@ const VOTED: Record<Vote, PhaseStatus> = {
 };
 
 export const getPhaseStatus = ({ idea, phase, vote }: PhaseStatusInput): PhaseStatus | null => {
-  if (phase === '20') {
+  if (phase === PHASE.approval) {
     if (idea.approved === 1) return { icon: 'star', label: 'v2.scopes.ideas.status.approved', ...POSITIVE };
     if (idea.approved === -1) return { icon: 'noSymbol', label: REJECTED_LABEL, ...NEGATIVE };
     return WAITING(phase);
   }
 
-  const isArchived = (phase === '30' || phase === '40') && idea.approved === -1;
+  const isArchived = POST_APPROVAL_PHASES.includes(phase) && idea.approved === -1;
   if (isArchived) return { icon: 'noSymbol', label: REJECTED_LABEL, ...NEUTRAL };
 
-  if (phase === '30') return vote == null ? WAITING(phase) : VOTED[vote];
+  if (phase === PHASE.voting) return vote == null ? WAITING(phase) : VOTED[vote];
 
-  if (phase === '40') {
+  if (phase === PHASE.results) {
     const verdict = toVerdict(idea.is_winner);
     if (verdict === 1) return { icon: 'check', label: TAKEN_FORWARD_LABEL, ...POSITIVE };
     if (verdict === -1) return { icon: 'close', label: NOT_TAKEN_FORWARD_LABEL, ...NEGATIVE };

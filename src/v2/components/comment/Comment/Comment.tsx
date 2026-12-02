@@ -2,7 +2,7 @@ import { deleteComment, editComment } from '@/services/comments';
 import { TEST_IDS } from '@/test-ids';
 import { CommentType } from '@/types/Scopes';
 import { RoomPhases } from '@/types/SettingsTypes';
-import { checkPermissions } from '@/utils';
+import { checkPermissions, PHASE, PRE_APPROVAL_PHASES } from '@/utils';
 import DeleteButton from '@/v2/components/button/DeleteButton';
 import EditButton from '@/v2/components/button/EditButton';
 import ReportButton from '@/v2/components/button/ReportButton';
@@ -30,7 +30,8 @@ const Comment = ({ comment, className, onChanged }: CommentProps) => {
   const { phase } = useParams<{ phase: `${RoomPhases}` }>();
 
   // Comments close along with the idea once approval starts.
-  const canLike = Number(phase || '0') < 20 && checkPermissions('comments', 'like', comment.user_hash_id);
+  const canLike =
+    PRE_APPROVAL_PHASES.includes(phase || PHASE.wild) && checkPermissions('comments', 'like', comment.user_hash_id);
   const like = useCommentLike(comment);
   const scopeLabel = t('scopes.comments.name');
 

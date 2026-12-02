@@ -1,5 +1,5 @@
 import { IdeaType } from '@/types/Scopes';
-import { Vote } from '@/utils';
+import { PHASE, Vote } from '@/utils';
 import { PhaseType, RoomPhases } from '@/types/SettingsTypes';
 import { Category } from '@/v2/components/idea/CategoryList';
 import { getPhaseStatus } from '@/v2/components/idea/PhaseStatus';
@@ -20,8 +20,6 @@ interface BoxIdeaListProps {
   className?: string;
   'data-testid'?: string;
 }
-
-const DISCUSSION_PHASE = '10';
 
 // 3.5 rows, so the list visibly scrolls.
 const PREVIEW_HEIGHT = 'max-h-[135px]';
@@ -60,7 +58,7 @@ const BoxIdeaList = ({
 
         const trailer = status ? (
           <Detail icon={status.icon} label={t(status.label)} />
-        ) : phase === DISCUSSION_PHASE ? (
+        ) : phase === PHASE.discussion ? (
           <>
             <Detail
               icon="discussion"

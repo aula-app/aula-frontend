@@ -2,6 +2,7 @@ import { getWildIdeasByUser } from '@/services/dashboard';
 import { getUserIdeasByPhase } from '@/services/ideas';
 import { IdeaType } from '@/types/Scopes';
 import { RoomPhases } from '@/types/SettingsTypes';
+import { PHASE } from '@/utils';
 import { useEffect, useState } from 'react';
 
 interface UsePhaseIdeasState {
@@ -21,7 +22,7 @@ export const usePhaseIdeas = (phase: `${RoomPhases}`): UsePhaseIdeasState => {
     try {
       setIsLoading(true);
       setError(null);
-      const response = phase === '0' ? await getWildIdeasByUser() : await getUserIdeasByPhase(Number(phase));
+      const response = phase === PHASE.wild ? await getWildIdeasByUser() : await getUserIdeasByPhase(Number(phase));
       // error_code 2 means "no ideas" — a normal empty result, not an error.
       if ((response.error || response.error_code) && response.error_code !== 2) {
         setError('generic');

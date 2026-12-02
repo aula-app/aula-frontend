@@ -1,5 +1,5 @@
 import { RoomPhases } from '@/types/SettingsTypes';
-import { phases } from '@/utils';
+import { PHASE, phases } from '@/utils';
 import { useTranslation } from 'react-i18next';
 import SelectInput, { SelectInputProps } from '@/v2/components/input/SelectInput';
 
@@ -12,7 +12,7 @@ const PhaseField: React.FC<PhaseFieldProps> = ({ value, onChange, disabled = fal
   const { t } = useTranslation();
 
   const options = (Object.keys(phases) as `${RoomPhases}`[])
-    .filter((phase) => phase !== '0')
+    .filter((phase) => phase !== PHASE.wild)
     .map((phase) => ({
       value: phase,
       label: t(`phases.${phases[phase]}`),

@@ -2,6 +2,7 @@ import { getBoxesByPhase } from '@/services/boxes';
 import { getIdeasByRoom } from '@/services/ideas';
 import { RoomPhases } from '@/types/SettingsTypes';
 import { GenericResponse } from '@/services/requests';
+import { PHASE, toPhase } from '@/utils';
 import { useCallback, useEffect, useState } from 'react';
 
 export type PhaseCounts = Partial<Record<`${RoomPhases}`, number>>;
@@ -9,7 +10,7 @@ export type PhaseCounts = Partial<Record<`${RoomPhases}`, number>>;
 // A phase below 0 skips the backend's phase clause, so one request returns every box in the room.
 const ALL_PHASES = -1;
 
-const BOX_PHASES = ['10', '20', '30', '40'] as const;
+const BOX_PHASES = [PHASE.discussion, PHASE.approval, PHASE.voting, PHASE.results];
 
 // Ids and refresh key travel as one string: an inline array argument would refetch every render.
 const KEY_SEPARATOR = '|';
@@ -41,12 +42,12 @@ export const useRoomPhaseCounts = (
 
         const roomCounts: PhaseCounts = {};
 
-        if (!failed(ideas)) roomCounts['0'] = Array.isArray(ideas.data) ? ideas.data.length : 0;
+        if (!failed(ideas)) roomCounts[PHASE.wild] = Array.isArray(ideas.data) ? ideas.data.length : 0;
 
         if (!failed(boxes)) {
           BOX_PHASES.forEach((phase) => (roomCounts[phase] = 0));
           (Array.isArray(boxes.data) ? boxes.data : []).forEach((box) => {
-            const phase = String(box.phase_id) as `${RoomPhases}`;
+            const phase = toPhase(box.phase_id);
             roomCounts[phase] = (roomCounts[phase] ?? 0) + 1;
           });
         }

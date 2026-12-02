@@ -3,7 +3,7 @@ import { useAppStore } from '@/store/AppStore';
 import { TEST_IDS } from '@/test-ids';
 import { IdeaType } from '@/types/Scopes';
 import { RoomPhases } from '@/types/SettingsTypes';
-import { phases } from '@/utils';
+import { PHASE, phases } from '@/utils';
 import Dashboard from '@/v2/components/dashboard/Dashboard';
 import Idea from '@/v2/components/idea/Idea';
 import SortSelect from '@/v2/components/input/SortSelect';
@@ -40,7 +40,7 @@ const PhaseIdeas = ({ phase }: { phase: `${RoomPhases}` }) => {
   } = useCollapseOnScroll();
   const quorum = useQuorum(phase);
   const { ideas, isLoading, error, refetch } = usePhaseIdeas(phase);
-  const votes = useIdeaVotes(ideas, phase === '30');
+  const votes = useIdeaVotes(ideas, phase === PHASE.voting);
   const storageKey = `phase-ideas-${phase}`;
   const {
     visibleItems: visibleIdeas,

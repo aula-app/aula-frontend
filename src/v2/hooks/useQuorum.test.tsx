@@ -1,6 +1,7 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getQuorum } from '@/services/vote';
+import { RoomPhases } from '@/types/SettingsTypes';
 import { useQuorum } from './useQuorum';
 
 vi.mock('@/services/vote', () => ({ getQuorum: vi.fn() }));
@@ -67,7 +68,7 @@ describe('useQuorum', () => {
 
   it('refetches when the phase changes', async () => {
     const { result, rerender } = renderHook(({ phase }) => useQuorum(phase), {
-      initialProps: { phase: '0' as string | undefined },
+      initialProps: { phase: '0' as `${RoomPhases}` | undefined },
     });
     await waitFor(() => expect(result.current).toBe(10));
 
