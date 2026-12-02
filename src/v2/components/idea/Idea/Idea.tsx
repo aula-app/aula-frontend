@@ -20,7 +20,7 @@ import VoteResults, { useVoteResults } from '@/v2/components/idea/VoteResults';
 import WinnerBar, { useIdeaWinner } from '@/v2/components/idea/WinnerBar';
 import UserBar from '@/v2/components/idea/UserBar';
 import Markdown from '@/v2/components/ui/Markdown';
-import MoreOptions from '@/v2/components/ui/MoreOptions';
+import MoreOptions, { moreOptionsClearance, moreOptionsHost } from '@/v2/components/ui/MoreOptions';
 import { TEST_IDS } from '@/test-ids';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -81,7 +81,7 @@ const Idea = ({ idea, categories = [], vote, quorum = 0, users, detail = false, 
 
   const body = (
     <>
-      <Title id={titleId} className="font-semibold text-inherit">
+      <Title id={titleId} className="font-semibold text-inherit wrap-anywhere">
         {idea.title}
       </Title>
       {idea.content && (
@@ -106,15 +106,22 @@ const Idea = ({ idea, categories = [], vote, quorum = 0, users, detail = false, 
         {rejectionNote && <ApprovalNote comment={rejectionNote} colors={bubbleColor} />}
         <div
           className={twMerge(
-            'relative flex flex-col-reverse ml-4 gap-1 py-2 px-4 rounded-2xl rounded-bl-none',
+            moreOptionsHost,
+            'flex flex-col-reverse ml-4 gap-1 py-2 px-4 rounded-2xl rounded-bl-none',
             bubbleColor,
             hasQuorumBar || hasVoteResults || hasApprovalBar ? 'rounded-br-none' : '',
             rejectionNote ? 'rounded-t-none' : hasTopTab ? 'rounded-tr-none' : ''
           )}
         >
-          {detail ? <div>{body}</div> : <Link to={ideaPath}>{body}</Link>}
+          {detail ? (
+            <div className={moreOptionsClearance}>{body}</div>
+          ) : (
+            <Link to={ideaPath} className={moreOptionsClearance}>
+              {body}
+            </Link>
+          )}
           <MoreOptions
-            className="absolute top-1 right-1 z-10"
+            corner
             panelClassName="ml-auto mr-1"
             menuTestId={TEST_IDS.IDEA_MORE_MENU}
             panelTestId={TEST_IDS.IDEA_MORE_OPTIONS_PANEL}
