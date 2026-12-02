@@ -9,6 +9,6 @@ const CountChip = ({ count, className }: { count?: number; className: string }) 
     </>
   ) : null;
 
-export const MessagesChip = () => <CountChip count={useMessageCount()} className="bg-info text-info-fg" />;
+export const MessagesChip = () => <CountChip count={useMessageCount()} className="bg-messages text-messages-fg" />;
 
-export const UpdatesChip = () => <CountChip count={useUpdateCount()} className="bg-discussion text-discussion-fg" />;
+export const UpdatesChip = () => <CountChip count={useUpdateCount()} className="bg-updates text-updates-fg" />;
