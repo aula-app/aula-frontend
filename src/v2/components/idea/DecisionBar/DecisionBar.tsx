@@ -49,6 +49,7 @@ const DecisionBar = <T,>({ label, options, value, onChange, disabled = false, cl
           onClick={() => onChange(option.value)}
           className={twMerge(
             'flex-1 flex-col gap-0.5 rounded-none py-1 text-sm shadow-none disabled:opacity-100',
+            'focus-visible:outline-2 focus-visible:-outline-offset-4',
             disabled ? (chosen ? OFF_CHOSEN : OFF) : chosen ? option.colors : RESTING
           )}
         >
