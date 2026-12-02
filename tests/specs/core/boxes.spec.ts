@@ -11,7 +11,6 @@ import { BoxData } from '../../support/types';
  * Uses pure Playwright fixtures for setup/teardown
  */
 test.describe('Box Management - Creation, phase changes and Permissions', () => {
-
   test.skip('Unprivileged User cannot create a Box', async () => {
     // TODO: const box = entities.createBox('unprivileged-box', seededRoom)
     // TODO: const userPage = await newPageFor('user');
@@ -89,7 +88,7 @@ test.describe('Box Management - Creation, phase changes and Permissions', () => 
 
     await test.step('User verify Box is in new phase', async () => {
       await navigation.goToRoomPhase(userPage, seededRoom.name, 20);
-      const boxTitle = userPage.getByTestId('box-card').getByText(box.name);
+      const boxTitle = userPage.getByTestId(`box-${box.name}`);
       await expect(boxTitle).toBeVisible();
     });
 
