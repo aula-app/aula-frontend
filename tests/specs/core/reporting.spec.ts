@@ -1,4 +1,4 @@
-import { expect, test } from '../../fixtures/aula-tests-fixture';
+import { test } from '../../fixtures/aula-tests-fixture';
 import { TEST_IDS } from '../../../src/test-ids';
 import * as entities from '../../helpers/entities';
 import * as ideas from '../../interactions/ideas';
@@ -76,9 +76,6 @@ test('Bug Reports', async ({ newPageFor }) => {
 
   await test.step('Admin verifies bug report is gone', async () => {
     await reporting.searchMessages(adminPage, bugReport);
-    // An emptied inbox shows the empty state instead of "no results".
-    await expect(
-      adminPage.getByTestId('messages-no-results-state').or(adminPage.getByTestId('messages-empty-state'))
-    ).toBeVisible();
+    await reporting.expectNoMessages(adminPage);
   });
 });
