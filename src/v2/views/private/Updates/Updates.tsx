@@ -1,7 +1,7 @@
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useAppStore } from '@/store/AppStore';
 import { TEST_IDS } from '@/test-ids';
-import ComboBox from '@/v2/components/input/ComboBox';
+import CheckboxGroup from '@/v2/components/input/CheckboxGroup';
 import TextInput from '@/v2/components/input/TextInput';
 import ListPageLayout from '@/v2/components/layout/ListPageLayout';
 import FeedbackState from '@/v2/components/ui/FeedbackState';
@@ -70,14 +70,11 @@ const Updates = () => {
                 className="w-full"
                 data-testid={TEST_IDS.SEARCH_FIELD}
               />
-              <ComboBox
-                dense
-                label={t('v2.scopes.updates.types.label')}
-                tagsLabel={t('v2.scopes.updates.types.selected')}
+              <CheckboxGroup
+                aria-label={t('v2.scopes.updates.types.label')}
                 options={typeOptions}
                 value={types}
                 onChange={setTypes}
-                className="w-full"
                 data-testid={TEST_IDS.UPDATE_TYPE_FILTER}
               />
             </div>

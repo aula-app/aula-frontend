@@ -1,5 +1,5 @@
 import { IdeaUpdate } from '@/v2/components/update/groupUpdates';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -75,6 +75,28 @@ describe('Updates', () => {
     renderView();
 
     expect(await screen.findByTestId('updates-error-state')).toBeInTheDocument();
+  });
+
+  it('filters by type with one checkbox per type, all checked by default', async () => {
+    getUpdates.mockResolvedValue({
+      data: { votes: updateList('Longer breaks'), comments: updateList('Longer breaks', 'New bike racks') },
+      count: 3,
+    });
+    renderView();
+    await screen.findAllByTestId('update-item');
+
+    await userEvent.click(screen.getByRole('button', { name: 'v2.ui.actions.searchAndSort' }));
+    const types = within(screen.getByRole('group', { name: 'v2.scopes.updates.types.label' }));
+    const checkboxes = types.getAllByRole('checkbox');
+    expect(checkboxes.map((checkbox) => checkbox.closest('label')?.textContent)).toEqual([
+      'v2.scopes.updates.types.votes',
+      'v2.scopes.updates.types.comments',
+    ]);
+    checkboxes.forEach((checkbox) => expect(checkbox).toBeChecked());
+
+    await userEvent.click(types.getByText('v2.scopes.updates.types.comments'));
+    expect(screen.getAllByTestId('update-item')).toHaveLength(1);
+    expect(screen.getByText('Longer breaks: 0 comments, 1 for')).toBeInTheDocument();
   });
 
   it('filters by idea title', async () => {
