@@ -3,13 +3,12 @@ import { getRoom } from '@/services/rooms';
 import { useAppStore } from '@/store/AppStore';
 import { TEST_IDS } from '@/test-ids';
 import { IdeaType } from '@/types/Scopes';
-import { checkPermissions } from '@/utils';
+import { checkPermissions, PHASE, POST_APPROVAL_PHASES, PRE_APPROVAL_PHASES, toPhase } from '@/utils';
 import BoxCard from '@/v2/components/box/BoxCard';
 import { countSettled, inTheRunning } from '@/v2/components/box/countSettled';
 import Fab from '@/v2/components/button/Fab/Fab';
-import IconButton from '@/v2/components/button/IconButton';
 import Idea from '@/v2/components/idea/Idea';
-import SelectInput from '@/v2/components/input/SelectInput';
+import SortSelect from '@/v2/components/input/SortSelect';
 import TextInput from '@/v2/components/input/TextInput';
 import ListPageLayout from '@/v2/components/layout/ListPageLayout';
 import FeedbackState from '@/v2/components/ui/FeedbackState';
@@ -53,16 +52,16 @@ const Box: React.FC = () => {
     setReversed,
   } = useListFilter(ideas, ideasFilterConfig, `box-ideas-${box_id}`);
 
-  const boxPhase = String(box?.phase_id ?? phase ?? '0');
-  const isDecided = Number(boxPhase) >= 30;
-  const running = inTheRunning(ideas, Number(boxPhase));
-  const listedIdeas = inTheRunning(visibleIdeas, Number(boxPhase));
+  const boxPhase = toPhase(box?.phase_id ?? phase);
+  const isDecided = POST_APPROVAL_PHASES.includes(boxPhase);
+  const running = inTheRunning(ideas, boxPhase);
+  const listedIdeas = inTheRunning(visibleIdeas, boxPhase);
   const archivedIdeas = isDecided ? visibleIdeas.filter((idea) => idea.approved === -1) : [];
   const archiveId = useId();
 
-  const settled = countSettled(running, Number(boxPhase));
+  const settled = countSettled(running, boxPhase);
 
-  const votes = useIdeaVotes(running, boxPhase === '30');
+  const votes = useIdeaVotes(running, boxPhase === PHASE.voting);
   const quorum = useQuorum(boxPhase);
   const users = useRoomUsers(room_id);
 
@@ -93,7 +92,7 @@ const Box: React.FC = () => {
     if (!updated) navigate(`/room/${room_id}/phase/${phase}`);
   };
 
-  const canAddIdeas = checkPermissions('ideas', 'create') && Number(box?.phase_id) < 20;
+  const canAddIdeas = checkPermissions('ideas', 'create') && !!box && PRE_APPROVAL_PHASES.includes(boxPhase);
   const addIdeaLabel = t('v2.ui.actions.add', { var: t('v2.scopes.ideas.singular') });
 
   const handleAddIdea = async (data: any): Promise<boolean> => {
@@ -140,6 +139,7 @@ const Box: React.FC = () => {
                 phase={String(box.phase_id)}
                 defaultOpen={!!searchQuery}
                 onToggle={(open) => !open && setSearchQuery('')}
+                sortReversed={reversed}
               >
                 <TextInput
                   dense
@@ -147,29 +147,18 @@ const Box: React.FC = () => {
                   label={t('v2.ui.actions.search')}
                   startAdornment={<Icon type="search" />}
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={setSearchQuery}
                   className="flex-1 min-w-20"
                   data-testid={TEST_IDS.SEARCH_FIELD}
                 />
-                <SelectInput
-                  dense
-                  label={t('v2.ui.sort.label')}
+                <SortSelect
                   options={orderOptions}
                   value={orderBy}
                   onChange={setOrderBy}
+                  reversed={reversed}
+                  onReversedChange={setReversed}
                   data-testid={TEST_IDS.SORT_SELECT}
                 />
-                <IconButton
-                  dense
-                  hint={t(`v2.ui.sort.${reversed ? 'desc' : 'asc'}`)}
-                  aria-label={t(`v2.ui.sort.${reversed ? 'desc' : 'asc'}`)}
-                  aria-pressed={reversed}
-                  data-testid={TEST_IDS.SORT_DIRECTION_BUTTON}
-                  onClick={() => setReversed(!reversed)}
-                  className="min-w-6"
-                >
-                  <Icon type={reversed ? 'sortDesc' : 'sortAsc'} size="1.5em" />
-                </IconButton>
               </ScopeTitle>
             )}
           </>

@@ -19,8 +19,9 @@ export const TEST_IDS = {
   SEARCH_BUTTON: 'search-button',
   SORT_SELECT: 'sort-select',
   SORT_BUTTON: 'sort-button',
-  SORT_DIRECTION_BUTTON: 'sort-direction-button',
+  SORT_DIRECTION_BUTTON: 'sort-select-direction',
   SCOPE_CONTROLS: 'scope-controls',
+  SCOPE_TITLE: 'scope-title',
 
   // Filtering (FilterBar)
   FILTER_TOGGLE_BUTTON: 'filter-toggle-button',
@@ -74,6 +75,24 @@ export const TEST_IDS = {
 
   // Reports (ReportCard)
   ARCHIVE_REPORT_BUTTON: 'archive-report-button',
+
+  // Data requests (RequestActions)
+  REJECT_REQUEST_BUTTON: 'cancel-request',
+  CONFIRM_REQUEST_BUTTON: 'confirm-request',
+  CONFIRM_REQUEST_DIALOG: 'confirm-request-dialog',
+  CONFIRM_REQUEST_CANCEL: 'cancel-request-action',
+  CONFIRM_REQUEST_ACTION: 'confirm-request-action',
+
+  // Messages (Messages view, MessageDetail)
+  MESSAGE_TYPE_FILTER: 'message-type-filter',
+  MESSAGE_STATUS_FILTER: 'message-status-filter',
+  ARCHIVE_MESSAGE_BUTTON: 'archive-message-button',
+  ARCHIVE_CONFIRM: 'archive-confirm',
+  ARCHIVE_CANCEL: 'archive-cancel',
+  RESTORE_MESSAGE_BUTTON: 'restore-message-button',
+
+  // Updates (Updates view)
+  UPDATE_TYPE_FILTER: 'update-type-filter',
 
   // Toast notifications (Toast)
   TOAST_ERROR: 'toast-error',

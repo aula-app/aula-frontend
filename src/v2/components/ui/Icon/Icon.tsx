@@ -16,12 +16,14 @@ import {
   HiOutlineArchiveBox,
   HiOutlineArrowRightEndOnRectangle,
   HiOutlineBars3,
+  HiOutlineBell,
   HiOutlineBugAnt,
   HiOutlineChartBar,
   HiOutlineChatBubbleLeftRight,
   HiOutlineCheck,
   HiOutlineChevronDown,
   HiOutlineChevronLeft,
+  HiOutlineChevronRight,
   HiOutlineClock,
   HiOutlineCog6Tooth,
   HiOutlineDocumentDuplicate,
@@ -58,6 +60,7 @@ import {
   HiTrash,
 } from 'react-icons/hi2';
 import voting from './voting.svg?react';
+import { LuArchive, LuArchiveRestore, LuFilter, LuFilterX } from 'react-icons/lu';
 
 const VotingIcon: IconType = ({ size = '1em', color = 'currentColor', style, ...props }) =>
   React.createElement(voting, {
@@ -75,13 +78,16 @@ export const ICONS = {
   announcement: HiOutlineMegaphone,
   announcements: HiOutlineMegaphone,
   approval: HiOutlineQuestionMarkCircle,
+  archive: LuArchive,
   back: HiOutlineChevronLeft,
+  bell: HiOutlineBell,
   bold: HiBold,
   box: HiOutlineArchiveBox,
   boxes: HiOutlineArchiveBox,
   bug: HiOutlineBugAnt,
   check: HiOutlineCheck,
   chevronDown: HiOutlineChevronDown,
+  chevronRight: HiOutlineChevronRight,
   clock: HiOutlineClock,
   close: HiOutlineXMark,
   comment: HiOutlineChatBubbleLeftRight,
@@ -95,6 +101,8 @@ export const ICONS = {
   error: HiOutlineXCircle,
   eye: HiOutlineEye,
   eyeOff: HiOutlineEyeSlash,
+  filter: LuFilter,
+  filterOff: LuFilterX,
   for: HiOutlineHandThumbUp,
   group: HiOutlineUsers,
   heart: HiOutlineHeart,
@@ -133,6 +141,8 @@ export const ICONS = {
   sortDesc: AiOutlineSortDescending,
   strikethrough: HiStrikethrough,
   undo: HiArrowUturnLeft,
+  unarchive: LuArchiveRestore,
+  updates: HiOutlineBell,
   user: HiOutlineUser,
   users: HiOutlineUserGroup,
   voting: VotingIcon,

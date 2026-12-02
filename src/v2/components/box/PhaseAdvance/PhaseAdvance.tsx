@@ -2,7 +2,7 @@ import { editBox } from '@/services/boxes';
 import { TEST_IDS } from '@/test-ids';
 import { BoxType } from '@/types/Scopes';
 import { RoomPhases } from '@/types/SettingsTypes';
-import { phases } from '@/utils';
+import { PHASE, phases, toPhase } from '@/utils';
 import Button from '@/v2/components/button/Button';
 import Dialog from '@/v2/components/ui/Dialog';
 import Icon from '@/v2/components/ui/Icon';
@@ -11,13 +11,18 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { twMerge } from 'tailwind-merge';
 
-const PHASE_STEP = 10;
+const NEXT_PHASE: Partial<Record<`${RoomPhases}`, `${RoomPhases}`>> = {
+  [PHASE.wild]: PHASE.discussion,
+  [PHASE.discussion]: PHASE.approval,
+  [PHASE.approval]: PHASE.voting,
+  [PHASE.voting]: PHASE.results,
+};
 
 interface PhaseAdvanceProps {
   box: BoxType;
   /** Called once the box has moved, so the surrounding list refetches. */
   onAdvanced?: () => void;
-  /** Corner radius is the caller's, since the band closes the box card. */
+  /** Corner radius is the caller's, since the button sits in the box card's footer. */
   className?: string;
 }
 
@@ -28,8 +33,10 @@ const PhaseAdvance = ({ box, onAdvanced, className }: PhaseAdvanceProps) => {
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
 
-  const next = (Number(box.phase_id) + PHASE_STEP) as RoomPhases;
-  const color = phases[`${next}`] ?? 'wild';
+  const next = NEXT_PHASE[toPhase(box.phase_id)];
+  if (!next) return null;
+
+  const color = phases[next] ?? 'wild';
   const name = t(`phases.name-${next}`);
 
   const advance = async () => {
@@ -38,7 +45,7 @@ const PhaseAdvance = ({ box, onAdvanced, className }: PhaseAdvanceProps) => {
       const response = await editBox({
         topic_id: box.hash_id,
         room_id: box.room_hash_id,
-        phase_id: next,
+        phase_id: Number(next),
         name: box.name,
         description_public: box.description_public,
       });
@@ -57,26 +64,20 @@ const PhaseAdvance = ({ box, onAdvanced, className }: PhaseAdvanceProps) => {
 
   return (
     <>
-      <div
+      <Button
+        aria-haspopup="dialog"
+        data-testid={TEST_IDS.ADVANCE_PHASE_BUTTON}
+        onClick={() => setOpen(true)}
         className={twMerge(
-          'flex flex-wrap items-center justify-between gap-2 px-3 py-1.5',
+          'shrink-0 gap-1 whitespace-nowrap rounded-none px-3 py-1 shadow-none',
           `bg-${color}-light text-${color}-fg`,
           className
         )}
       >
-        <span className="flex items-center gap-2 text-sm font-medium">
-          <Icon type={color} size="1.25rem" aria-hidden="true" />
-          {t('v2.scopes.boxes.phaseReady', { var: name })}
-        </span>
-        <Button
-          aria-haspopup="dialog"
-          data-testid={TEST_IDS.ADVANCE_PHASE_BUTTON}
-          onClick={() => setOpen(true)}
-          className="py-1 text-sm"
-        >
-          {t('v2.scopes.boxes.advance')}
-        </Button>
-      </div>
+        {t('v2.scopes.boxes.moveTo', { var: name })}
+        <Icon type={color} size="1rem" aria-hidden="true" className="ml-1" />
+        <Icon type="chevronRight" size="1rem" aria-hidden="true" />
+      </Button>
 
       <Dialog open={open} onClose={() => setOpen(false)} role="alertdialog" title={t('v2.ui.dialog.phase.title')}>
         <div className="flex flex-col gap-4 p-4">

@@ -1,6 +1,7 @@
 import { getRoom } from '@/services/rooms';
 import { useAppStore } from '@/store/AppStore';
 import { IdeaType } from '@/types/Scopes';
+import { PHASE, toPhase } from '@/utils';
 import IdeaCard from '@/v2/components/idea/Idea';
 import FeedbackState from '@/v2/components/ui/FeedbackState';
 import { useScrollRestoration } from '@/v2/hooks';
@@ -24,7 +25,7 @@ const Idea: React.FC = () => {
   const { box, isLoading: isBoxLoading } = useIdeaBox(idea_id);
 
   // The idea's phase is the phase of the box holding it; a wild idea has none.
-  const ideaPhase = isBoxLoading ? (phase ?? '0') : String(box?.phase_id ?? 0);
+  const ideaPhase = toPhase(isBoxLoading ? phase : box?.phase_id);
   const listPath = box
     ? `/room/${room_id}/phase/${ideaPhase}/idea-box/${box.hash_id}`
     : `/room/${room_id}/phase/${ideaPhase}`;
@@ -46,7 +47,7 @@ const Idea: React.FC = () => {
     [idea, room_id, ideaPhase]
   );
   const ideaList = useMemo(() => (resolved ? [resolved] : []), [resolved]);
-  const votes = useIdeaVotes(ideaList, ideaPhase === '30');
+  const votes = useIdeaVotes(ideaList, ideaPhase === PHASE.voting);
 
   // `:phase` is a snapshot of where the idea was when the link was made and goes stale when its
   // box moves. The card reads the param, so realign it on the box the idea is in now.

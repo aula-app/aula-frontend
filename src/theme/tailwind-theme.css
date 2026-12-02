@@ -16,7 +16,7 @@
 :root {
   /* --- Layout --- */
   --color-background: hsl(0, 0%, 100%);
-  --color-surface: hsl(215, 10%, 95%);
+  --color-surface: hsl(48, 14%, 96%);
   --color-shade: hsl(210, 15%, 12%);
 
   /* --- Content / Text --- */
@@ -78,6 +78,13 @@
   --color-results-active: hsl(134, 72%, 78%);
   --color-results-light: hsl(134, 72%, 91%);
   --color-results-fg: hsl(134, 55%, 27%);
+
+  /* --- Activity counters --- */
+  --color-messages: hsl(25, 20%, 74%);
+  --color-messages-fg: hsl(20, 40%, 15%);
+
+  --color-updates: hsl(325, 75%, 88%);
+  --color-updates-fg: hsl(325, 65%, 26%);
 
   /* --- Utility --- */
   --color-shadow: rgba(0, 0, 0, 0.05);
@@ -153,6 +160,13 @@
   --color-results-active: hsl(134, 58%, 20%);
   --color-results-light: hsl(134, 32%, 24%);
   --color-results-fg: hsl(134, 60%, 66%);
+
+  /* --- Activity counters --- */
+  --color-messages: hsl(25, 22%, 26%);
+  --color-messages-fg: hsl(28, 40%, 88%);
+
+  --color-updates: hsl(325, 40%, 24%);
+  --color-updates-fg: hsl(325, 80%, 88%);
 
   /* --- Utility --- */
   --color-shadow: hsla(0, 0%, 100%, 10%);
@@ -236,8 +250,19 @@
   --color-results-light: var(--color-results-light);
   --color-results-fg: var(--color-results-fg);
 
+  /* --- Activity counters --- */
+  --color-messages: var(--color-messages);
+  --color-messages-fg: var(--color-messages-fg);
+
+  --color-updates: var(--color-updates);
+  --color-updates-fg: var(--color-updates-fg);
+
   /* --- Utility --- */
   --color-shadow: var(--color-shadow);
   --color-input-border: var(--color-input-border);
   --color-input-border-hover: var(--color-input-border-hover);
+
+  /* --- Shadows --- */
+  /* shadow-md mirrored, for popovers that open above their trigger */
+  --shadow-md-up: 0 -4px 6px -1px rgb(0 0 0 / 0.1), 0 -2px 4px -2px rgb(0 0 0 / 0.1);
 }

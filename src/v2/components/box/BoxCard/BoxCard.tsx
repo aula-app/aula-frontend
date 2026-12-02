@@ -2,7 +2,7 @@ import { deleteBox, editBox } from '@/services/boxes';
 import { BoxType, IdeaType } from '@/types/Scopes';
 import { RoomPhases } from '@/types/SettingsTypes';
 import { TEST_IDS } from '@/test-ids';
-import { checkPermissions, phases, Vote } from '@/utils';
+import { checkPermissions, PHASE, phases, toPhase, Vote } from '@/utils';
 import DeleteButton from '@/v2/components/button/DeleteButton';
 import EditButton from '@/v2/components/button/EditButton';
 import ReportButton from '@/v2/components/button/ReportButton';
@@ -33,13 +33,18 @@ interface BoxCardProps {
   onChanged?: () => void;
 }
 
-const APPROVAL_PHASE = 20;
-const RESULTS_PHASE = 40;
+const PHASE_DURATION: Record<`${RoomPhases}`, `phase_duration_${0 | 1 | 2 | 3 | 4}`> = {
+  [PHASE.wild]: 'phase_duration_0',
+  [PHASE.discussion]: 'phase_duration_1',
+  [PHASE.approval]: 'phase_duration_2',
+  [PHASE.voting]: 'phase_duration_3',
+  [PHASE.results]: 'phase_duration_4',
+};
+
+const COUNTDOWN_PHASES: `${RoomPhases}`[] = [PHASE.discussion, PHASE.voting];
 
 const phaseProgress = (box: BoxType): { days: number; remaining: number } => {
-  const phaseIndex = Number(box.phase_id) / 10;
-  const phaseKey = `phase_duration_${phaseIndex}` as `phase_duration_${0 | 1 | 2 | 3 | 4}`;
-  const days = Number(box[phaseKey]) || 0;
+  const days = Number(box[PHASE_DURATION[toPhase(box.phase_id)]]) || 0;
 
   const endDate = new Date(box.phase_start ?? box.created);
   endDate.setDate(endDate.getDate() + days);
@@ -50,31 +55,35 @@ const phaseProgress = (box: BoxType): { days: number; remaining: number } => {
 
 const BoxCard = ({ box, ideas, progress, categories, votes, onChanged }: BoxCardProps) => {
   const { t } = useTranslation();
-  const phaseColor = phases[box.phase_id] ?? 'wild';
+  const phase = toPhase(box.phase_id);
+  const phaseColor = phases[phase] ?? 'wild';
   const to = `/room/${box.room_hash_id}/phase/${box.phase_id}/idea-box/${box.hash_id}`;
 
-  const phaseNumber = Number(box.phase_id);
-  const running = ideas && inTheRunning(ideas, phaseNumber);
+  const running = ideas && inTheRunning(ideas, phase);
   const hasRows = !!running && running.length > 0;
-  const showCountdown = [10, 30].includes(phaseNumber);
+  const showCountdown = COUNTDOWN_PHASES.includes(phase);
   const { days, remaining } = phaseProgress(box);
   const elapsed = days - remaining;
   const fillPercent = days > 0 ? Math.min(100, Math.max(0, (elapsed / days) * 100)) : 0;
 
-  const isResults = phaseNumber === RESULTS_PHASE;
-  const settled = progress ?? (running && { settled: countSettled(running, phaseNumber), total: running.length });
-  const showProgress = (phaseNumber === APPROVAL_PHASE || isResults) && !!settled && settled.total > 0;
+  const isResults = phase === PHASE.results;
+  const settled = progress ?? (running && { settled: countSettled(running, phase), total: running.length });
+  const showProgress = (phase === PHASE.approval || isResults) && !!settled && settled.total > 0;
   const settledPercent = showProgress ? (settled.settled / settled.total) * 100 : 0;
 
   // A phase is spent once its own bar is full: the clock ran out, or every idea has been ruled on.
   // A box with no configured duration has no clock to run out, so time never settles it.
   const spent = showCountdown ? days > 0 && remaining <= 0 : showProgress && settled!.settled === settled!.total;
   const canAdvance = spent && !isResults && checkPermissions('boxes', 'changePhase');
-  const barRadius = canAdvance ? 'flex-1' : 'rounded-b-2xl flex-1';
-  const settledLabel = t(isResults ? 'v2.scopes.boxes.decided' : 'v2.scopes.boxes.reviewed', {
-    count: settled?.settled ?? 0,
-    total: settled?.total ?? 0,
-  });
+  const barRadius = canAdvance ? 'flex-1 rounded-bl-2xl' : 'flex-1 rounded-b-2xl';
+  const countdownLabel = remaining > 0 ? t('phases.end', { var: remaining }) : t('phases.ended');
+  const settledLabel =
+    spent && !isResults
+      ? t('v2.scopes.boxes.allReviewed')
+      : t(isResults ? 'v2.scopes.boxes.decided' : 'v2.scopes.boxes.reviewed', {
+          count: settled?.settled ?? 0,
+          total: settled?.total ?? 0,
+        });
 
   return (
     <div data-testid={TEST_IDS.BOX_CARD} className="flex flex-col gap-1">
@@ -149,7 +158,7 @@ const BoxCard = ({ box, ideas, progress, categories, votes, onChanged }: BoxCard
       {hasRows && (
         <BoxIdeaList
           ideas={running}
-          phase={String(box.phase_id) as `${RoomPhases}`}
+          phase={phase}
           color={phaseColor}
           boxPath={to}
           categories={categories}
@@ -158,16 +167,11 @@ const BoxCard = ({ box, ideas, progress, categories, votes, onChanged }: BoxCard
         />
       )}
 
-      <div className="flex gap-2">
+      <div className="flex gap-1">
         {showCountdown && (
-          <ProgressBar
-            value={fillPercent}
-            color={phaseColor}
-            label={remaining > 0 ? t('phases.end', { var: remaining }) : t('phases.ended')}
-            className={barRadius}
-          >
+          <ProgressBar value={fillPercent} color={phaseColor} label={countdownLabel} className={barRadius}>
             <Icon type="clock" size="1rem" />
-            {remaining > 0 ? t('phases.end', { var: remaining }) : t('phases.ended')}
+            {countdownLabel}
           </ProgressBar>
         )}
         {showProgress && (
@@ -176,9 +180,8 @@ const BoxCard = ({ box, ideas, progress, categories, votes, onChanged }: BoxCard
             {settledLabel}
           </ProgressBar>
         )}
+        {canAdvance && <PhaseAdvance box={box} onAdvanced={onChanged} className="rounded-br-2xl" />}
       </div>
-
-      {canAdvance && <PhaseAdvance box={box} onAdvanced={onChanged} className="rounded-b-2xl" />}
     </div>
   );
 };

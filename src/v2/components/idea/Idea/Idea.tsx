@@ -1,7 +1,7 @@
 import { deleteIdea, editIdea } from '@/services/ideas';
 import { IdeaType } from '@/types/Scopes';
 import { RoomPhases } from '@/types/SettingsTypes';
-import { checkPermissions, Vote } from '@/utils';
+import { checkPermissions, PHASE, POST_APPROVAL_PHASES, PRE_APPROVAL_PHASES, Vote } from '@/utils';
 import DeleteButton from '@/v2/components/button/DeleteButton';
 import EditButton from '@/v2/components/button/EditButton';
 import ReportButton from '@/v2/components/button/ReportButton';
@@ -45,7 +45,7 @@ const Idea = ({ idea, categories = [], vote, quorum = 0, users, detail = false, 
   const { phase } = useParams<{ phase: `${RoomPhases}` }>();
 
   const titleId = useId();
-  const phase_id = phase || '0';
+  const phase_id = phase || PHASE.wild;
   const ideaPath = `/room/${idea.room_hash_id}/phase/${phase_id}/idea/${idea.hash_id}`;
 
   const like = useIdeaLike(idea);
@@ -53,17 +53,16 @@ const Idea = ({ idea, categories = [], vote, quorum = 0, users, detail = false, 
   const winner = useIdeaWinner(idea.hash_id, idea.is_winner);
   const approval = useIdeaApproval(idea.hash_id, idea.approved, idea.approval_comment);
 
-  const phaseNumber = Number(phase_id);
-  const isVoting = phaseNumber >= 30;
-  const canLike = phaseNumber < 20;
+  const isVoting = POST_APPROVAL_PHASES.includes(phase_id);
+  const canLike = PRE_APPROVAL_PHASES.includes(phase_id);
   const approved = approval.approved ?? 0;
   const isArchived = isVoting && approved === -1;
-  const isJudged = phaseNumber >= 20 && !!approved;
+  const isJudged = !PRE_APPROVAL_PHASES.includes(phase_id) && !!approved;
   const participants = Number(users) || Number(idea.number_of_users) || 0;
 
-  const hasApprovalBar = detail && phase_id === '20' && checkPermissions('ideas', 'approve');
-  const hasVoteBar = detail && phase_id === '30' && !isArchived;
-  const hasVoteResults = detail && phase_id === '40' && !isArchived;
+  const hasApprovalBar = detail && phase_id === PHASE.approval && checkPermissions('ideas', 'approve');
+  const hasVoteBar = detail && phase_id === PHASE.voting && !isArchived;
+  const hasVoteResults = detail && phase_id === PHASE.results && !isArchived;
   const hasWinnerBar = hasVoteResults && checkPermissions('ideas', 'setWinner');
   // Must match QuorumBar's render condition.
   const hasQuorumBar = participants > 0 && !isArchived && !hasVoteResults && (isVoting || (quorum > 0 && !isJudged));

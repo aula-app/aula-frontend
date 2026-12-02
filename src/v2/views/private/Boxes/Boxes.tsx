@@ -2,10 +2,9 @@ import { addBox } from '@/services/boxes';
 import { TEST_IDS } from '@/test-ids';
 import { BoxType } from '@/types/Scopes';
 import { RoomPhases } from '@/types/SettingsTypes';
-import { checkPermissions } from '@/utils';
+import { checkPermissions, PHASE } from '@/utils';
 import Fab from '@/v2/components/button/Fab/Fab';
-import IconButton from '@/v2/components/button/IconButton';
-import SelectInput from '@/v2/components/input/SelectInput';
+import SortSelect from '@/v2/components/input/SortSelect';
 import TextInput from '@/v2/components/input/TextInput';
 import ListPageLayout from '@/v2/components/layout/ListPageLayout';
 import FeedbackState from '@/v2/components/ui/FeedbackState';
@@ -33,7 +32,7 @@ const boxesFilterConfig: ListFilterConfig<BoxType> = {
 const Boxes: React.FC = () => {
   const { t } = useTranslation();
   const { room_id, phase } = useParams<{ room_id: string; phase: `${RoomPhases}` }>();
-  const currentPhase = phase ?? '0';
+  const currentPhase = phase ?? PHASE.wild;
   const { openModal, closeModal } = useModal();
   const { toast } = useToast();
   const { boxes, isLoading, error, refetch } = useBoxesByRoom(room_id, currentPhase);
@@ -57,7 +56,7 @@ const Boxes: React.FC = () => {
   };
 
   const allIdeas = useMemo(() => Object.values(boxIdeas).flat(), [boxIdeas]);
-  const votes = useIdeaVotes(allIdeas, currentPhase === '30');
+  const votes = useIdeaVotes(allIdeas, currentPhase === PHASE.voting);
 
   const addBoxLabel = t('v2.ui.actions.add', { var: t('v2.scopes.boxes.singular') });
 
@@ -100,6 +99,7 @@ const Boxes: React.FC = () => {
           total={boxes.length}
           defaultOpen={!!searchQuery}
           onToggle={(open) => !open && setSearchQuery('')}
+          sortReversed={reversed}
         >
           <TextInput
             dense
@@ -107,29 +107,18 @@ const Boxes: React.FC = () => {
             label={t('v2.ui.actions.search')}
             startAdornment={<Icon type="search" />}
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={setSearchQuery}
             className="flex-1 min-w-20"
             data-testid={TEST_IDS.SEARCH_FIELD}
           />
-          <SelectInput
-            dense
-            label={t('v2.ui.sort.label')}
+          <SortSelect
             options={orderOptions}
             value={orderBy}
             onChange={setOrderBy}
+            reversed={reversed}
+            onReversedChange={setReversed}
             data-testid={TEST_IDS.SORT_SELECT}
           />
-          <IconButton
-            dense
-            hint={t(`v2.ui.sort.${reversed ? 'desc' : 'asc'}`)}
-            aria-label={t(`v2.ui.sort.${reversed ? 'desc' : 'asc'}`)}
-            aria-pressed={reversed}
-            data-testid={TEST_IDS.SORT_DIRECTION_BUTTON}
-            onClick={() => setReversed(!reversed)}
-            className="min-w-6"
-          >
-            <Icon type={reversed ? 'sortDesc' : 'sortAsc'} size="1.5em" />
-          </IconButton>
         </ScopeTitle>
       }
       action={
