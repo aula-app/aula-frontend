@@ -7,9 +7,9 @@ import { useTranslation } from 'react-i18next';
 export interface ApprovalState {
   /** The moderator's decision, or null while nobody has ruled on the idea. */
   approved: Verdict | null;
-  /** The argument behind a rejection. Empty on an approved idea. */
-  comment: string;
-  decide: (value: Verdict, comment?: string) => Promise<void>;
+  /** Why the idea was rejected. Empty on an approved idea. */
+  reason: string;
+  decide: (value: Verdict, reason?: string) => Promise<void>;
   pending: boolean;
 }
 
@@ -21,22 +21,22 @@ export const useIdeaApproval = (
 ): ApprovalState => {
   const { t } = useTranslation();
   const [, dispatch] = useAppStore();
-  const [decision, setDecision] = useState({ approved: toVerdict(approved), comment: approval_comment ?? '' });
+  const [decision, setDecision] = useState({ approved: toVerdict(approved), reason: approval_comment ?? '' });
   const [pending, setPending] = useState(false);
 
   useEffect(
-    () => setDecision({ approved: toVerdict(approved), comment: approval_comment ?? '' }),
+    () => setDecision({ approved: toVerdict(approved), reason: approval_comment ?? '' }),
     [idea_id, approved, approval_comment]
   );
 
-  const decide = async (value: Verdict, comment = '') => {
+  const decide = async (value: Verdict, reason = '') => {
     if (pending) return;
 
     const previous = decision;
-    setDecision({ approved: value, comment });
+    setDecision({ approved: value, reason });
     setPending(true);
     try {
-      const response = await setApprovalStatus({ idea_id, approved: value, approval_comment: comment });
+      const response = await setApprovalStatus({ idea_id, approved: value, approval_comment: reason });
       if (response.error) {
         setDecision(previous);
         dispatch({ type: 'ADD_TOAST', message: { message: t('errors.failed'), type: 'error' } });

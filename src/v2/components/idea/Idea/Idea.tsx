@@ -75,7 +75,7 @@ const Idea = ({ idea, categories = [], vote, quorum = 0, users, detail = false, 
   });
   const bubbleColor = status?.colors ?? getPhaseColors(phase_id);
   const hasTopTab = !!status || categories.length > 0;
-  const rejectionNote = detail && approved === -1 ? approval.comment : null;
+  const rejectionNote = detail && approved === -1 ? approval.reason : null;
 
   const Title = detail ? 'h1' : 'h2';
 
@@ -103,7 +103,7 @@ const Idea = ({ idea, categories = [], vote, quorum = 0, users, detail = false, 
             <CategoryList categories={categories} />
           </div>
         )}
-        {rejectionNote && <ApprovalNote comment={rejectionNote} colors={bubbleColor} />}
+        {rejectionNote && <ApprovalNote reason={rejectionNote} colors={bubbleColor} />}
         <div
           className={twMerge(
             moreOptionsHost,

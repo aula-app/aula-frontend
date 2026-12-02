@@ -6,14 +6,14 @@ import { useTranslation } from 'react-i18next';
 import * as yup from 'yup';
 
 interface RejectionFormProps {
-  /** Argument already on record, so editing a rejection starts from what was written. */
+  /** Reason already on record, so editing a rejection starts from what was written. */
   defaultValue?: string;
-  onSubmit: (comment: string) => Promise<void> | void;
+  onSubmit: (reason: string) => Promise<void> | void;
   onCancel: () => void;
   isLoading?: boolean;
 }
 
-/** The argument a moderator has to give before an idea can be turned down. */
+/** The reason a moderator has to give before rejecting an idea. */
 const RejectionForm: React.FC<RejectionFormProps> = ({ defaultValue = '', onSubmit, onCancel, isLoading = false }) => {
   const { t } = useTranslation();
 

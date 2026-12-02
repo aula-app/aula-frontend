@@ -13,7 +13,7 @@ vi.mock('@/v2/hooks/useModal', () => ({ useModal: () => ({ openModal, closeModal
 
 const approval = (overrides: Partial<ApprovalState> = {}): ApprovalState => ({
   approved: null,
-  comment: '',
+  reason: '',
   decide: vi.fn(),
   pending: false,
   ...overrides,
@@ -31,7 +31,7 @@ describe('ApprovalBar', () => {
     expect(openModal).not.toHaveBeenCalled();
   });
 
-  it('asks for the argument before turning an idea down', () => {
+  it('asks for the reason before rejecting an idea', () => {
     const decide = vi.fn();
     const { container } = render(<ApprovalBar approval={approval({ decide })} />);
 
@@ -40,8 +40,8 @@ describe('ApprovalBar', () => {
     expect(openModal).toHaveBeenCalled();
   });
 
-  it('reopens the argument when a rejection is picked again, so it can be rewritten', () => {
-    const { container } = render(<ApprovalBar approval={approval({ approved: -1, comment: 'off topic' })} />);
+  it('reopens the reason when a rejection is picked again, so it can be rewritten', () => {
+    const { container } = render(<ApprovalBar approval={approval({ approved: -1, reason: 'off topic' })} />);
 
     openModal.mockClear();
     options(container)[1].click();

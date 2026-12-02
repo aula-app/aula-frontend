@@ -14,7 +14,7 @@ interface WinnerBarProps {
   className?: string;
 }
 
-/** The results-phase outcome as one band: taken forward, or not. No middle ground. */
+/** The results-phase outcome as one band: taken forward or not taken forward. */
 const WinnerBar = ({ winner: { winner, decide }, className }: WinnerBarProps) => {
   const { t } = useTranslation();
 

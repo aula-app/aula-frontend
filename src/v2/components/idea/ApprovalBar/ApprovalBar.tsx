@@ -17,8 +17,8 @@ interface ApprovalBarProps {
   className?: string;
 }
 
-/** The approval-phase decision as one band: approved, or turned down with an argument. */
-const ApprovalBar = ({ approval: { approved, comment, decide, pending }, className }: ApprovalBarProps) => {
+/** The approval-phase decision as one band: approved, or rejected with a reason. */
+const ApprovalBar = ({ approval: { approved, reason, decide, pending }, className }: ApprovalBarProps) => {
   const { t } = useTranslation();
   const { openModal, closeModal } = useModal();
 
@@ -39,8 +39,6 @@ const ApprovalBar = ({ approval: { approved, comment, decide, pending }, classNa
     },
   ];
 
-  // A rejection always goes through the dialog, re-picked or not: the argument is what the
-  // idea's author is left with, so it is never written without the moderator seeing it.
   const choose = (value: Verdict) => {
     if (value === 1) {
       decide(1);
@@ -50,7 +48,7 @@ const ApprovalBar = ({ approval: { approved, comment, decide, pending }, classNa
     openModal(
       t('v2.scopes.ideas.approval.reason'),
       <RejectionForm
-        defaultValue={comment}
+        defaultValue={reason}
         onSubmit={async (reason) => {
           await decide(-1, reason);
           closeModal();
