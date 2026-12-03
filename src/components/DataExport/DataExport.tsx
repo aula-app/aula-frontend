@@ -1,46 +1,34 @@
-import { addMessage } from '@/services/messages';
+import { exportSelfData } from '@/services/users';
 import { useAppStore } from '@/store';
-import { UserType } from '@/types/Scopes';
-import { errorAlert, successAlert } from '@/utils';
+import { errorAlert } from '@/utils';
 import { Button, Stack, Typography } from '@mui/material';
+import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 import KnowMore from '../KnowMore';
-
-interface Props {
-  user: UserType;
-  onReload: () => void;
-}
 
 /**
  * Renders data export button
  * @component DataExport
  */
-const DataExport: React.FC<Props> = ({ user, onReload }) => {
+const DataExport: React.FC = () => {
   const { t } = useTranslation();
   const [, dispatch] = useAppStore();
 
-  const requestDataExport = async () => {
-    await addMessage({
-      msg_type: 6,
-      headline: `${t('requests.exportData.title', { var: user.displayname })}`,
-      body: `
----
-type: requestData
-id: ${user.hash_id}
-realname: ${user.realname}
-username: ${user.username}
-displayname: ${user.displayname}
-email: ${user.email}
----
-${t('requests.exportData.body', { var: user.displayname })}`,
-    }).then((response) => {
-      if (response.error) {
-        errorAlert(t(response.error), dispatch);
-        return;
-      }
-      successAlert(t('requests.changeName.request'), dispatch);
-      onReload();
-    });
+  const downloadDataExport = async () => {
+    const response = await exportSelfData();
+
+    if (response.error) {
+      errorAlert(t(response.error), dispatch);
+      return;
+    }
+
+    const file = document.createElement('a');
+    file.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(JSON.stringify(response.data));
+    file.download = `data_export_${dayjs().format('YYYY-MM-DD_HH:mm')}.txt`;
+    file.style.display = 'none';
+    document.body.appendChild(file);
+    file.click();
+    document.body.removeChild(file);
   };
 
   return (
@@ -52,9 +40,9 @@ ${t('requests.exportData.body', { var: user.displayname })}`,
       <Button
         variant="contained"
         color="info"
-        onClick={requestDataExport}
+        onClick={downloadDataExport}
         fullWidth
-        data-testid="request-data-export-button"
+        data-testid="download-data-export-button"
       >
         {t('requests.exportData.button')}
       </Button>
