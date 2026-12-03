@@ -125,11 +125,11 @@
           "approved": "Genehmigt",
           "waiting": "Warten",
           "rejected": "Nicht genehmigt",
-          "votedFor": "Sie haben dafür abgestimmt",
-          "votedNeutral": "Sie haben neutral abgestimmt",
-          "votedAgainst": "Sie haben dagegen abgestimmt",
-          "takenForward": "Wird umgesetzt",
-          "notTakenForward": "Wird nicht umgesetzt",
+          "votedFor": "Du hast dafür abgestimmt",
+          "votedNeutral": "Du hast neutral abgestimmt",
+          "votedAgainst": "Du hast dagegen abgestimmt",
+          "takenForward": "Angenommen",
+          "notTakenForward": "Nicht angenommen",
           "outcome": "Ergebnis"
         },
         "approval": {
