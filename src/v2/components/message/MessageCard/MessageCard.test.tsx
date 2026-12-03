@@ -9,6 +9,7 @@ import MessageCard from './MessageCard';
 const setMessageStatus = vi.fn();
 const checkPermissions = vi.fn();
 const dispatch = vi.fn();
+const addToast = vi.fn();
 
 vi.mock('@/services/messages', () => ({ setMessageStatus: (args: unknown) => setMessageStatus(args) }));
 vi.mock('@/utils', async (importOriginal) => ({
@@ -16,6 +17,7 @@ vi.mock('@/utils', async (importOriginal) => ({
   checkPermissions: (...args: unknown[]) => checkPermissions(...args),
 }));
 vi.mock('@/store', () => ({ useAppStore: () => [{}, dispatch] }));
+vi.mock('@/v2/components/ui/Toast/toastQueue', () => ({ addToast: (toast: unknown) => addToast(toast) }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en' } }) }));
 
 const message = (msg_type: number) =>
@@ -38,6 +40,7 @@ beforeEach(() => {
   setMessageStatus.mockReset().mockResolvedValue({ error: null });
   checkPermissions.mockReset().mockReturnValue(true);
   dispatch.mockReset();
+  addToast.mockReset();
 });
 
 describe('MessageCard', () => {
@@ -83,9 +86,7 @@ describe('MessageCard', () => {
 
     expect(setMessageStatus).toHaveBeenCalledWith({ message_id: 'm1', status: 3 });
     expect(onChanged).toHaveBeenCalled();
-    expect(dispatch).toHaveBeenCalledWith(
-      expect.objectContaining({ message: expect.objectContaining({ type: 'success' }) })
-    );
+    expect(addToast).toHaveBeenCalledWith(expect.objectContaining({ type: 'success' }));
   });
 
   it('keeps the message and shows the error when archiving fails', async () => {
@@ -97,7 +98,7 @@ describe('MessageCard', () => {
     await userEvent.click(screen.getByTestId(TEST_IDS.ARCHIVE_CONFIRM));
 
     expect(onChanged).not.toHaveBeenCalled();
-    expect(dispatch).toHaveBeenCalledWith(expect.objectContaining({ message: { message: 'nope', type: 'error' } }));
+    expect(addToast).toHaveBeenCalledWith({ message: 'nope', type: 'error' });
   });
 
   it('leaves the message alone when the confirmation is cancelled', async () => {

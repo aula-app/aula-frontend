@@ -62,13 +62,9 @@
   animation: toast-in 250ms ease-out;
 }
 
-@utility animate-toast-out {
-  animation: toast-out 200ms ease-in forwards;
-}
-
-@utility animate-toast-collapse {
-  overflow: hidden;
-  animation: toast-collapse 200ms ease-in forwards;
+/* Keeps keyboard focus from scrolling under visible toasts (WCAG 2.4.11). */
+* {
+  scroll-padding-top: var(--toast-inset, 0px);
 }
 
 /* MUI-like ripple animation */

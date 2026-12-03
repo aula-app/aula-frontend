@@ -59,6 +59,14 @@ const installStorage = (key: 'localStorage' | 'sessionStorage') => {
 installStorage('localStorage');
 installStorage('sessionStorage');
 
+if (typeof globalThis.ResizeObserver === 'undefined') {
+  globalThis.ResizeObserver = class ResizeObserver {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  } as unknown as typeof globalThis.ResizeObserver;
+}
+
 afterEach(() => {
   cleanup();
 });
