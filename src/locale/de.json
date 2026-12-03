@@ -133,7 +133,7 @@
           "outcome": "Ergebnis"
         },
         "approval": {
-          "decision": "Freigabe",
+          "decision": "Genehmigung",
           "reason": "Grund für die Ablehnung"
         }
       },
