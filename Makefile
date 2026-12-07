@@ -1,3 +1,10 @@
+.PHONY: backend-dev-setup
+backend-dev-setup:
+	docker compose exec backend-v2 true
+	# installs dev dependencies, missing from the Dockerfile
+	docker compose exec backend-v2 composer install --no-interaction --no-scripts --optimize-autoloader
+	docker compose restart backend-v2
+
 .PHONY: xdebug-v2-docker-setup
 xdebug-v2-docker-setup:
 	docker compose exec backend-v2 true

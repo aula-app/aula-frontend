@@ -28,7 +28,39 @@ Reach out to `dev [at] aula.de` for more information. <!-- @TODO: we should add 
 - Yarn (we use `yarn`, you could theoretically use `npm`)
 - Docker (if you want to build/publish/deploy using Docker)
 
-### Installation
+### Development, docker-compose
+
+1. Clone the repository:
+
+   ```
+   git clone https://github.com/aula-app/aula-frontend.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```
+   cd aula-frontend
+   ```
+
+3. Run backend (v2 + legacy) and frontend (vite devserver) in docker compose
+
+   ```
+   docker compose up
+   ```
+
+   The application will start in development mode.
+   Open <http://localhost:8080>.
+
+4. To run backend tests
+
+   ```
+   make backend-dev-setup
+   ./artisan test
+   ```
+
+### Development, backend docker-compose + frontend yarn dev
+
+#### Installation
 
 1. Clone the repository:
 
@@ -47,11 +79,11 @@ Reach out to `dev [at] aula.de` for more information. <!-- @TODO: we should add 
    yarn
    ```
 
-### Database Setup and Configuration
+#### Database Setup and Configuration
 
 4. Set up Aula's API Back End based on the [Aula's Backend Repository](https://github.com/aula-app/aula-backend).
 
-### Environment Configuration
+#### Environment Configuration
 
 5. Create a `.env` file based on the `.env.local` file:
    (TODO: out of date)
@@ -103,7 +135,7 @@ The Backend + On device steps are necessary to properly set `api_url` in localSt
 
 - edit .env, set `VITE_APP_API_URL=http://192.…:8080`
 - and *maybe* (TODO)  
-    `APP_FRONTEND_URL = http://192.…:3000`  
+    `APP_FRONTEND_URL = http://192.…:8080`  
     `APP_FRONTEND_HOST = http://192.…`
 - run frontend with `yarn --host` (or specify IP explicitly)
 

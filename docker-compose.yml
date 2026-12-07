@@ -45,6 +45,7 @@ services:
       # for resolution on Linux
       - "host.docker.internal:host-gateway"
     volumes:
+      - /opt/laravel/vendor
       - ${BACKEND_DIR}/app:/opt/laravel/app
       - ${BACKEND_DIR}/tests:/opt/laravel/tests
       # needed e.g. for AddAllCSVPestTest 
