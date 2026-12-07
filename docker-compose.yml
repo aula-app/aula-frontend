@@ -61,7 +61,7 @@ services:
         target: /opt/laravel/bootstrap/cache
         tmpfs:
           mode: 0o01777
-      # FIXME these don't work as expected. only folders auto-update
+      # Note: this will not auto-update like a directory mount; needs a restart on change
       - type: bind
         source: ${BACKEND_DIR}/.env
         target: /opt/laravel/.env
@@ -148,8 +148,7 @@ services:
     # and will fail with cryptically "node_modules mount path must be absolute"
     image: node:22.22-trixie-slim
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:3000:3000"
+    # TODO don't run yarn/npm as root?
     environment:
       VITE_APP_API_URL: http://127.0.0.1:8080
       VITE_APP_MULTI_AULA: https://neu.aula.de/instances
@@ -159,15 +158,7 @@ services:
       APP_FRONTEND_URL: http://127.0.0.1:3000
       APP_FRONTEND_HOST: http://127.0.0.1
     volumes:
-      # TODO just mount the whole folder, make sure node_modules cached? or just reuse?
-      - ./package.json:/app/package.json
-      - ./yarn.lock:/app/yarn.lock
-      - ./tailwind.config.js:/app/tailwind.config.js
-      - ./tsconfig.json:/app/tsconfig.json
-      - ./vite.config.mts:/app/vite.config.mts
-      - ./public:/app/public
-      - ./index.html:/app/index.html
-      - ./src:/app/src
+      - ./:/app
       - /app/node_modules
     command: sh -c "cd /app; yarn; yarn dev --host=frontend --port=80 --no-open"
 
