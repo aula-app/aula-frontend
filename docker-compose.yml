@@ -146,7 +146,7 @@ services:
   frontend:
     # alpine won't let us use volumes (esp. node_modules, but also package.json)
     # and will fail with cryptically "node_modules mount path must be absolute"
-    image: node:22.22-trixie
+    image: node:22.22-trixie-slim
     restart: unless-stopped
     ports:
       - "127.0.0.1:3000:3000"
