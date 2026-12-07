@@ -168,7 +168,7 @@ services:
       - ./index.html:/app/index.html
       - ./src:/app/src
       - /app/node_modules
-    command: sh -c "cd /app; yarn; yarn dev --host=0.0.0.0 --no-open"
+    command: sh -c "cd /app; yarn; yarn dev --host=frontend --port=80 --no-open"
 
   redis:
     image: redis:latest
