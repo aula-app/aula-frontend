@@ -5,6 +5,11 @@ backend-dev-setup:
 	docker compose exec backend-v2 composer install --no-interaction --no-scripts --optimize-autoloader
 	docker compose restart backend-v2
 
+.PHONY: backend-dev-permissions
+backend-dev-permissions:
+	sudo chown $(shell id -u):82 -Rv ../aula-backend/storage
+	sudo chmod u+wx,g+wx -Rv ../aula-backend/storage
+
 .PHONY: xdebug-v2-docker-setup
 xdebug-v2-docker-setup:
 	docker compose exec backend-v2 true
