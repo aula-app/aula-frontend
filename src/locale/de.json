@@ -9,9 +9,7 @@
     },
     "form": {
       "autocomplete": {
-        "noOptions": "Keine Treffer",
-        "results_one": "{{count}} Ergebnis",
-        "results_other": "{{count}} Ergebnisse"
+        "noOptions": "Keine Treffer"
       },
       "code": {
         "label": "Instanzcode"
@@ -58,9 +56,6 @@
         "version": "Version"
       },
       "code": {
-        "chip": "Instanzcode: {{var}}",
-        "label": "Instanzcode festlegen",
-        "title": "Instanzcode eingeben",
         "hint": "Bitte geben Sie den von Ihrer Schule bereitgestellten Instanzcode ein, um auf die Plattform zuzugreifen."
       },
       "login": {
@@ -77,7 +72,6 @@
         "hint": "Bitte versuchen Sie es später erneut oder wenden Sie sich an Ihre*n Administrator*in für weitere Informationen."
       },
       "recovery": {
-        "button": "Wiederherstellungs-E-Mail senden",
         "link": "Passwort vergessen?",
         "title": "Passwort wiederherstellen"
       },
@@ -193,7 +187,6 @@
     "ui": {
       "a11y": {
         "navigation": "Navigationsmenü",
-        "skipToContent": "Zum Hauptinhalt springen",
         "breadcrumb": {
           "label": "Breadcrumb-Navigation",
           "description": "Navigieren von {{var}} zu vorherigen Seiten",
@@ -203,21 +196,17 @@
       "actions": {
         "add": "{{var}} hinzufügen",
         "agree": "Zustimmen",
-        "close": "Schließen",
         "print": "Diese Seite drucken",
-        "remove": "{{var}} entfernen",
         "report": "Einen Fehler melden",
         "search": "Suchen",
         "searchAndSort": "Suchen und sortieren",
         "select": "{{var}} auswählen"
       },
       "announcement": {
-        "title": "Ankündigung",
         "button": "Verstanden",
         "helper": "Diese Ankündigung erfordert Ihre Zustimmung. Bitte aktivieren Sie das Kontrollkästchen, um fortzufahren."
       },
       "button": {
-        "cancel": "Abbrechen",
         "clear": "Löschen",
         "close": "Schließen",
         "confirm": "Bestätigen",
@@ -226,7 +215,6 @@
         "more": "Mehr Optionen",
         "report": "Inhalt melden",
         "share": "Ideen-Link kopieren",
-        "submit": "Übermitteln",
         "archive": "Archivieren",
         "unarchive": "Wiederherstellen"
       },
@@ -361,19 +349,15 @@
         },
         "users": "Personen",
         "search": "Suchen",
-        "staysInAula": "bleibt unverändert",
         "step": {
           "connect": "Melde dich zuerst beim Anbieter an. Damit wird dein aula-Konto verknüpft und die Schule erkannt."
         },
         "state": {
-          "confident": "eindeutig",
-          "ambiguous": "mehrdeutig",
           "pseudonym": "nur Pseudonym"
         },
         "columns": {
           "aula": "In aula",
           "provider": "Beim Anbieter",
-          "state": "Zuordnung",
           "merged": "Zusammengeführt"
         },
         "actions": {
@@ -537,48 +521,26 @@
   },
   "app": {
     "name": {
-      "icon": "Aula Bildungsplattform Symbol",
-      "logo": "Aula Bildungsplattform Logo"
+      "icon": "Aula Bildungsplattform Symbol"
     }
   },
   "auth": {
     "forgotPassword": {
       "button": "Passwort zurücksetzen",
-      "link": "Passwort vergessen?",
       "message": "Möchtest du wirklich ein neues Passwort für diesen Benutzer anfordern?",
       "messageEmail": "Alle ausgewählten Personen erhalten eine Anleitung zum Zurücksetzen ihrer Passwörter per E-Mail.",
       "messageNoEmail": "Einige der Nutzer haben keine E-Mail-Adresse hinterlegt. Bitte teile das generierte temporäre Passwort mit den betroffenen Nutzern.",
       "messageMultiple": "Möchtest du wirklich neue Passwörter für {{count}} {{target}} anfordern? {{var}}",
-      "recover": "Passwort wiederherstellen",
-      "recovery": "Passwort-Wiederherstellung",
       "success": "Das Passwort für das Konto wurde zurückgesetzt. Registrierte Benutzer erhalten einen Link zum Zurücksetzen in ihrer E-Mail.",
       "successfulUser": "Passwort-Reset für {{user}} angefordert. {{var}}",
       "successfulEmail": "Sie erhalten Anweisungen zum Zurücksetzen per E-Mail.",
       "successfulNoEmail": "Es ist keine E-Mail hinterlegt. Bitte gib das neue Passwort manuell weiter."
     },
-    "login": {
-      "button": "Login",
-      "instanceCode": "Instanzcode: {{var}} — zum Ändern klicken",
-      "label": "Nutzername",
-      "noAccount": "Du hast noch kein Konto?",
-      "reset_code": "neuer Code",
-      "title": "Anmelden"
-    },
-    "logout": "Logout",
     "messages": {
-      "agree": "Ich stimme den Nutzungsbedingungen und der Datenschutzrichtlinie zu",
-      "email": "Überprüfe deine E-Mail für weitere Anweisungen",
-      "welcome": "Willkommen bei aula!"
-    },
-    "oauth": {
-      "arialabel": "OAuth-Authentifizierung",
-      "button": "OAuth-Authentifizierung"
+      "email": "Überprüfe deine E-Mail für weitere Anweisungen"
     },
     "sso": {
-      "button": "Mit Eduplaces anmelden",
-      "bouncing": "Wir leiten dich gerade über Eduplaces an …",
-      "hint": "Du wirst kurz zu Eduplaces und iServ weitergeleitet",
-      "unsupportedBrowser": "Achtung: Für die SSO-Anmeldung (Eduplaces/IServ o.ä.) wird Safari {{version}} oder neuer benötigt. Bitte aktualisiere dein Gerät oder verwende einen anderen Browser."
+      "button": "Mit Eduplaces anmelden"
     },
     "password": {
       "change": "Passwort ändern",
@@ -596,12 +558,6 @@
       "oldPassword": "Temporäres Passwort",
       "set": "Passwort festlegen",
       "success": "Passwort erfolgreich geändert"
-    },
-    "register": {
-      "button": "Registrieren",
-      "name": "Vollständiger Name",
-      "title": "Konto erstellen",
-      "username": "Benutzername wählen"
     }
   },
   "clipboard": {
@@ -613,56 +569,31 @@
     "announcement": "Optionale Zustimmung",
     "message": "Keine Zustimmung"
   },
-  "delegation": {
-    "already": "Ihre Stimme ist bereits an Sie delegiert",
-    "confirm": "Bist du sicher, dass du das Stimmrecht für diese Ideenbox der folgenden Person {{var}} willst?",
-    "delegate": "Stimme übertragen",
-    "delegated": "{{var}} kann für dich abstimmen",
-    "label": "Delegation abstimmen",
-    "represent": "Du stimmst für mehrere Personen hier ab",
-    "revoke": "Delegation widerrufen",
-    "status": {
-      "delegated": "{{var}} delegierte Ideen",
-      "revoked": "Die Stimmrechtsübertragung für dieses Feld wurde widerrufen.",
-      "success": "Die Stimmabgabe für dieses Feld wurde delegiert.",
-      "undelegated": "{{var}} nicht delegiert Ideen"
-    }
-  },
   "deletion": {
     "confirm": "{{var}} löschen? Diese Aktion kann nicht rückgängig gemacht werden",
     "headline": "{{var}} löschen"
   },
   "errors": {
-    "404": "Seite nicht gefunden",
     "boundary": "Etwas ist schiefgelaufen",
     "boundaryDetails": "Fehlerdetails",
     "boundaryMessage": "Wir entschuldigen uns für die Unannehmlichkeiten. Bitte versuche die Seite zu aktualisieren.",
     "accountInactive": "Dein Account ist inaktiv",
     "accountSuspendDate": " bis zum {{var}}",
     "accountSuspended": "Dein Account wurde{{var}} gesperrt. Bitte kontaktiere deinen Administrator",
-    "appOutdated": "Deine App ist veraltet. Bitte aktualisiere Aula, um sie weiter zu nutzen.",
-    "appBelowRecommended": "Du nutzt Aula {{currentVersion}}, aber wir empfehlen ein Update auf {{recommendedVersion}}, um Probleme zu vermeiden.",
-    "appOutdatedImage": "Zwinkernde Charakterillustration als Erinnerung, die App zu aktualisieren",
     "boxClosed": "Diese Box nimmt keine neuen Ideen mehr an",
     "databaseError": "Daten konnten nicht abgerufen werden",
     "default": "Etwas ist schief gelaufen",
     "existingUser": "Benutzername und/oder E-Mail sind bereits vergeben",
     "failed": "Anfrage fehlgeschlagen",
-    "invalidCode": "Ungültiger Benutzercode",
     "invalidCredentials": "Ungültiger Benutzername oder Passwort",
     "invalidPassword": "Leider stimmt entweder Nutzername oder Passwort nicht.",
     "invalidToken": "Der angegebene Authentifizierungsschlüssel ist ungültig.",
     "network": "Netzwerkfehler",
     "noData": "Keine Daten verfügbar",
     "noServer": "Server ist nicht verfügbar",
-    "notFound": "Hier gibt es keine Neuigkeiten",
-    "notFoundImage": "Schlafende Charakterillustration für Seite nicht gefunden",
     "offline": "Der Zugang zu dieser Schule ist gesperrt. Bitte versuchen Sie es später wieder",
-    "schoolClosed": "Die Schule ist derzeit geschlossen. Bitte versuchen Sie es später wieder.",
     "schoolClosedImage": "Schlafende Charakterillustration für Seite 'Schule geschlossen'",
-    "schoolClosedHint": "Bitte versuchen Sie es später erneut oder kontaktieren Sie Ihren Administrator für weitere Informationen.",
     "timeout": "Zeitüberschreitung der Anfrage",
-    "unauthorized": "Diese Seite erfordert eine Authentifizierung",
     "sso": {
       "invalid_state": "Deine Anmeldesitzung ist abgelaufen oder ungültig. Bitte versuche es erneut.",
       "unknown_tenant": "Diese Schule ist nicht für Single Sign-On konfiguriert.",
@@ -711,41 +642,23 @@
       "violence": "Gewalt oder Drohungen"
     },
     "validation": {
-      "agreement": "Du musst zustimmen, um dich anzumelden",
       "contentTooLong": "Ihr {{scope}} ist zu lang (maximal {{max}} Zeichen)",
-      "duration": "Eine der Phasen muss mindestens einen Tag lang verfügbar sein",
       "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
-      "integer": "Bitte geben Sie eine ganze Zahl ein",
       "maxLength": "Muss kleiner sein als {{var}} Zeichen",
       "minLength": "Muss größer sein als {{var}} Zeichen",
-      "name": "Die Namen sollten nur Buchstaben enthalten",
-      "nonNegative": "Kann keine negative Zahl sein",
       "noOptions": "Keine Optionen verfügbar",
-      "optional": "Optional",
       "passwordMatch": "Passwörter müssen übereinstimmen",
-      "passwordRequirements": "Passwort Anforderungen",
       "passwordMinLength": "Mindestens {{count}} Zeichen",
       "passwordRequireUppercase": "Mindestens ein Großbuchstabe",
       "passwordRequireNumber": "Mindestens eine Zahl",
       "passwordRequireSymbol": "Mindestens ein Sonderzeichen",
-      "phone": "Bitte geben Sie eine gültige Telefonnummer ein",
-      "recipient": "Bitte wählen Sie einen Empfänger aus",
       "required": "Dieses Feld darf nicht leer sein",
       "titleTooLong": "Ihr {{scope}}-Titel ist zu lang (maximal {{max}} Zeichen)"
     }
   },
   "instance": {
-    "chip": "Code",
     "error": "Der Instanzcode ist ungültig",
-    "headline": "Schulname oder Instanz-Code eingeben:",
-    "placeholder": "Paulaschule",
-    "autocompleteHint": "Instanzcode",
-    "fetchTenantsError": "Fehler bei Übetragung; es stehen keine Schulnamen zur Verfügung, nur Instanzcodes",
-    "label": "Instanzcode",
-    "status": "Instanzstatus"
-  },
-  "patterns": {
-    "on": "{{a}} zur {{b}}"
+    "label": "Instanzcode"
   },
   "phases": {
     "approval": "Prüfung",
@@ -800,16 +713,11 @@
       "info": "Nach Datenschutzanforderungen (DSGVO) müssen Online-Dienste ihren Nutzer auf Anfrage alle gespeicherten Daten zur Verfügung stellen.",
       "legacyHint": "Bitte öffne dein Profil (Klick auf Name / Bild), und klicke dann unter Datenschutz / Kontodaten exportieren auf Datenexport herunterladen."
     },
-    "label": "Anfragen",
     "updateData": {
       "confirm": "Bist du sicher, dass du die Aktualisierung deiner Felder anfordern möchtest?",
       "headline": "Datenaktualisierungsanfrage",
       "validation": "Diese Aktion muss von einem Administrator validiert werden, um wirksam zu werden."
     }
-  },
-  "results": {
-    "approveConfirm": "Bist du sicher, dass du diese Idee genehmigen möchtest?",
-    "rejectConfirm": "Bist du sicher, dass du diese Idee nicht genehmigen möchtest?"
   },
   "roles": {
     "10": "Gast",
@@ -927,28 +835,9 @@
   },
   "settings": {
     "account": {
-      "dataUpdateText": "Sind Sie sicher, dass Sie die Aktualisierung Ihrer {{var}} anfordern möchten? Diese Aktion muss von einem Admin bestätigt werden, damit sie durchgeführt werden kann.",
       "delete": "Konto löschen",
-      "deleteRequest": "Datenlöschung angefordert",
       "deleteText": "Bist du sicher, dass du die Löschung deines Kontos anfordern möchtest? Alle deine Daten werden verloren gehen. Diese Aktion kann nicht rückgängig gemacht werden",
-      "export": "Kontodaten exportieren",
-      "exportBody": "Deine Datenanforderung ist verfügbar. Klicken zum Herunterladen",
-      "exportGranted": "Kontodatenexport gewährt",
-      "exportRequest": "Datenexport angefordert",
-      "update": "Daten aktualisieren",
-      "updateText": "Sind Sie sicher, dass Sie die Aktualisierung Ihrer Felder: {{var}} anfordern möchten? Diese Aktion sollte von einem Admin validiert werden, um durchgeführt zu werden"
-    },
-    "advanced": {
-      "headline": "Erweiterte Optionen",
-      "oauth": "OAuth aktivieren",
-      "offline": "Offline-Modus",
-      "registration": "Registrierung erlauben",
-      "system": "{{var}} Einstellungen"
-    },
-    "backup": {
-      "create": "Backup erstellen",
-      "headline": "Anweisungen zur Backup-Wiederherstellung",
-      "restore": "Backup wiederherstellen"
+      "export": "Kontodaten exportieren"
     },
     "columns": {
       "about_me": "Über mich",
@@ -1040,16 +929,6 @@
       "idp_user_id": "Typ",
       "idp_group_id": "Typ"
     },
-    "customFields": {
-      "form": "Benutzerdefiniertes Feld {{var}}",
-      "label": "Benutzerdefinierte Felder",
-      "updated": "Benutzerdefinierte Felder aktualisiert"
-    },
-    "general": {
-      "description": "Beschreibung",
-      "internal": "Interne Notizen",
-      "name": "Name"
-    },
     "labels": {
       "configuration": "Konfigurationen",
       "quorum": "Quorum",
@@ -1058,10 +937,8 @@
       "scope": "Geltungsbereich"
     },
     "messages": {
-      "create": "{{var}} erstellt",
       "notUpdated": "{{var}} nicht aktualisiert",
       "to": "An",
-      "update": "{{var}} aktualisieren",
       "updated": "{{var}} aktualisiert"
     },
     "panels": {
@@ -1078,16 +955,9 @@
     "time": {
       "actions": "Geplante Aktionen",
       "deleteMessage": "Bist du sicher, dass du diese geplante Aktion löschen möchtest?",
-      "endDate": "Enddatum",
-      "endDay": "Endtag",
-      "endTime": "Endzeit",
       "phase": "Phasendauern",
       "startDate": "Startdatum",
-      "inviteDate": "Einladungsdatum für neue Benutzer",
-      "startDay": "Starttag",
-      "startTime": "Startzeit",
-      "workdays": "Arbeitstage",
-      "workHours": "Arbeitszeiten"
+      "inviteDate": "Einladungsdatum für neue Benutzer"
     },
     "users": {
       "no_users": "keine Benutzer",
@@ -1143,22 +1013,12 @@
   "ui": {
     "accessibility": {
       "actionToolbar": "Aktionsleiste",
-      "breadcrumb": "Brotkrümel-Navigation",
-      "breadcrumbMenu": "Von {{page}} navigieren",
-      "schoolName": "Schulname",
       "clearFilter": "Filter löschen",
-      "codeCopied": "Instanzcode in die Zwischenablage kopiert",
       "columnHeader": "Spaltenkopf",
       "confirmDeletion": "Bestätige das Löschen von {{count}} {{type}}",
-      "content": "Inhalt",
-      "contentChanged": "Inhalt wurde geändert",
-      "contentLoaded": "Inhalt geladen",
-      "copyInstanceCode": "Instanzcode {{code}} in die Zwischenablage kopieren",
-      "dialogClosed": "Dialog geschlossen",
       "editingStarted": "Erstelle neue {{type}}",
       "editUserAvatar": "Benutzeravatar bearbeiten",
       "enterFilterValue": "Filterwert eingeben",
-      "errorOccurred": "Ein Fehler ist aufgetreten",
       "filterApplied": "Filter angewendet: {{field}} enthält {{value}}",
       "filterCleared": "Filter gelöscht",
       "filterFieldSelected": "Filterfeld {{field}} ausgewählt",
@@ -1171,52 +1031,31 @@
       "formSubmitted": "Formular erfolgreich übermittelt",
       "itemsDeleted": "{{count}} {{type}} gelöscht",
       "loading": "{{var}} wird geladen",
-      "menuClosed": "Navigationsmenü geschlossen",
-      "menuItemSelected": "{{item}} aus dem Navigationsmenü ausgewählt",
-      "modalClosed": "Dialog geschlossen",
-      "navigationMenu": "Navigation zu übergeordneten Seiten",
-      "modalOpened": "{{title}} Dialog geöffnet",
-      "navigationDescription": "Verwenden Sie die Pfeiltasten zur Navigation zwischen den Menüpunkten, Enter zum Auswählen und Escape zum Schließen des Menüs",
-      "newContent": "Neuer Inhalt verfügbar",
-      "pressToClose": "Drücken Sie Escape zum Schließen",
-      "pressToContinue": "Drücken Sie Enter zum Fortfahren, Escape zum Abbrechen",
       "processingRequest": "Ihre Anfrage wird verarbeitet",
       "requestedChanges": "Angeforderte Änderungen",
       "roomRolesList": "Raumrollen Liste",
       "selectFieldFirst": "Wähle zuerst ein Feld zum Filtern aus",
       "selectFilterField": "Wähle ein Feld zum Filtern aus",
-      "sidebarActions": "Seitenleistenaktionen",
       "sortColumn": "Sortieren nach {{column}}, aktuell {{direction}}",
       "tableCell": "Tabellenzelle",
       "tableData": "Tabellendaten",
-      "add": "Hinzufügen",
-      "addComment": "Kommentar hinzufügen",
-      "addIdea": "Idee hinzufügen",
       "scheduledActionsTable": "Geplante Aktionen",
-      "togglePasswordVisibility": "Passwortsichtbarkeit umschalten",
-      "updatingContent": "Inhalt wird aktualisiert"
+      "togglePasswordVisibility": "Passwortsichtbarkeit umschalten"
     },
     "announcement": {
-      "close": "Ankündigung schließen",
       "title": "Ankündigung"
     },
     "common": {
       "all": "Alle",
-      "and": "und",
       "back": "Zurück",
       "dismiss": "Schließen",
       "from": "von",
       "next": "nächste",
       "no": "Nein",
-      "noContent": "Kein Inhalt verfügbar",
-      "on": "an",
       "or": "oder",
-      "search": "Suchen",
-      "success": "Erfolg",
       "to": "zu",
       "yes": "Ja"
     },
-    "darkMode": "Dunkelmodus",
     "empty": {
       "announcements": {
         "description": "Es wurden noch keine Ankündigungen erstellt.",
@@ -1278,13 +1117,11 @@
     "files": {
       "download": "Beispieldatei herunterladen",
       "image": {
-        "change": "Bild ändern",
         "label": "Bild",
         "upload": "Klicken, um ein Bild auszuwählen"
       },
       "upload": "Datei hochladen"
     },
-    "lightMode": "Hellermodus",
     "pagination": {
       "rowsPerPage": "Zeilen pro Seite:"
     },
@@ -1316,23 +1153,8 @@
       "updates": "Aktualisierungen",
       "users": "Benutzer"
     },
-    "sort": {
-      "asc": "Aufsteigend",
-      "ascending": "aufsteigend",
-      "by": "Sortieren nach",
-      "created": "Erstelldatum",
-      "default": "Standardsortierung",
-      "desc": "Absteigend",
-      "descending": "absteigend",
-      "direction": "Sortierrichtung",
-      "importance": "Wichtigkeit",
-      "updated": "Aktualisiert am"
-    },
     "units": {
       "days": "Tage",
-      "ideas": "Ideen",
-      "likes": "Likes",
-      "updates": "Updates",
       "votes": "Stimmen"
     }
   },
@@ -1354,48 +1176,12 @@
     "welcome": "Willkommen",
     "about": "Über aula",
     "inbox": "Inbox",
-    "messages": "Nachrichten",
-    "announcements": "Ankündigungen",
-    "announcement": "Ankündigung",
-    "message": "Nachricht",
-    "report": "Meldung",
-    "phase": "Phase {{phase}}",
-    "room": "Raum",
-    "roomPhase": "{{room}} - Phase {{phase}}",
-    "idea": "Idee",
-    "ideaBox": "Ideenbox",
     "updates": "Aktualisierungen",
-    "offline": "Offline",
-    "notFound": "Seite nicht gefunden",
     "settings": {
-      "profile": "Mein Profil",
-      "announcements": "Ankündigungen verwalten",
-      "boxes": "Boxen verwalten",
-      "configuration": "Konfiguration",
-      "ideas": "Ideen verwalten",
-      "messages": "Nachrichten verwalten",
-      "reports": "Meldungen verwalten",
-      "bugs": "Fehler verwalten",
-      "requests": "Anfragen verwalten",
-      "rooms": "Räume verwalten",
-      "users": "Benutzer verwalten"
+      "profile": "Mein Profil"
     }
   },
-  "weekDays": {
-    "friday": "Freitag",
-    "monday": "Montag",
-    "saturday": "Samstag",
-    "sunday": "Sonntag",
-    "thursday": "Donnerstag",
-    "tuesday": "Dienstag",
-    "wednesday": "Mittwoch"
-  },
   "idp": {
-    "claim": {
-      "banner": "Hast du schon ein aula-Konto? Melde dich einmal mit deinem aula-Passwort an, damit deine Beiträge erhalten bleiben.",
-      "noAccount": "Ich habe noch kein aula-Konto",
-      "declineFailed": "Das hat nicht geklappt. Bitte melde dich erneut an."
-    },
     "setup": {
       "title": "Wir richten deine Schule ein",
       "body": "Deine Klassen und Mitschüler:innen werden gerade geladen. Das dauert nur einen Moment.",
