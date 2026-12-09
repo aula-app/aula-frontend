@@ -5,7 +5,8 @@ import * as shared from '../support/utils';
 const host = shared.getHost();
 
 export const clickOnPageItem = async (page: Page, text: string) => {
-  const item = page.getByText(text);
+  // Closed <dialog>s keep their content mounted.
+  const item = page.getByText(text).filter({ visible: true });
   await expect(item).toBeVisible();
   await item.click();
 };
@@ -16,7 +17,7 @@ export const clickOnLink = async (page: Page, path: string) => {
 };
 
 export const ensureUrl = async (page: Page, path: string, forceRefresh: boolean = false) => {
-  if (!forceRefresh && (page.url() === `${host}${path}`)) {
+  if (!forceRefresh && page.url() === `${host}${path}`) {
     return;
   }
 
@@ -75,8 +76,19 @@ export const goToHome = async (page: Page) => {
   // a fresh room list. Without this, a stale home page loaded before another
   // worker created a room never shows that room's card.
   await page.goto(host, { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#rooms-heading')).toBeVisible();
+  await expect(page.getByTestId(TEST_IDS.SCOPE_TITLE)).toBeVisible();
 };
+
+/**
+ * One of the dashboard's activity links (the sidebar links to the same paths); its name carries the new-items count
+ * @param page - Page on a view with the dashboard
+ * @param path - The link's target, e.g. '/messages'
+ */
+export const dashboardActivityLink = (page: Page, path: string) =>
+  page
+    .locator('section')
+    .filter({ has: page.getByTestId('dashboard-toggle') })
+    .locator(`a[href="${path}"]`);
 
 export const goToRoom = async (page: Page, roomName: string) => {
   await goToHome(page);
@@ -148,16 +160,4 @@ export const goToMessagesSettings = async (page: Page, forceRefresh: boolean = f
 
 export const goToAnnouncementsSettings = async (page: Page, forceRefresh: boolean = false) => {
   await ensureUrl(page, '/settings/announcements', forceRefresh);
-};
-
-export const goToReportsSettings = async (page: Page, forceRefresh: boolean = false) => {
-  await ensureUrl(page, '/settings/reports', forceRefresh);
-};
-
-export const goToBugsSettings = async (page: Page, forceRefresh: boolean = false) => {
-  await ensureUrl(page, '/settings/bugs', forceRefresh);
-};
-
-export const goToRequestsSettings = async (page: Page, forceRefresh: boolean = false) => {
-  await ensureUrl(page, '/settings/requests', forceRefresh);
 };

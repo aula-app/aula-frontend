@@ -31,7 +31,7 @@ const AppReducer: React.Reducer<AppStoreState, AppAction> = (state, action) => {
       return {
         ...state,
         lastScroll: action.lastScroll,
-        lastIdeaList: action.lastIdeaList
+        lastIdeaList: action.lastIdeaList,
       };
     case 'HAS_CONSENT':
       return {
@@ -50,17 +50,6 @@ const AppReducer: React.Reducer<AppStoreState, AppAction> = (state, action) => {
         ...state,
         darkMode,
       };
-    }
-    case 'ADD_POPUP': {
-      return state.messages.find((messages) => messages.message === action?.message.message) // prevent duplicates
-        ? state
-        : { ...state, messages: [...state.messages, action?.message] };
-    }
-    case 'REMOVE_POPUP': {
-      return { ...state, messages: [...state.messages.filter((e, i) => i !== action?.index)] };
-    }
-    case 'REMOVE_ALL_POPUP': {
-      return { ...state, messages: [] };
     }
     default:
       return state;

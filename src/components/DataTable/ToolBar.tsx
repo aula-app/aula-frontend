@@ -1,7 +1,7 @@
 import AppIcon from '@/components/AppIcon';
 import { SettingNamesType } from '@/types/SettingsTypes';
 import { announceToScreenReader, checkPermissions } from '@/utils';
-import { WarningAmber } from '@mui/icons-material';
+import WarningAmber from '@mui/icons-material/WarningAmber';
 import {
   Button,
   Dialog,
@@ -14,7 +14,6 @@ import {
 } from '@mui/material';
 import React, { useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-
 
 type Props = {
   extraTools?: ({ items }: { items: Array<string> }) => JSX.Element;
