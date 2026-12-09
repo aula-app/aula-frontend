@@ -86,7 +86,10 @@ test.describe('IdP Management - synced rooms and SSO users', () => {
 
   test('Rooms table shows where each room comes from', async ({ newPageFor }) => {
     const adminPage = await newPageFor('admin');
-    // The e2e stack has no v2 backend, so the provider name is served here.
+    // The e2e stack has no v2 backend, so SSO status and the provider name are served here.
+    await adminPage.route('**/api/v2/auth/sso/status', (route) =>
+      route.fulfill({ json: { enabled: true, required: false, provider: 'eduplaces' } })
+    );
     await adminPage.route('**/api/v2/auth/idp/import-status', (route) =>
       route.fulfill({ json: { ready: true, status: 'completed', provider: 'eduplaces' } })
     );

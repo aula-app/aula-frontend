@@ -11,13 +11,17 @@
 @source inline("{hover,active}:bg-{primary,secondary,error}/{10,20}");
 
 /* Semantic state colors */
-@source inline("{bg,text,border}-{error,warning,info,success}");
-@source inline("{bg,text,border}-{error,warning,info,success}-fg");
+@source inline("{bg,text,border}-{error,warning,info,success,neutral}");
+@source inline("{bg,text,border}-{error,warning,info,success,neutral}-fg");
+/* -light/-active exist for these three only, and ProgressBar builds them from a tone name */
+@source inline("{bg,text}-{error,success,neutral}-{light,active}");
 
 /* Phase colors — base, hover, and active states */
 @source inline("{bg,text}-{wild,discussion,approval,voting,results}");
 @source inline("{bg,text}-{wild,discussion,approval,voting,results}-active");
 @source inline("{hover,active}:bg-{wild,discussion,approval,voting,results}-active");
+@source inline("@md:bg-{wild,discussion,approval,voting,results}");
+@source inline("{bg,text}-{wild,discussion,approval,voting,results}-{light,fg}");
 @source inline("border-l-4");
 
 /* Toast slide animations */
@@ -58,13 +62,9 @@
   animation: toast-in 250ms ease-out;
 }
 
-@utility animate-toast-out {
-  animation: toast-out 200ms ease-in forwards;
-}
-
-@utility animate-toast-collapse {
-  overflow: hidden;
-  animation: toast-collapse 200ms ease-in forwards;
+/* Keeps keyboard focus from scrolling under visible toasts (WCAG 2.4.11). */
+* {
+  scroll-padding-top: var(--toast-inset, 0px);
 }
 
 /* MUI-like ripple animation */
