@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 /**
  * Rechecked when `instanceCode` changes. `undefined` until the first answer;
  * `null` if the backend can't answer or a new code is being checked.
- * Polls until useInstanceGuard has written api_url.
+ * Polls until api_url is set.
  */
 export function useSsoStatus(instanceCode?: string): SsoStatus | null | undefined {
   const [result, setResult] = useState<{ instanceCode?: string; status: SsoStatus | null }>();

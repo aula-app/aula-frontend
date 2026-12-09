@@ -37,7 +37,7 @@ export const useLoginSubmit = (instanceCode?: string) => {
   const ssoAvailable = ssoStatus?.enabled === true;
   const ssoEnforced = ssoAvailable && ssoStatus?.required === true;
   const showPasswordLogin = !ssoEnforced || ssoLinkToken !== null;
-  const ssoStatusPending = ssoLinkToken === null && ssoStatus === undefined;
+  const ssoStatusPending = !!instanceCode && ssoLinkToken === null && ssoStatus === undefined;
 
   useEffect(() => {
     const ssoError = searchParams.get('sso_error');
@@ -159,7 +159,6 @@ export const useLoginSubmit = (instanceCode?: string) => {
     }
   };
 
-  // Eduplaces launches land with ?via=eduplaces.
   useEffect(() => {
     if (searchParams.get('via') !== 'eduplaces') return;
     if (ssoStatus === undefined) return;

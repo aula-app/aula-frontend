@@ -13,6 +13,7 @@ vi.mock('@/utils', () => ({ localStorageGet: () => false, MIN_SSO_SAFARI_VERSION
 vi.mock('@/services/instance', () => ({
   validateAndSaveInstanceCode: (code: string) => validateAndSaveInstanceCode(code),
 }));
+vi.mock('@/services/requests-v2', () => ({ getTenantInstancesRequest: async () => [] }));
 vi.mock('./useLoginSubmit', () => ({
   useLoginSubmit: () => ({
     onSubmit,
