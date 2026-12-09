@@ -14,6 +14,3 @@ export const toVerdict = (stored: unknown): Verdict | null => {
   const value = Number(stored);
   return value === 1 ? 1 : value === -1 ? -1 : null;
 };
-
-/** Don't test `is_winner` for truthiness: -1 is truthy. */
-export const isWinner = (stored: unknown): boolean => toVerdict(stored) === 1;

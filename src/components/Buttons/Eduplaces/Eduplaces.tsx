@@ -2,7 +2,7 @@ import { ButtonHTMLAttributes, forwardRef } from 'react';
 import './Eduplaces.css';
 
 /** Brand button variants, per the Eduplaces partner guidelines. */
-export type EduplacesVariant = 'purple-outline' | 'purple' | 'space' | 'mono-outline' | 'mono';
+type EduplacesVariant = 'purple-outline' | 'purple' | 'space' | 'mono-outline' | 'mono';
 
 interface EduplacesProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Brand color variant. Only Eduplaces brand styles are permitted. */

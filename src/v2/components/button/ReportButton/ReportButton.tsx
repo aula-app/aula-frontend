@@ -17,9 +17,8 @@ interface ReportButtonProps {
 }
 
 /**
- * Reports an item for moderation. Reuses the v1 `ReportForms` (claim picker +
- * note) for now; the submitted claim and location are folded into the report
- * body, matching the v1 report flow.
+ * Reports an item for moderation. The submitted claim and location are folded
+ * into the report body, matching the v1 report flow.
  */
 const ReportButton = ({ scopeLabel, subject, onOpen }: ReportButtonProps) => {
   const { t } = useTranslation();

@@ -59,7 +59,7 @@ export interface TenantInstance {
   name: string;
 }
 
-export type GetTenantInstancesResponse = TenantInstance[];
+type GetTenantInstancesResponse = TenantInstance[];
 
 export const getTenantInstancesRequest = async (): Promise<GetTenantInstancesResponse> => {
   const centralApiUrl = getRuntimeConfig().CENTRAL_API_URL;

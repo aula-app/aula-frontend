@@ -1,4 +1,4 @@
-import { ConfigResponse, InstanceResponse, OnlineOptions } from '@/types/Generics';
+import { InstanceResponse, OnlineOptions } from '@/types/Generics';
 import { databaseRequest, GenericResponse } from './requests';
 import { RoleTypes } from '@/types/SettingsTypes';
 import { CommandType } from '@/types/Scopes';
@@ -15,20 +15,6 @@ export async function getDefaultDurations(): Promise<DefaultDurationsResponse> {
   });
 
   return response as DefaultDurationsResponse;
-}
-
-interface DefaultConfigResponse extends GenericResponse {
-  data: ConfigResponse;
-}
-
-export async function getGlobalConfigs(): Promise<DefaultConfigResponse> {
-  const response = await databaseRequest({
-    model: 'Settings',
-    method: 'getGlobalConfig',
-    arguments: {},
-  });
-
-  return response as DefaultConfigResponse;
 }
 
 interface DefaultSettingsResponse extends GenericResponse {

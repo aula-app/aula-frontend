@@ -1,6 +1,6 @@
 import { databaseRequest, GenericListRequest, GenericResponse } from '@/services/requests';
 import { StatusTypes } from '@/types/Generics';
-import { DelegationType, UserType } from '@/types/Scopes';
+import { UserType } from '@/types/Scopes';
 import { RoleTypes } from '@/types/SettingsTypes';
 
 interface GetUserResponse extends GenericResponse {
@@ -235,125 +235,6 @@ export async function removeUserRoom(user_id: string, room_id: string): Promise<
     method: 'removeUserFromRoom',
     arguments: { user_id, room_id },
   });
-
-  return response as GenericResponse;
-}
-
-/**
- * Gets a list of possible delegates, filtering non voting roles, and including availability status from delegation
- */
-
-export type DelegateType = {
-  hash_id: string;
-  username: string;
-  displayname: string;
-  realname: string;
-  is_delegate: 0 | 1;
-};
-
-interface PossibleDelegateResponse extends GenericResponse {
-  data: DelegateType[];
-}
-
-interface PossibleDelegationsRequest {
-  room_id: string;
-  topic_id: string;
-}
-
-export async function getPossibleDelegations(args: PossibleDelegationsRequest): Promise<PossibleDelegateResponse> {
-  const response = await databaseRequest(
-    {
-      model: 'User',
-      method: 'getPossibleDelegations',
-      arguments: args,
-    },
-    ['user_id']
-  );
-
-  return response as PossibleDelegateResponse;
-}
-
-/**
- * Gets an box delegation status from the database
- */
-
-interface GetDelegationResponse extends GenericResponse {
-  data: DelegationType[] | null;
-}
-
-export const getDelegations = async (box_id: string): Promise<GetDelegationResponse> => {
-  const response = await databaseRequest(
-    {
-      model: 'User',
-      method: 'getDelegationStatus',
-      arguments: {
-        topic_id: box_id,
-      },
-    },
-    ['user_id']
-  );
-
-  return response as GetDelegationResponse;
-};
-
-/**
- * Gets an box delegation status from the database
- */
-
-interface GetReceivedDelegationsResponse extends GenericResponse {
-  data: UserType[] | null;
-}
-
-export const getReceivedDelegations = async (box_id: string): Promise<GetReceivedDelegationsResponse> => {
-  const response = await databaseRequest(
-    {
-      model: 'User',
-      method: 'getReceivedDelegations',
-      arguments: {
-        topic_id: box_id,
-      },
-    },
-    ['user_id']
-  );
-
-  return response as GetReceivedDelegationsResponse;
-};
-
-/**
- * Add delegation
- */
-
-export async function delegateVote(target_id: string, topic_id: string): Promise<GenericResponse> {
-  const response = await databaseRequest(
-    {
-      model: 'User',
-      method: 'delegateVoteRight',
-      arguments: {
-        user_id_target: target_id,
-        topic_id,
-      },
-    },
-    ['user_id', 'updater_id']
-  );
-
-  return response as GenericResponse;
-}
-
-/**
- * Remove delegation
- */
-
-export async function revokeDelegation(topic_id: string): Promise<GenericResponse> {
-  const response = await databaseRequest(
-    {
-      model: 'User',
-      method: 'giveBackAllDelegations',
-      arguments: {
-        topic_id,
-      },
-    },
-    ['user_id']
-  );
 
   return response as GenericResponse;
 }

@@ -9,7 +9,7 @@ const sanitizeVersion = (version: string | null | undefined): string | null => {
   return normalized?.version ?? null;
 };
 
-export const compareVersions = (v1: string, v2: string): number => {
+const compareVersions = (v1: string, v2: string): number => {
   const cleanV1 = sanitizeVersion(v1);
   const cleanV2 = sanitizeVersion(v2);
 
@@ -30,8 +30,4 @@ export const compareVersions = (v1: string, v2: string): number => {
 
 export const isVersionOutdated = (current: string, minimum: string): boolean => {
   return compareVersions(current, minimum) < 0;
-};
-
-export const isVersionBelowRecommended = (current: string, recommended: string): boolean => {
-  return compareVersions(current, recommended) < 0;
 };
