@@ -3,13 +3,12 @@ import { CandidateKind, MergeCandidate } from '@/services/idpMigration';
 import { useTranslation } from 'react-i18next';
 import SortSelect from '@/v2/components/input/SortSelect';
 import TextInput from '@/v2/components/input/TextInput';
-import Tooltip from '@/v2/components/ui/Tooltip';
 import { useListSort } from '@/v2/hooks/useListSort';
 import { isPair, Members, resultOf, rivalsOf, rowKind, SORTS } from './candidates';
 import MatchCell from './MatchCell';
 import MemberCount from './MemberCount';
 import EntityMeta from './EntityMeta';
-import { CARD, CHIP, CONTENT, FOCUS, toneFor } from './styles';
+import { CARD, CHIP, CONTENT, ON_BORDER, toneFor } from './styles';
 import OutcomeTag from './OutcomeTag';
 import { useMatching } from './useMatching';
 
@@ -131,8 +130,6 @@ const ReviewTable: React.FC<Props> = ({
                   ? t('v2.ui.idpSync.pendingContested', { count: rivals })
                   : null;
 
-              const tag = <OutcomeTag kind={kindOfRow} data-testid={`idp-review-outcome-${row.id}`} />;
-
               return (
                 <tr
                   key={row.id}
@@ -159,24 +156,7 @@ const ReviewTable: React.FC<Props> = ({
                   />
 
                   <td className={`${CARD} ${tone} relative ${problem ? 'ring-2 ring-error-fg' : ''}`}>
-                    {/* On the border, so the row keeps no line for it. */}
-                    <span className="absolute top-0 right-0 z-1 translate-x-1 -translate-y-1/2">
-                      {kindOfRow === 'pending' ? (
-                        <Tooltip
-                          tapToShow
-                          className="px-3 text-sm text-text-primary"
-                          content={t('v2.ui.idpSync.pending')}
-                          data-testid={`idp-review-note-${row.id}`}
-                        >
-                          {/* Focusable, or the tooltip is unreachable by keyboard. */}
-                          <span tabIndex={0} className={`cursor-help rounded-full ${FOCUS}`}>
-                            {tag}
-                          </span>
-                        </Tooltip>
-                      ) : (
-                        tag
-                      )}
-                    </span>
+                    <OutcomeTag kind={kindOfRow} className={ON_BORDER} data-testid={`idp-review-outcome-${row.id}`} />
 
                     <span className={`flex flex-wrap items-center gap-2 min-w-0 ${CONTENT}`}>
                       <EntityMeta

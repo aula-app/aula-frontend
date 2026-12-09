@@ -26,6 +26,13 @@
         "filterRoom": "Room",
         "allRooms": "All rooms",
         "noClasses": "No class",
+        "archived": "Archived",
+        "filterArchived": "Show",
+        "archivedFilter": {
+          "all": "All",
+          "archived": "Archived",
+          "active": "Not archived"
+        },
         "filterPerson": "Person",
         "allPeople": "Everybody",
         "members_one": "{{count}} person",
@@ -132,7 +139,6 @@
         "leaveWarning": "Are you sure you want to exit this view? All your work will be lost.",
         "leaveRebuild": "This list was built when the review started, so opening it again builds a fresh one from the people, classes and memberships as they are then.",
         "resetWarning": "Resetting discards every match you have made and rebuilds the table from the provider’s data, exactly as it was at the start.",
-        "pending": "Proposed, not confirmed: only a confirmed match is merged.",
         "pendingContested_one": "Also proposed for {{count}} other person. Confirming this one unlinks the other.",
         "pendingContested_other": "Also proposed for {{count}} other people. Confirming this one unlinks the others.",
         "problems": {
@@ -154,7 +160,8 @@
           "pending": "Proposed — confirm it, or both stay as they are.",
           "create": "Only at the provider — a new aula account is made.",
           "keep": "Only in aula — stays as it is.",
-          "empty": "Empty space where you can assign a match."
+          "empty": "Empty space where you can assign a match.",
+          "archived": "Archived in aula — often last year's class or a former account."
         },
         "legendTitle": "Legend:"
       }

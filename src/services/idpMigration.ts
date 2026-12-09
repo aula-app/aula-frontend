@@ -9,6 +9,7 @@ export type CandidateOutcome = 'confident' | 'ambiguous' | 'none';
 export interface RoomRef {
   id: number;
   name: string;
+  status?: number;
 }
 
 export interface GroupRef {
@@ -24,6 +25,8 @@ export interface MergeCandidate {
   idp_name_kind: 'real' | 'pseudonym' | null;
   local_id: number | null;
   local_name: string | null;
+  /** Of the aula record; null without one. */
+  local_status?: number | null;
   /** Users only. */
   local_displayname?: string | null;
   local_realname?: string | null;
