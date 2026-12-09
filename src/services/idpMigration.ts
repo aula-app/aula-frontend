@@ -178,3 +178,26 @@ export const getIdpProvider = (): Promise<string | null> => {
 
   return providerPromise;
 };
+
+/** No bearer token: the one-shot link token is the only credential. */
+export const declineAccountClaim = async (ssoLinkToken: string): Promise<string | null> => {
+  try {
+    const response = await fetch(`${apiUrl()}/api/v2/auth/sso/link/decline`, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        'aula-instance-code': localStorageGet('code') ?? '',
+      },
+      body: JSON.stringify({ sso_link_token: ssoLinkToken }),
+    });
+
+    if (!response.ok) return null;
+
+    const body = await response.json();
+
+    return body?.JWT ?? null;
+  } catch {
+    return null;
+  }
+};

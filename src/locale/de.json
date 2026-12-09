@@ -187,6 +187,7 @@
     "ui": {
       "a11y": {
         "navigation": "Navigationsmenü",
+        "loading": "Wird geladen",
         "breadcrumb": {
           "label": "Breadcrumb-Navigation",
           "description": "Navigieren von {{var}} zu vorherigen Seiten",
@@ -540,7 +541,9 @@
       "email": "Überprüfe deine E-Mail für weitere Anweisungen"
     },
     "sso": {
-      "button": "Mit Eduplaces anmelden"
+      "button": "Mit Eduplaces anmelden",
+      "hint": "Du wirst kurz zu Eduplaces und iServ weitergeleitet",
+      "unsupportedBrowser": "Achtung: Für die SSO-Anmeldung (Eduplaces/IServ o.ä.) wird Safari {{version}} oder neuer benötigt. Bitte aktualisiere dein Gerät oder verwende einen anderen Browser."
     },
     "password": {
       "change": "Passwort ändern",
@@ -658,6 +661,8 @@
   },
   "instance": {
     "error": "Der Instanzcode ist ungültig",
+    "autocompleteHint": "Instanzcode",
+    "fetchTenantsError": "Fehler bei Übetragung; es stehen keine Schulnamen zur Verfügung, nur Instanzcodes",
     "label": "Instanzcode"
   },
   "phases": {
@@ -1182,6 +1187,11 @@
     }
   },
   "idp": {
+    "claim": {
+      "banner": "Hast du schon ein aula-Konto? Melde dich einmal mit deinem aula-Passwort an, damit deine Beiträge erhalten bleiben.",
+      "noAccount": "Ich habe noch kein aula-Konto",
+      "declineFailed": "Das hat nicht geklappt. Bitte melde dich erneut an."
+    },
     "setup": {
       "title": "Wir richten deine Schule ein",
       "body": "Deine Klassen und Mitschüler:innen werden gerade geladen. Das dauert nur einen Moment.",
