@@ -9,14 +9,18 @@ import ResetPasswordView from '@/v2/views/public/ResetPassword';
 import SetPasswordView from '@/v2/views/public/SetPassword';
 import { OAuthLogin } from '@/views/Public';
 
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
+
+const RecoveryGuard = () => {
+  const isSsoRequired = useSsoRequired();
+  return isSsoRequired ? <Navigate to="/login" replace /> : <Recovery />;
+};
 
 /**
  * List of routes available only for anonymous users
  */
 const PublicRoutes = () => {
   useInstanceGuard();
-  const isSsoRequired = useSsoRequired();
 
   return (
     <Routes>
@@ -25,13 +29,9 @@ const PublicRoutes = () => {
       <Route path="login/*" element={<Login />} />
       <Route path="offline" element={<OfflineView />} />
       <Route path="oauth-login/:jwt_token" element={<OAuthLogin />} />
-      {isSsoRequired === false && (
-        <>
-          <Route path="password/" element={<ResetPasswordView />} />
-          <Route path="password/:key" element={<SetPasswordView />} />
-          <Route path="recovery/*" element={<Recovery />} />
-        </>
-      )}
+      <Route path="password/" element={<ResetPasswordView />} />
+      <Route path="password/:key" element={<SetPasswordView />} />
+      <Route path="recovery/*" element={<RecoveryGuard />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
