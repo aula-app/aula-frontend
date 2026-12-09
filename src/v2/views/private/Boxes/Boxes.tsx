@@ -2,10 +2,9 @@ import { addBox } from '@/services/boxes';
 import { TEST_IDS } from '@/test-ids';
 import { BoxType } from '@/types/Scopes';
 import { RoomPhases } from '@/types/SettingsTypes';
-import { checkPermissions } from '@/utils';
+import { checkPermissions, PHASE } from '@/utils';
 import Fab from '@/v2/components/button/Fab/Fab';
-import IconButton from '@/v2/components/button/IconButton';
-import SelectInput from '@/v2/components/input/SelectInput';
+import SortSelect from '@/v2/components/input/SortSelect';
 import TextInput from '@/v2/components/input/TextInput';
 import ListPageLayout from '@/v2/components/layout/ListPageLayout';
 import FeedbackState from '@/v2/components/ui/FeedbackState';
@@ -13,12 +12,16 @@ import Icon from '@/v2/components/ui/Icon/Icon';
 import ScopeTitle from '@/v2/components/ui/ScopeTitle';
 import ScrollList from '@/v2/components/ui/ScrollList';
 import { BoxForm } from '@/v2/forms';
+import { syncBoxIdeas } from '@/v2/forms/BoxForm/syncBoxIdeas';
 import { ListFilterConfig, useListFilter } from '@/v2/hooks/useListFilter';
 import { useModal } from '@/v2/hooks/useModal';
-import React, { useState } from 'react';
+import { useToast } from '@/v2/hooks/useToast';
+import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import BoxCard from '@/v2/components/box/BoxCard';
+import { useBoxIdeas } from '@/v2/hooks/useBoxIdeas';
+import { useIdeaVotes } from '@/v2/hooks/useIdeaVotes';
 import { useBoxesByRoom } from './useBoxesByRoom';
 
 const boxesFilterConfig: ListFilterConfig<BoxType> = {
@@ -29,10 +32,10 @@ const boxesFilterConfig: ListFilterConfig<BoxType> = {
 const Boxes: React.FC = () => {
   const { t } = useTranslation();
   const { room_id, phase } = useParams<{ room_id: string; phase: `${RoomPhases}` }>();
-  const currentPhase = phase ?? '0';
+  const currentPhase = phase ?? PHASE.wild;
   const { openModal, closeModal } = useModal();
+  const { toast } = useToast();
   const { boxes, isLoading, error, refetch } = useBoxesByRoom(room_id, currentPhase);
-  const [formError, setFormError] = useState<string | null>(null);
   const {
     visibleItems: visibleBoxes,
     searchQuery,
@@ -44,11 +47,21 @@ const Boxes: React.FC = () => {
     setReversed,
   } = useListFilter(boxes, boxesFilterConfig, `boxes-${room_id}-${currentPhase}`);
 
+  // Full list, so searching doesn't refetch.
+  const { ideas: boxIdeas, refetch: refetchBoxIdeas } = useBoxIdeas(boxes);
+
+  const handleBoxChanged = () => {
+    refetch();
+    refetchBoxIdeas();
+  };
+
+  const allIdeas = useMemo(() => Object.values(boxIdeas).flat(), [boxIdeas]);
+  const votes = useIdeaVotes(allIdeas, currentPhase === PHASE.voting);
+
   const addBoxLabel = t('v2.ui.actions.add', { var: t('v2.scopes.boxes.singular') });
 
   const handleAddBox = async (data: any): Promise<boolean> => {
     try {
-      setFormError(null);
       const response = await addBox({
         room_id: data.room || room_id,
         phase_id: Number(data.phase_id) as RoomPhases,
@@ -57,8 +70,13 @@ const Boxes: React.FC = () => {
       });
 
       if (response.error) {
-        setFormError(response.error);
+        toast.error(response.error || t('errors.failed'));
         return false;
+      }
+
+      if (response.data) {
+        const ideaError = await syncBoxIdeas(response.data.hash_id, data.ideas);
+        if (ideaError) toast.error(ideaError);
       }
 
       closeModal();
@@ -66,7 +84,7 @@ const Boxes: React.FC = () => {
       return true;
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : t('errors.default');
-      setFormError(errorMessage);
+      toast.error(errorMessage);
       console.error('Error adding box:', error);
       return false;
     }
@@ -81,6 +99,7 @@ const Boxes: React.FC = () => {
           total={boxes.length}
           defaultOpen={!!searchQuery}
           onToggle={(open) => !open && setSearchQuery('')}
+          sortReversed={reversed}
         >
           <TextInput
             dense
@@ -88,29 +107,18 @@ const Boxes: React.FC = () => {
             label={t('v2.ui.actions.search')}
             startAdornment={<Icon type="search" />}
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={setSearchQuery}
             className="flex-1 min-w-20"
             data-testid={TEST_IDS.SEARCH_FIELD}
           />
-          <SelectInput
-            dense
-            label={t('v2.ui.sort.label')}
+          <SortSelect
             options={orderOptions}
             value={orderBy}
             onChange={setOrderBy}
+            reversed={reversed}
+            onReversedChange={setReversed}
             data-testid={TEST_IDS.SORT_SELECT}
           />
-          <IconButton
-            dense
-            hint={t(`v2.ui.sort.${reversed ? 'desc' : 'asc'}`)}
-            aria-label={t(`v2.ui.sort.${reversed ? 'desc' : 'asc'}`)}
-            aria-pressed={reversed}
-            data-testid={TEST_IDS.SORT_DIRECTION_BUTTON}
-            onClick={() => setReversed(!reversed)}
-            className="min-w-6"
-          >
-            <Icon type={reversed ? 'sortDesc' : 'sortAsc'} size="1.5em" />
-          </IconButton>
         </ScopeTitle>
       }
       action={
@@ -128,8 +136,6 @@ const Boxes: React.FC = () => {
                   contextPhaseId={currentPhase}
                   onSubmit={handleAddBox}
                   onCancel={closeModal}
-                  error={formError}
-                  onErrorClose={() => setFormError(null)}
                 />
               )
             }
@@ -179,7 +185,7 @@ const Boxes: React.FC = () => {
         <ScrollList storageKey={`boxes-${room_id}-${currentPhase}`}>
           {visibleBoxes.map((box) => (
             <li key={box.hash_id}>
-              <BoxCard box={box} onChanged={refetch} />
+              <BoxCard box={box} ideas={boxIdeas[box.hash_id]} votes={votes} onChanged={handleBoxChanged} />
             </li>
           ))}
         </ScrollList>

@@ -8,6 +8,11 @@
       "winking": "An illustration of a winking owl, representing the error page"
     },
     "form": {
+      "autocomplete": {
+        "noOptions": "No matches",
+        "results_one": "{{count}} result",
+        "results_other": "{{count}} results"
+      },
       "code": {
         "label": "Instance code"
       },
@@ -87,8 +92,20 @@
     },
     "scopes": {
       "boxes": {
+        "decided": "{{count}} of {{total}} decided",
+        "ideasInBox": "Ideas in this box",
+        "noIdeas": "No ideas in this box yet",
+        "plural": "boxes",
+        "reviewed": "{{count}} of {{total}} reviewed",
         "singular": "box",
-        "plural": "boxes"
+        "allReviewed": "All ideas reviewed",
+        "moveTo": "Move to {{var}}",
+        "advance": "Move on"
+      },
+      "comments": {
+        "singular": "comment",
+        "plural": "comments",
+        "by": "Comment by {{name}}"
       },
       "ideas": {
         "singular": "idea",
@@ -99,7 +116,77 @@
           "vote": "{{count}} vote",
           "votes": "{{count}} votes",
           "comment": "{{count}} comment",
-          "comments": "{{count}} comments"
+          "comments": "{{count}} comments",
+          "voteTurnout": "{{num}} of {{total}} people voted",
+          "likeTurnout": "{{num}} of {{total}} people liked this",
+          "notVoted": "Not voted"
+        },
+        "status": {
+          "approved": "Approved",
+          "waiting": "Waiting",
+          "rejected": "Not approved",
+          "votedFor": "You voted for",
+          "votedNeutral": "You voted neutral",
+          "votedAgainst": "You voted against",
+          "takenForward": "Taken forward",
+          "notTakenForward": "Not taken forward",
+          "outcome": "Outcome"
+        },
+        "approval": {
+          "decision": "Approval",
+          "reason": "Reason for rejection"
+        }
+      },
+      "rooms": {
+        "singular": "Room",
+        "plural": "Rooms"
+      },
+      "messages": {
+        "singular": "message",
+        "plural": "messages",
+        "sentOn": "on",
+        "archived": "Message archived",
+        "archiveConfirm": "'{{var}}' will be moved to the archive.\nArchived items can be shown again with the status filter '{{status}}'.",
+        "restored": "Message restored",
+        "reject": "Reject",
+        "date": "date",
+        "select": "Select a message to read it",
+        "notFound": {
+          "title": "This message isn't available",
+          "description": "It may have been archived."
+        },
+        "types": {
+          "label": "Type",
+          "selected": "Selected types",
+          "messages": "Messages",
+          "requests": "Requests",
+          "reports": "Reports",
+          "bugs": "Bugs"
+        }
+      },
+      "updates": {
+        "singular": "update",
+        "plural": "updates",
+        "onIdeas_one": "on {{count}} idea",
+        "onIdeas_other": "on {{count}} ideas",
+        "subtitle": "New activity on your ideas since your last visit",
+        "activity": {
+          "comments_one": "{{count}} new comment",
+          "comments_other": "{{count}} new comments",
+          "votes_one": "{{count}} new vote",
+          "votes_other": "{{count}} new votes",
+          "for": "{{count}} for",
+          "against": "{{count}} against",
+          "neutral": "{{count}} neutral"
+        },
+        "empty": {
+          "title": "No new updates",
+          "description": "Come back later!"
+        },
+        "types": {
+          "label": "Type",
+          "votes": "Votes",
+          "comments": "Comments"
         }
       }
     },
@@ -116,9 +203,13 @@
       "actions": {
         "add": "Add {{var}}",
         "agree": "Agree",
+        "close": "Close",
         "print": "Print this page",
+        "remove": "Remove {{var}}",
         "report": "Report a bug",
-        "search": "Search"
+        "search": "Search",
+        "searchAndSort": "Search and sort",
+        "select": "Select {{var}}"
       },
       "announcement": {
         "title": "Announcement",
@@ -135,7 +226,9 @@
         "more": "More options",
         "report": "Report content",
         "share": "Copy idea link",
-        "submit": "Submit"
+        "submit": "Submit",
+        "archive": "Archive",
+        "unarchive": "Unarchive"
       },
       "code": {
         "button": "Code: {{var}}",
@@ -147,10 +240,17 @@
         "label": "Dark mode"
       },
       "dialog": {
+        "archive": {
+          "title": "Archive?"
+        },
         "delete": {
           "title": "Caution!",
           "description": "Are you sure you want to continue?\nThis action cannot be undone.",
           "descriptionNamed": "You are about to delete '{{var}}'.\nThis action cannot be undone."
+        },
+        "phase": {
+          "title": "Move to the next phase?",
+          "description": "'{{box}}' moves to {{phase}}.\nEveryone in the room sees the new phase right away."
         }
       },
       "editor": {
@@ -216,9 +316,11 @@
       },
       "navigation": "Navigation menu",
       "moveToPhase": "Move to {{phase}}",
+      "roomPhase": "{{room}}: {{var}}",
       "phases": "Phase navigation",
       "sort": {
         "label": "Sort by",
+        "default": "Default order",
         "asc": "Sort ascending",
         "desc": "Sort descending",
         "created": "Creation date",
@@ -227,8 +329,10 @@
         "user": "User",
         "name": "Name",
         "ideas": "Number of ideas",
+        "likes": "Number of likes",
         "status": "Status",
-        "confidence": "Match confidence"
+        "confidence": "Match confidence",
+        "type": "Type"
       },
       "toggle": "Toggle {{var}}",
       "count": {
@@ -375,6 +479,10 @@
           "empty": "Empty space where you can assign a match."
         },
         "legendTitle": "Legend:"
+      },
+      "dashboard": {
+        "title": "My activity",
+        "newCount": "{{label}}: {{count}} new"
       }
     }
   },
@@ -670,34 +778,32 @@
   },
   "requests": {
     "accepted": "Your data change request has been accepted.",
-    "cancel": "Data request change denied",
+    "cancel": "Data change request denied",
     "changeName": {
-      "body": "A data change procedure was requested for user {{var}}. They want to change their {{old}} to {{new}}",
-      "request": "Data change procedure requested. Please wait for approval.",
+      "body": "User {{var}} requested a data change: “{{old}}” to “{{new}}”",
+      "request": "Data change requested. Please wait for approval.",
       "title": "Data change request for {{var}}"
     },
     "confirm": "Data request change confirmed",
     "confirmation": "Are you sure you want to confirm this request?",
     "confirmationTitle": "Confirm request",
     "deleteAccount": {
-      "body": "A data deletion procedure was requested for user {{var}}",
+      "body": "User {{var}} has requested an account deletion",
       "button": "Request account deletion",
       "confirm": "Are you sure you want to delete your account? All your data will be lost. This action cannot be undone",
-      "title": "Account deletion request for {{var}}"
+      "title": "Account deletion request for {{var}}",
+      "request": "Account deletion requested. Please wait for confirmation."
     },
     "denied": "Your data change request has been denied. Please contact the school admin for further information.",
     "exportData": {
-      "body": "A data export procedure was requested for user {{var}}",
-      "button": "Request data export",
+      "button": "Download data export",
       "info": "According to data protection requirements (GDPR), online services must provide their users with all stored data upon request.",
-      "title": "Account data export request for {{var}}"
+      "legacyHint": "Please navigate to your profile page (click on your name / picture), go to Privacy / Export account data and click on Download data export"
     },
     "label": "Requests",
     "updateData": {
-      "body": "A data update procedure was requested for user {{var}}",
       "confirm": "Are you sure you want to request the update of your fields?",
       "headline": "Data update request",
-      "title": "Account data update request for {{var}}",
       "validation": "This action should be validated by an Admin to take place."
     }
   },
@@ -1195,6 +1301,7 @@
       "closeMenu": "Close main menu",
       "mainMenu": "Main navigation",
       "openMenu": "Open main menu",
+      "inbox": "Inbox",
       "messages": "Messages",
       "privacy": "Privacy",
       "profile": "Profile",
@@ -1246,6 +1353,7 @@
   "pageTitles": {
     "welcome": "Welcome",
     "about": "About aula",
+    "inbox": "Inbox",
     "messages": "Messages",
     "announcements": "Announcements",
     "announcement": "Announcement",
