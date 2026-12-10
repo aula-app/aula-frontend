@@ -103,11 +103,12 @@ export const test = baseTest.extend<BrowserFixtures, WorkerFixtures>({
 
   seededStudent: [async ({ dbInstanceCode, baselineLoaded }, use) => {
     // return minimal descriptor from baseline; no DB mutation
+    // keep in sync with 120-seed.sql!
     await use({
       displayName: 'e2e.student',
       realName: 'Student Studentić',
       username: 'student',
-      hashId: 'e2e.user.20.student',
+      hashId: 'e2eUser20student0123456789012345',
       role: 20,
       about: 'e2e test student',
       password: TestConstants.DEFAULT_PASSWORD,
@@ -117,11 +118,12 @@ export const test = baseTest.extend<BrowserFixtures, WorkerFixtures>({
 
   seededUser: [async ({ dbInstanceCode, baselineLoaded }, use) => {
     // return minimal descriptor from baseline; no DB mutation
+    // keep in sync with 120-seed.sql!
     await use({
       displayName: 'e2e.user',
       realName: 'User Userić',
       username: 'user',
-      hashId: 'e2e.user.20.user',
+      hashId: 'e2eUser20user0123456789012345678',
       role: 20,
       about: 'e2e test user',
       password: TestConstants.DEFAULT_PASSWORD,
@@ -131,6 +133,7 @@ export const test = baseTest.extend<BrowserFixtures, WorkerFixtures>({
 
   seededRoom: [async ({ dbInstanceCode, baselineLoaded }, use) => {
     // return minimal descriptor from baseline; no DB mutation
+    // keep in sync with 120-seed.sql!
     await use({
       name: 'e2e.class_1A',
       description: 'e2e test room of class 1A',

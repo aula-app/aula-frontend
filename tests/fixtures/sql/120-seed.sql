@@ -26,6 +26,7 @@ LOCK TABLES `au_rooms` WRITE;
 /*!40000 ALTER TABLE `au_rooms` DISABLE KEYS */;
 INSERT INTO `au_rooms` (id, room_name, description_internal, hash_id, status, type) VALUES
 (1, 'Schule',NULL,'std',1,1),
+  -- keep in sync with aula-test-fixtures.ts!
 (2, 'e2e.class_1A','e2e test room of class 1A','1a',1,0);
 /*!40000 ALTER TABLE `au_rooms` ENABLE KEYS */;
 UNLOCK TABLES;
@@ -66,11 +67,13 @@ VALUES
   60, 'e2e admin2 user', 2, 1, NOW(), NOW(), 1, 1, '[]'
 ),
 (
+  -- keep in sync with aula-test-fixtures.ts!
   3, 'e2e.user', 'User Userić', 'user', 'dev+e2e-user@aula.de',
   '$2a$04$AgQajDMd4MKQcMSW3nNphuO9jRxU.udCk5DYzecof7u/Tl1Ax.atC', 'e2eUser20user0123456789012345678',
   20, 'e2e test user', 2, 1, NOW(), NOW(), 1, 1, '[{"room": "1a", "role": 20}, {"room": "std", "role": 20}]'
 ),
 (
+  -- keep in sync with aula-test-fixtures.ts!
   4, 'e2e.student', 'Student Studentić', 'student', 'dev+e2e-student@aula.de',
   '$2a$04$AgQajDMd4MKQcMSW3nNphuO9jRxU.udCk5DYzecof7u/Tl1Ax.atC', 'e2eUser20student0123456789012345',
   20, 'e2e test student', 2, 1, NOW(), NOW(), 1, 1, '[{"room": "std", "role": 20}, {"room": "1a", "role": 20}]'
