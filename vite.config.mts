@@ -26,6 +26,9 @@ export default defineConfig({
     open: true,
     port: 3000,
     watch: { ignored: ['**/tests/**', '**/auth_states/**', '**/ios/**', '**/android/**'] },
+    hmr: {
+      path:  '/ws/'
+    }
   },
   build: {
     outDir: 'build',
