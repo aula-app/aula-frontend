@@ -25,6 +25,7 @@ test('Instance Offline', async ({ newPageFor, seededUser }) => {
     // logout() (clears the token) and the router falls back to the public /offline
     // route where <PublicOfflineView data-testid="school-offline-view"> is rendered.
     // FIXME: this wait sometimes fails
+    //   "offline detection" seems half-broken
     await userPage.goto(shared.getHost(), { waitUntil: 'domcontentloaded' });
     const offlineDiv = userPage.getByTestId(TEST_IDS.SCHOOL_OFFLINE_VIEW);
     await expect(offlineDiv).toBeVisible({ timeout: 20000 });
