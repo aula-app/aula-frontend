@@ -74,8 +74,8 @@ const IdpSyncView: React.FC = () => {
   const [roomFilter, setRoomFilter] = useState<number | null>(null);
   const [personFilter, setPersonFilter] = useState<number | null>(null);
   const [archivedFilter, setArchivedFilter] = useState<Record<CandidateKind, ArchivedFilterValue>>({
-    room: 'all',
-    user: 'all',
+    room: 'active',
+    user: 'active',
   });
   // Cleared on the next save: the admin re-applies to recheck.
   const [problems, setProblems] = useState<Record<number, string>>({});
