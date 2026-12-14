@@ -2,7 +2,6 @@ import Icon from '@/components/new/Icon/Icon';
 import { MergeCandidate } from '@/services/idpMigration';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { twMerge } from 'tailwind-merge';
 import ArchivedTag from './ArchivedTag';
 import { avatarUrl, isArchived, isAulaOnly, isProviderOnly, Members, rowKind } from './candidates';
 import MemberCount from './MemberCount';
@@ -70,7 +69,6 @@ const MatchCell = ({ row, side, tone, matching, isPerson, connector, members }: 
 
   const name = side === 'aula' ? row.local_name : row.idp_name;
   const archived = side === 'aula' && !!name && isArchived(row);
-  const cardTone = archived ? twMerge(tone, 'bg-transparent') : tone;
   const source = side === 'aula' ? isAulaOnly(row) : isProviderOnly(row);
   const droppable = isTarget(row) && !name;
   // Both cells share the row id; only the half holding the record is picked.
@@ -125,7 +123,7 @@ const MatchCell = ({ row, side, tone, matching, isPerson, connector, members }: 
       className={`${CARD} relative transition-colors ${
         picked
           ? `${PLAIN} ${HOLE} text-error-fg`
-          : `${name ? cardTone : `${PLAIN} ${droppable ? '' : 'border-dashed'}`} ${droppable ? HOLE : ''}`
+          : `${name ? tone : `${PLAIN} ${droppable ? '' : 'border-dashed'}`} ${droppable ? HOLE : ''}`
       }`}
       data-over={over === row.id && dropTarget ? '' : undefined}
       onDragOver={
