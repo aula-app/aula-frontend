@@ -1,4 +1,14 @@
--- TODO: very likely remove this
+CREATE DATABASE IF NOT EXISTS `tenant_{{UUID}}`;
+
+CREATE USER IF NOT EXISTS `aula_{{CODE}}_{{UUID}}` IDENTIFIED BY 'example_tenant';
+
+GRANT 
+    ALTER, ALTER ROUTINE, CREATE, CREATE ROUTINE, CREATE TEMPORARY TABLES, CREATE VIEW,
+    DELETE, DROP, EVENT, EXECUTE, INDEX, INSERT, LOCK TABLES, REFERENCES, SELECT,
+    SHOW VIEW, TRIGGER, UPDATE
+    ON `tenant_{{UUID}}`.* TO 'aula_{{CODE}}_{{UUID}}'@'%';
+
+USE `aula_database`;
 
 INSERT INTO `tenants` 
 
@@ -11,48 +21,18 @@ INSERT INTO `tenants`
     data)
 
 VALUES
-    ('0f57367a-9827-4829-84b5-2debfe8d984a', 'TEST.0', 'http://127.0.0.1:3000', NULL, NULL, 
+    ('{{UUID}}', '{{NAME}}', 'http://127.0.0.1:8080', NULL, NULL, 
     'Admin Adminović', 'admin', 'dev+e2e-admin@aula.de', NULL,
     'Admin II. Adminović', 'admin2', 'dev+e2e-admin2@aula.de', NULL,
-    'TEST0', 1, 'PqJuKa4NWbAr8k36UDtDFpXS2eWMfwUxVsYXjr2QbbeMGXN1E7Mt3lte6WQjgwvi',
+    '{{CODE}}', 1, 'PqJuKa4NWbAr8k36UDtDFpXS2eWMfwUxVsYXjr2QbbeMGXN1E7Mt3lte6WQjgwvi',
     0, NULL, NULL, NULL, NULL, NULL, 0, 0, NULL, NULL, NULL, 1, 0, 1,
     NOW(), NOW(),
     CONCAT('{',
         '"created_at": "', CAST(NOW() AS CHAR), '", ',
         '"updated_at": "', CAST(NOW() AS CHAR), '", ',
-        '"tenancy_db_name": "tenant_', '0f57367a-9827-4829-84b5-2debfe8d984a', '", ',
-        '"tenancy_db_username": "aula_user",',
-        '"tenancy_db_password": "example"',
-        '}')
-    ),
-
-    ('1f57367a-9827-4829-84b5-2debfe8d984a', 'TEST.1', 'http://127.0.0.1:3000', NULL, NULL, 
-    'Admin Adminović', 'admin', 'dev+e2e-admin@aula.de', NULL,
-    'Admin II. Adminović', 'admin2', 'dev+e2e-admin2@aula.de', NULL,
-    'TEST1', 1, 'PqJuKa4NWbAr8k36UDtDFpXS2eWMfwUxVsYXjr2QbbeMGXN1E7Mt3lte6WQjgwvi',
-    0, NULL, NULL, NULL, NULL, NULL, 0, 0, NULL, NULL, NULL, 1, 0, 1,
-    NOW(), NOW(),
-    CONCAT('{',
-        '"created_at": "', CAST(NOW() AS CHAR), '", ',
-        '"updated_at": "', CAST(NOW() AS CHAR), '", ',
-        '"tenancy_db_name": "tenant_', '1f57367a-9827-4829-84b5-2debfe8d984a', '", ',
-        '"tenancy_db_username": "aula_user",',
-        '"tenancy_db_password": "example"',
-        '}')
-    ),
-
-    ('2f57367a-9827-4829-84b5-2debfe8d984a', 'TEST.2', 'http://127.0.0.1:3000', NULL, NULL, 
-    'Admin Adminović', 'admin', 'dev+e2e-admin@aula.de', NULL,
-    'Admin II. Adminović', 'admin2', 'dev+e2e-admin2@aula.de', NULL,
-    'TEST2', 1, 'PqJuKa4NWbAr8k36UDtDFpXS2eWMfwUxVsYXjr2QbbeMGXN1E7Mt3lte6WQjgwvi',
-    0, NULL, NULL, NULL, NULL, NULL, 0, 0, NULL, NULL, NULL, 1, 0, 1,
-    NOW(), NOW(),
-    CONCAT('{',
-        '"created_at": "', CAST(NOW() AS CHAR), '", ',
-        '"updated_at": "', CAST(NOW() AS CHAR), '", ',
-        '"tenancy_db_name": "tenant_', '2f57367a-9827-4829-84b5-2debfe8d984a', '", ',
-        '"tenancy_db_username": "aula_user",',
-        '"tenancy_db_password": "example"',
+        '"tenancy_db_name": "tenant_', '{{UUID}}', '", ',
+        '"tenancy_db_username": "aula_{{CODE}}_{{UUID}}",',
+        '"tenancy_db_password": "example_tenant"',
         '}')
     )
 

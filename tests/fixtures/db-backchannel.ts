@@ -14,6 +14,7 @@ export class DbBackchannel {
         user: process.env.DB_USER,
         password: process.env.DB_PASS,
         database: process.env.DB_NAME,
+        multipleStatements: true,
       });
     }
     return this._central;
@@ -22,6 +23,12 @@ export class DbBackchannel {
   public static getByInstanceCode = async (instanceCode: string) => {
     if (!this._instances[instanceCode]) {
       const centralConnection = await this.getCentral();
+      const tenantSql = fs.readFileSync(path.join(path.resolve(__dirname, 'sql'), '010-tenants-database-user.sql'), 'utf8')
+        .replaceAll('{{UUID}}', instanceCode.substring(4) + '0000000-0000-4000-8000-000000000000')
+        .replaceAll('{{CODE}}', instanceCode)
+        .replaceAll('{{NAME}}', instanceCode.replace('TEST', 'TEST.'))
+      await centralConnection.query(tenantSql);
+
       let result;
       try {
         result = await centralConnection.query<{ data: { tenancy_db_username: string; tenancy_db_password: string; tenancy_db_name: string } }[]>(
@@ -58,11 +65,8 @@ export class DbBackchannel {
   private constructor() { }
   private tenantConnectionsPool!: mariadb.Pool;
 
-  // TODO very likely remove this, in favor of artisan call
-  public static async setupTenants(): Promise<void> {
-    const sql = fs.readFileSync(path.join(path.resolve(__dirname, 'sql'), '090-tenants.sql'), 'utf8');
-    const conn = await DbBackchannel.getCentral();
-    conn.query(sql);
+  public async tables(): Promise<void> {
+    await this.runSqlFile(path.join(path.resolve(__dirname, 'sql'), '020-tables.sql'));
   }
 
   public async truncateAll(): Promise<void> {

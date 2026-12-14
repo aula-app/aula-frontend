@@ -46,13 +46,8 @@ export const test = baseTest.extend<BrowserFixtures, WorkerFixtures>({
   }, { scope: 'worker' }],
 
   baselineLoaded: [async ({ dbInstanceCode }, use) => {
-    // TODO less hacky
-    const index = +(dbInstanceCode.substring(4));
-    const { stdout, stderr } = await exec(`./artisan tenants:create-test --index=${index}`);
-    // TODO nicer stdout, check stderr for errors
-    console.log(stdout);
-
     const dbBackchannel = await DbBackchannel.getByInstanceCode(dbInstanceCode);
+    await dbBackchannel.tables();
     await dbBackchannel.truncateAll();
     await dbBackchannel.seed();
     console.log(`󰳿 [PW.worker] DB baseline loaded. instance: "${dbInstanceCode}"`);
