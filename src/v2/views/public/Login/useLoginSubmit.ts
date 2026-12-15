@@ -3,7 +3,7 @@ import { handleOAuthLogin } from '@/services/auth';
 import { declineAccountClaim } from '@/services/idpMigration';
 import { OAuthError, passwordGrant } from '@/services/oauth';
 import { storeSession } from '@/services/session';
-import { completeSsoLink, initiateSso } from '@/services/sso';
+import { completeSsoLink, initiateSso, type InitiateSsoOptions } from '@/services/sso';
 import { useAppStore } from '@/store';
 import { isSsoBrowserSupported, localStorageGet, parseJwt } from '@/utils';
 import { useToast } from '@/v2/hooks';
@@ -121,7 +121,7 @@ export const useLoginSubmit = (instanceCode?: string) => {
     }
   };
 
-  const handleSsoLogin = async (options: { loginHint?: string } = {}) => {
+  const handleSsoLogin = async (options: InitiateSsoOptions = {}) => {
     const instanceApiUrl = localStorageGet('api_url');
     if (!instanceApiUrl) {
       toast.error(t('errors.noServer'));
@@ -146,11 +146,18 @@ export const useLoginSubmit = (instanceCode?: string) => {
 
   useEffect(() => {
     if (searchParams.get('via') !== 'eduplaces') return;
+    const ssoError = searchParams.get('sso_error');
+    if (ssoError === 'school_not_provisioned') {
+      // Without a remembered instance the code field asks for one, and confirming it resumes the launch.
+      navigate('/login?via=eduplaces', { replace: true });
+      return;
+    }
+    if (ssoError) return;
     if (ssoStatus === undefined) return;
     if (!ssoAvailable) return;
     if (!ssoBrowserSupported) return;
     const loginHint = searchParams.get('login_hint') ?? undefined;
-    handleSsoLogin({ loginHint });
+    handleSsoLogin({ loginHint, resumesLaunch: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams, ssoAvailable, ssoStatus]);
 
