@@ -136,9 +136,9 @@ const LoginView = () => {
         // wrong password, inactive or suspended account, or an SSO-managed
         // user, so unlike BE.v1 there is no finer message to show.
         setError(
-          e.code === 'access_denied'
+          e.error === 'access_denied'
             ? t('errors.sso.tenant_requires_sso')
-            : e.code === 'invalid_grant'
+            : e.error === 'invalid_grant'
               ? t('errors.invalidCredentials')
               : t('errors.default')
         );

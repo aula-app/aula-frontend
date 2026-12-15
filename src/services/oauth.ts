@@ -17,15 +17,16 @@ export const SESSION_EXPIRED_EVENT = 'session-expired';
 /**
  * An error the token endpoint answered with (RFC 6749 §5.2).
  *
- * `code` is the OAuth error, e.g. `invalid_grant` for wrong credentials or a
- * spent refresh token, `access_denied` for a tenant that only allows SSO.
+ * The fields carry the names of the response body: `error` is the OAuth error
+ * code, e.g. `invalid_grant` for wrong credentials or a spent refresh token,
+ * `access_denied` for a tenant that only allows SSO.
  */
 export class OAuthError extends Error {
   constructor(
-    public readonly code: string,
-    description?: string
+    public readonly error: string,
+    public readonly error_description?: string
   ) {
-    super(description ?? code);
+    super(error_description ?? error);
     this.name = 'OAuthError';
   }
 }
