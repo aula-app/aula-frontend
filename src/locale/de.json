@@ -17,7 +17,7 @@
         "confidence": "Wahrscheinlichkeit der Übereinstimmung"
       },
       "idpSync": {
-        "title": "Mit dem Identitätsanbieter synchroisieren",
+        "title": "Mit dem Identitätsanbieter synchronisieren",
         "notEnabled": "Für diese Schule ist keine Synchronisation mit einem Identitätsanbieter (z. B. IServ/Eduplaces) aktiviert. Wende dich an das aula-Team, um diese zu aktivieren.",
         "connectReturned": "Beim Anbieter angemeldet. Dein aula-Konto ist jetzt verknüpft und die Schule erkannt.",
         "reviewWarning": "Bitte prüfe die Zuordnungen. Eine falsche Zusammenführung gibt einer Person das Konto einer anderen — inklusive aller Beiträge(z.B. Ideen, Verbesserungsvorschläge usw.).",
