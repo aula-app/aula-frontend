@@ -13,7 +13,7 @@
         "asc": "Aufsteigend sortieren",
         "desc": "Absteigend sortieren",
         "name": "Name",
-        "status": "Status",
+        "status": "Zuordnungsstatus",
         "confidence": "Wahrscheinlichkeit der Übereinstimmung"
       },
       "idpSync": {

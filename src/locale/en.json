@@ -13,7 +13,7 @@
         "asc": "Sort ascending",
         "desc": "Sort descending",
         "name": "Name",
-        "status": "Status",
+        "status": "Link status",
         "confidence": "Match confidence"
       },
       "idpSync": {
