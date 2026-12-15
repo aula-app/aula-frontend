@@ -27,12 +27,12 @@
         "allRooms": "All rooms",
         "noClasses": "No class",
         "archived": "Archived",
-        "filterArchived": "Show",
-        "archivedFilter": {
-          "all": "All",
-          "archived": "Archived",
-          "active": "Not archived"
+        "linkArchived": {
+          "room": "Link archived rooms",
+          "user": "Link archived people"
         },
+        "archivedInfo": "Archived rooms and people that get linked stay unavailable until they are unarchived.",
+        "archivedInfoLabel": "About archived rooms and people",
         "filterPerson": "Person",
         "allPeople": "Everybody",
         "members_one": "{{count}} person",

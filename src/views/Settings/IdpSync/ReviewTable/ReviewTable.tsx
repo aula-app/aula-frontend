@@ -30,6 +30,8 @@ type Props = {
   /** Why apply refused a row, by row id. */
   problems?: Record<number, string>;
   filter?: React.ReactNode;
+  /** After the sort control. */
+  toolbarEnd?: React.ReactNode;
   /** Rooms only, by row id. */
   members?: Map<number, Members>;
 };
@@ -47,6 +49,7 @@ const ReviewTable: React.FC<Props> = ({
   onConfirm,
   problems = {},
   filter,
+  toolbarEnd,
   members,
 }) => {
   const { t } = useTranslation();
@@ -90,6 +93,8 @@ const ReviewTable: React.FC<Props> = ({
           onReverse={() => setReversed(!reversed)}
           data-testid={`idp-review-sort-${kind}`}
         />
+
+        {toolbarEnd}
       </div>
 
       {/* Cancels border-spacing on the outer edge. */}

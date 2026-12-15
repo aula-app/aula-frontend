@@ -22,13 +22,12 @@ import Loading from '@/v2/components/ui/Loading';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import ArchivedFilter from './ArchivedFilter';
+import ArchivedToggle from './ArchivedToggle';
 import CandidateFilter from './CandidateFilter';
 import ReviewTable from './ReviewTable';
 import Legend from './ReviewTable/Legend';
 import { useLeaveGuard } from './useLeaveGuard';
 import {
-  ArchivedFilter as ArchivedFilterValue,
   arrange,
   matchesArchived,
   membersByRoom,
@@ -73,9 +72,9 @@ const IdpSyncView: React.FC = () => {
   const [search, setSearch] = useState<Record<CandidateKind, string>>({ room: '', user: '' });
   const [roomFilter, setRoomFilter] = useState<number | null>(null);
   const [personFilter, setPersonFilter] = useState<number | null>(null);
-  const [archivedFilter, setArchivedFilter] = useState<Record<CandidateKind, ArchivedFilterValue>>({
-    room: 'active',
-    user: 'active',
+  const [showArchived, setShowArchived] = useState<Record<CandidateKind, boolean>>({
+    room: false,
+    user: false,
   });
   // Cleared on the next save: the admin re-applies to recheck.
   const [problems, setProblems] = useState<Record<number, string>>({});
@@ -247,17 +246,17 @@ const IdpSyncView: React.FC = () => {
   const shownRooms = useMemo(
     () =>
       searchRows(rooms, search.room)
-        .filter(matchesArchived(archivedFilter.room))
+        .filter(matchesArchived(showArchived.room))
         .filter((room) => personFilter === null || !!members.get(room.id)?.ids.has(personFilter)),
-    [rooms, members, personFilter, search.room, archivedFilter.room]
+    [rooms, members, personFilter, search.room, showArchived.room]
   );
 
   const shownPeople = useMemo(
     () =>
       searchRows(people, search.user)
-        .filter(matchesArchived(archivedFilter.user))
+        .filter(matchesArchived(showArchived.user))
         .filter((person) => roomFilter === null || !!members.get(roomFilter)?.ids.has(person.id)),
-    [people, members, roomFilter, search.user, archivedFilter.user]
+    [people, members, roomFilter, search.user, showArchived.user]
   );
 
   const roomEntries = useMemo(
@@ -294,14 +293,15 @@ const IdpSyncView: React.FC = () => {
     problems,
   });
 
-  const archivedFilterFor = (kind: CandidateKind) => (
-    <ArchivedFilter
-      value={archivedFilter[kind]}
-      onChange={(value) => {
-        setArchivedFilter((current) => ({ ...current, [kind]: value }));
+  const archivedToggleFor = (kind: CandidateKind) => (
+    <ArchivedToggle
+      kind={kind}
+      checked={showArchived[kind]}
+      onChange={(checked) => {
+        setShowArchived((current) => ({ ...current, [kind]: checked }));
         firstPage(kind);
       }}
-      data-testid={`idp-review-archived-filter-${kind}`}
+      data-testid={`idp-review-link-archived-${kind}`}
     />
   );
 
@@ -443,12 +443,8 @@ const IdpSyncView: React.FC = () => {
                     {...tableProps('room')}
                     rows={shownRooms}
                     members={members}
-                    filter={
-                      <>
-                        {peopleFilter}
-                        {archivedFilterFor('room')}
-                      </>
-                    }
+                    filter={peopleFilter}
+                    toolbarEnd={archivedToggleFor('room')}
                   />
                 ),
               },
@@ -462,12 +458,8 @@ const IdpSyncView: React.FC = () => {
                   <ReviewTable
                     {...tableProps('user')}
                     rows={shownPeople}
-                    filter={
-                      <>
-                        {roomsFilter}
-                        {archivedFilterFor('user')}
-                      </>
-                    }
+                    filter={roomsFilter}
+                    toolbarEnd={archivedToggleFor('user')}
                   />
                 ),
               },

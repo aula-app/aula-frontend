@@ -27,12 +27,12 @@
         "allRooms": "Alle Räume",
         "noClasses": "Keine Klasse",
         "archived": "Archiviert",
-        "filterArchived": "Anzeigen",
-        "archivedFilter": {
-          "all": "Alle",
-          "archived": "Archiviert",
-          "active": "Nicht archiviert"
+        "linkArchived": {
+          "room": "Archivierte Räume zuordnen",
+          "user": "Archivierte Personen zuordnen"
         },
+        "archivedInfo": "Zugeordnete archivierte Räume und Personen bleiben unzugänglich, bis sie wiederhergestellt werden.",
+        "archivedInfoLabel": "Zu archivierten Räumen und Personen",
         "filterPerson": "Person",
         "allPeople": "Alle Personen",
         "members_one": "{{count}} Person",

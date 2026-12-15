@@ -11,10 +11,7 @@ const ARCHIVED = 3;
 
 export const isArchived = (row: MergeCandidate) => row.local_status === ARCHIVED;
 
-export type ArchivedFilter = 'all' | 'archived' | 'active';
-
-export const matchesArchived = (filter: ArchivedFilter) => (row: MergeCandidate) =>
-  filter === 'all' || isArchived(row) === (filter === 'archived');
+export const matchesArchived = (showArchived: boolean) => (row: MergeCandidate) => showArchived || !isArchived(row);
 
 /** `pending`: a proposed pair the admin has not confirmed; apply leaves it unmerged. */
 export type RowKind = 'merge' | 'pending' | 'create' | 'keep';
