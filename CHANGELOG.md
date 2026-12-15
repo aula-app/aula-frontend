@@ -4,12 +4,12 @@
   - authenticate against the BE.v2 OAuth2 token endpoint (password and refresh grants via openid-client) instead of BE.v1 login.php; deployments must set `OAUTH_CLIENT_ID` (`DOCKER_AULA_OAUTH_CLIENT_ID` / `VITE_APP_OAUTH_CLIENT_ID`)
 - **New features**
   - users can now log in by (autocompleted) school name as well as instance code
-- **New features**
-  - users' data exports do not require admin approval any more
 - **Technical improvements**
   - remove Tech Admin role, clean up related permissions, notably regarding the listing+viewing+selection of rooms
 - **Bug fixes**
   - SSO-managed schools (EDUPLACES): add, delete and CSV import are now blocked only when SSO is mandatory, and remain available when SSO is merely offered
+  - Users cannot be removed from main room.
+  - Auditors and super moderators with voting rights see all rooms again, not only the main room
 
 ## 1.10.2
 
