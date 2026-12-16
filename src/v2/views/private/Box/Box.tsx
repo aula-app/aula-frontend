@@ -261,7 +261,7 @@ const Box: React.FC = () => {
                       className="flex flex-col gap-4 pt-4 border-t border-neutral"
                     >
                       <h2 id={archiveId} className="text-sm font-semibold text-muted">
-                        {t('phases.rejected', { var: archivedIdeas.length })}
+                        {t('phases.rejected', { count: archivedIdeas.length })}
                       </h2>
                       <ul className="flex flex-col gap-4">
                         {archivedIdeas.map((idea) => (
