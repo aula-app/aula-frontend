@@ -2,27 +2,11 @@ import { DATE_FORMATS, DEFAULT_FORMAT_DATE_ONLY, DEFAULT_FORMAT_DATE_TIME } from
 import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
-import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
 
 // Extend dayjs with timezone and UTC plugins
 dayjs.extend(utc);
 dayjs.extend(timezone);
-
-/**
- * Main Data and Time conversion utility to keep formats the same across entire Application
- *
- * @param {string|object} dateOrString - UTC date string or Date object from backend
- * @param {string} [dateFormat] - time conversion template in 'dayjs' format, `FORMAT_DATE_TIME` by default
- * @param {string} [fallbackValue] - optional fallback value if data conversion is not possible
- */
-
-/**
- * Get date format based on current language
- */
-export function getDateFormat(type: 'dateTime' | 'dateOnly' = 'dateTime'): string {
-  return getDateFormatForLanguage(i18n.language || '', type);
-}
 
 /**
  * Get date format based on provided language
@@ -37,30 +21,12 @@ export function getDateFormatForLanguage(language: string, type: 'dateTime' | 'd
   return type === 'dateTime' ? DEFAULT_FORMAT_DATE_TIME : DEFAULT_FORMAT_DATE_ONLY;
 }
 
-// Dynamic format getters for backwards compatibility (deprecated - use useDateFormatters hook instead)
-// Note: These will use default language on first import, use the hook or language-specific functions for reactive formatting
-export const FORMAT_DATE_TIME = DEFAULT_FORMAT_DATE_TIME;
-export const FORMAT_DATE_ONLY = DEFAULT_FORMAT_DATE_ONLY;
-
-export function getDisplayDate(date: string): string {
-  const displayDate = dayjs.utc(date).local();
-  return displayDate.format(getDateFormat('dateTime'));
-}
-
 /**
  * Get display date with specific language
  */
 export function getDisplayDateForLanguage(date: string, language: string): string {
   const displayDate = dayjs.utc(date).local();
   return displayDate.format(getDateFormatForLanguage(language, 'dateTime'));
-}
-
-/**
- * Get display date (date only) with current language
- */
-export function getDisplayDateOnly(date: string): string {
-  const displayDate = dayjs.utc(date).local();
-  return displayDate.format(getDateFormat('dateOnly'));
 }
 
 /**

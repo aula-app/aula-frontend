@@ -1,5 +1,3 @@
-import { RoleTypes } from './SettingsTypes';
-
 // Helper to read object's properties as obj['name']
 export type ObjectPropByName = Record<string, any>;
 
@@ -15,31 +13,6 @@ export interface DefaultUpdate {
   /** Votes only: 1 for, -1 against, 0 neutral. */
   vote_value?: number;
 }
-
-export type ConfigResponse = {
-  allow_registration: 0 | 1;
-  archive_after: null;
-  base_url: string;
-  daily_end_time: Date;
-  date_format: number;
-  default_email_address: string;
-  default_role_for_registration: RoleTypes;
-  description_public: string;
-  enable_oauth: 0 | 1;
-  external_hash_id: null;
-  first_workday_week: number;
-  id: number;
-  internal_hash_id: null;
-  last_update: Date;
-  last_workday_week: number;
-  media_url: null;
-  name: string;
-  organisation_type: number;
-  preferred_language: number;
-  start_time: Date;
-  time_format: number;
-  updater_id: number;
-};
 
 export type InstanceResponse = {
   created: Date;

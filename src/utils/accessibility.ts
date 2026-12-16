@@ -23,20 +23,3 @@ export const announceToScreenReader = (message: string, type: 'polite' | 'assert
     }, 100);
   }
 };
-
-/**
- * Announces loading state changes to screen readers
- * @param isLoading - Whether content is loading
- * @param resourceName - Optional name of the resource that's loading
- */
-export const announceLoadingState = (isLoading: boolean, resourceName?: string): void => {
-  const message = isLoading
-    ? resourceName
-      ? `Loading ${resourceName}...`
-      : 'Loading...'
-    : resourceName
-      ? `${resourceName} loaded successfully`
-      : 'Content loaded successfully';
-
-  announceToScreenReader(message, 'assertive');
-};

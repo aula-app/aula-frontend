@@ -1,29 +1,6 @@
-import { FilterOptionsType } from '@/components/FilterBar/FilterBar';
 import { databaseRequest, GenericListRequest, GenericResponse } from '@/services/requests';
 import { StatusTypes } from '@/types/Generics';
-import { MessageType, PossibleFields } from '@/types/Scopes';
-
-/**
- * Get a list of messages from the database.
- */
-
-interface GetMessageResponse extends GenericResponse {
-  data: MessageType | null;
-}
-
-export const getMessage = async (message_id: string): Promise<GetMessageResponse> => {
-  // Check if user has Super Moderator (40) access to view all rooms
-
-  const response = await databaseRequest({
-    model: 'Message',
-    method: 'getMessageBaseData',
-    arguments: {
-      message_id,
-    },
-  });
-
-  return response as GetMessageResponse;
-};
+import { MessageType } from '@/types/Scopes';
 
 /**
  * Get a list of messages from the database.
@@ -175,33 +152,6 @@ export async function deleteMessage(id: string): Promise<GenericResponse> {
 }
 
 /**
- * Get a list of reports from the database.
- */
-
-const getSpecialMessages = async (args: FilterOptionsType, msg_type: 4 | 5 | 6): Promise<GetMessagesResponse> => {
-  const requestData = {
-    msg_type,
-    status: typeof args.status === 'number' ? args.status : 1,
-  } as Record<keyof PossibleFields, string | number>;
-
-  const response = await databaseRequest({
-    model: 'Message',
-    method: 'getMessages',
-    arguments: requestData,
-  });
-
-  return response as GetMessagesResponse;
-};
-
-export const getReports = async (args: FilterOptionsType): Promise<GetMessagesResponse> => {
-  return getSpecialMessages(args, 4);
-};
-
-export const getBugs = async (args: FilterOptionsType): Promise<GetMessagesResponse> => {
-  return getSpecialMessages(args, 5);
-};
-
-/**
  * Adds a new report to the database
  */
 
@@ -235,12 +185,4 @@ export const addBug = async (args: MessageArguments): Promise<GetMessagesRespons
   );
 
   return response as GetMessagesResponse;
-};
-
-/**
- * Get a list of reports from the database.
- */
-
-export const getRequests = async (args: FilterOptionsType): Promise<GetMessagesResponse> => {
-  return getSpecialMessages(args, 6);
 };

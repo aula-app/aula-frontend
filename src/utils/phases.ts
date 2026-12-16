@@ -39,5 +39,3 @@ export const phaseOptions = [
   { label: 'phases.voting', value: 30, disabled: false },
   { label: 'phases.results', value: 40, disabled: false },
 ];
-
-export const dashboardPhases = Object.fromEntries(Object.entries(phases).filter(([key]) => key !== '40'));

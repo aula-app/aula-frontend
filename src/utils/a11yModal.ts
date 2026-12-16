@@ -1,7 +1,6 @@
 /**
  * Accessibility utilities for modal dialogs
  */
-import { announceToScreenReader } from './accessibility';
 import { useCallback, useEffect, useRef } from 'react';
 
 const FOCUSABLE_ELEMENTS = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -181,34 +180,6 @@ export const useFocusTrap = (
       });
     };
   }, [isOpen, modalRef]);
-};
-
-/**
- * Announces a modal's open/close state to screen readers
- * @param isOpen Whether the modal is open
- * @param title The title of the modal for announcements
- * @param translationFunction Translation function
- */
-export const useModalAnnouncement = (
-  isOpen: boolean,
-  title: string,
-  translationFunction: (key: string, options?: Record<string, unknown>) => string
-) => {
-  // Track previous open state to detect changes
-  const wasOpen = useRef(false);
-
-  useEffect(() => {
-    // Only announce when state changes
-    if (isOpen && !wasOpen.current) {
-      // Announce modal opening
-      announceToScreenReader(translationFunction('ui.accessibility.modalOpened', { title }), 'assertive');
-      wasOpen.current = true;
-    } else if (!isOpen && wasOpen.current) {
-      // Announce modal closing
-      announceToScreenReader(translationFunction('ui.accessibility.modalClosed'), 'polite');
-      wasOpen.current = false;
-    }
-  }, [isOpen, title, translationFunction]);
 };
 
 /**
