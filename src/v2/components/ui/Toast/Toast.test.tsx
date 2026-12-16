@@ -97,6 +97,30 @@ describe('Toast', () => {
     expect(screen.getByRole('region', { name: '1 notification.' }).contains(document.activeElement)).toBe(true);
   });
 
+  it('closes the toast reached with F6 from the keyboard', async () => {
+    renderToasts();
+    raise({ type: 'error', message: 'Failed' });
+
+    await userEvent.keyboard('{F6}');
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(screen.getByRole('button', { name: 'Close' })).toBe(document.activeElement);
+    await userEvent.keyboard('{Enter}');
+
+    expect(visibleToasts()).toEqual([]);
+  });
+
+  it('stacks toasts and closes them one at a time', async () => {
+    renderToasts();
+    raise({ type: 'success', message: 'Saved' });
+    raise({ type: 'error', message: 'Failed' });
+    expect(screen.getAllByRole('alertdialog')).toHaveLength(2);
+
+    await userEvent.click(screen.getAllByRole('button', { name: 'Close' })[0]);
+
+    expect(screen.getAllByRole('alertdialog')).toHaveLength(1);
+  });
+
   it('shows toasts raised through the app store', () => {
     localStorage.setItem('darkMode', 'false');
     const Raiser = () => {
