@@ -301,7 +301,7 @@ const IdpSyncView: React.FC = () => {
         setShowArchived((current) => ({ ...current, [kind]: checked }));
         firstPage(kind);
       }}
-      data-testid={`idp-review-link-archived-${kind}`}
+      data-testid={`idp-review-show-archived-${kind}`}
     />
   );
 

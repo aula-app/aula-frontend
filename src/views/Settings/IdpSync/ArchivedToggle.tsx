@@ -19,7 +19,7 @@ const ArchivedToggle = ({ kind, checked, onChange, 'data-testid': testId }: Prop
   return (
     <span className="inline-flex items-center gap-1">
       <Switch
-        label={t(`v2.ui.idpSync.linkArchived.${kind}`)}
+        label={t(`v2.ui.idpSync.showArchived.${kind}`)}
         checked={checked}
         onChange={onChange}
         aria-describedby={infoId}

@@ -27,12 +27,12 @@
         "allRooms": "All rooms",
         "noClasses": "No class",
         "archived": "Archived",
-        "linkArchived": {
-          "room": "Link archived rooms",
-          "user": "Link archived people"
+        "showArchived": {
+          "room": "Show archived aula rooms",
+          "user": "Show archived aula users"
         },
-        "archivedInfo": "Archived rooms and people that get linked stay unavailable until they are unarchived.",
-        "archivedInfoLabel": "About archived rooms and people",
+        "archivedInfo": "Archived aula rooms and users stay archived when they are linked. Linking does not change their status, so edit it manually afterwards.",
+        "archivedInfoLabel": "About archived aula rooms and users",
         "filterPerson": "Person",
         "allPeople": "Everybody",
         "members_one": "{{count}} person",

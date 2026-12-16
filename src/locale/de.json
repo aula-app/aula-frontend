@@ -27,12 +27,12 @@
         "allRooms": "Alle Räume",
         "noClasses": "Keine Klasse",
         "archived": "Archiviert",
-        "linkArchived": {
-          "room": "Archivierte Räume zuordnen",
-          "user": "Archivierte Personen zuordnen"
+        "showArchived": {
+          "room": "Archivierte aula-Räume anzeigen",
+          "user": "Archivierte aula-Benutzer anzeigen"
         },
-        "archivedInfo": "Zugeordnete archivierte Räume und Personen bleiben unzugänglich, bis sie wiederhergestellt werden.",
-        "archivedInfoLabel": "Zu archivierten Räumen und Personen",
+        "archivedInfo": "Archivierte aula-Räume und -Benutzer bleiben auch nach dem Zuordnen archiviert. Das Zuordnen ändert ihren Status nicht, passe ihn danach manuell an.",
+        "archivedInfoLabel": "Zu archivierten aula-Räumen und -Benutzern",
         "filterPerson": "Person",
         "allPeople": "Alle Personen",
         "members_one": "{{count}} Person",
