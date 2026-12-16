@@ -72,7 +72,7 @@ const UserView = () => {
               <Typography variant="h2">{t('ui.navigation.privacy')}</Typography>
             </AccordionSummary>
             <AccordionDetails>
-              <DataExport user={user} onReload={fetchUser} />
+              <DataExport />
             </AccordionDetails>
           </Accordion>
           <Accordion>

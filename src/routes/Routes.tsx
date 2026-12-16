@@ -1,6 +1,8 @@
+import Toast from '@/v2/components/ui/Toast';
 import { useConsentSync, useIsAuthenticated, useSessionExpiry } from '@/hooks/auth';
-import PrivateRoutes from './PrivateRoutes';
-import PublicRoutes from './PublicRoutes';
+import { ModalProvider } from '@/v2/hooks/useModal';
+import Private from '@/v2/views/private';
+import Public from '@/v2/views/public';
 import { useLocation } from 'react-router';
 
 /**
@@ -13,6 +15,13 @@ const Routes = () => {
   useConsentSync(isAuthenticated, location.pathname);
   useSessionExpiry();
 
-  return isAuthenticated ? <PrivateRoutes /> : <PublicRoutes />;
+  const authentication = () => (isAuthenticated ? <Private /> : <Public />);
+
+  return (
+    <ModalProvider>
+      {authentication()}
+      <Toast />
+    </ModalProvider>
+  );
 };
 export default Routes;

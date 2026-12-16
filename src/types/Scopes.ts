@@ -93,10 +93,10 @@ export interface IdeaType {
   room_id: number;
   room_hash_id: string;
   status: StatusTypes;
-  is_winner: number;
+  is_winner: -1 | 0 | 1;
   winner_comment: string;
   approved: -1 | 0 | 1;
-  approval_comment: null;
+  approval_comment: string | null;
   custom_field1: string | null;
   custom_field2: string | null;
   number_of_votes: number;
@@ -136,6 +136,7 @@ export interface RoomType {
   id: number;
   internal_info: string;
   last_update: string;
+  number_of_users: number;
   order_importance: number;
   restrict_to_roomusers_only: number;
   phase_duration_0: number;
@@ -240,17 +241,3 @@ export type CommonFormFields = 'id' | 'created';
 
 // Type for form data
 export type PossibleFields = Record<string, string>;
-
-export interface DelegationType {
-  user_id_original: string;
-  user_id_target: string;
-  room_id: string;
-  topic_id: string;
-  status: StatusTypes;
-  updater_id: number;
-  created: string;
-  last_update: string;
-  delegate_hash_id: string;
-  delegate_realname: string;
-  delegate_displayname: string;
-}

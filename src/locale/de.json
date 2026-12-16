@@ -7,14 +7,325 @@
       "sleeping": "Schlafende Eulen-Illustration",
       "winking": "Eine Illustration einer zwinkernden Eule, die die Fehlerseite repräsentiert"
     },
+    "form": {
+      "autocomplete": {
+        "noOptions": "Keine Treffer"
+      },
+      "code": {
+        "label": "Instanzcode"
+      },
+      "email": {
+        "label": "E-Mail"
+      },
+      "login": {
+        "label": "Benutzername"
+      },
+      "password": {
+        "label": "Passwort",
+        "show": "Passwort anzeigen",
+        "hide": "Passwort verbergen"
+      },
+      "passwordConfirm": {
+        "label": "Passwort bestätigen"
+      },
+      "passwordNew": {
+        "label": "Neues Passwort",
+        "helper": "Ihr Passwort muss mindestens {{var}} Zeichen lang sein.",
+        "hint": "Eine gute Idee ist es, einen Satz zu erfinden, der eigentlich nichts bedeutet, den Sie sich aber trotzdem leicht merken können."
+      },
+      "passwordTemporary": {
+        "label": "Temporäres Passwort",
+        "helper": "Geben Sie das von Ihrer Schule bereitgestellte temporäre Passwort ein."
+      },
+      "validation": {
+        "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+        "minLength": "Muss mindestens {{var}} Zeichen lang sein",
+        "maxLength": "Darf höchstens {{var}} Zeichen lang sein",
+        "required": "Dieses Feld ist erforderlich",
+        "passwordMatch": "Passwörter müssen übereinstimmen"
+      }
+    },
+    "page": {
+      "about": {
+        "button": "Über Aula",
+        "email": "E-Mail",
+        "legal": "Die aula gGmbH ist im Handelsregister Charlottenburg unter der Nummer 244593 B eingetragen. Vertreten durch: Alexa Schaegner (Geschäftsführerin), Steffen Wenzel (Geschäftsführer)",
+        "publisher": "Anbieter",
+        "phone": "Telefon",
+        "title": "aula App",
+        "version": "Version"
+      },
+      "code": {
+        "hint": "Bitte geben Sie den von Ihrer Schule bereitgestellten Instanzcode ein, um auf die Plattform zuzugreifen."
+      },
+      "login": {
+        "button": "Anmelden",
+        "link": "Zurück zur Anmeldung",
+        "title": "Willkommen bei {{var}}"
+      },
+      "notFound": {
+        "title": "Hier gibt es keine Neuigkeiten",
+        "hint": "Die von Ihnen gesuchte Seite existiert nicht oder wurde verschoben. Bitte überprüfen Sie die URL oder kehren Sie zur Startseite zurück."
+      },
+      "offline": {
+        "title": "Die Schule ist derzeit geschlossen",
+        "hint": "Bitte versuchen Sie es später erneut oder wenden Sie sich an Ihre*n Administrator*in für weitere Informationen."
+      },
+      "recovery": {
+        "link": "Passwort vergessen?",
+        "title": "Passwort wiederherstellen"
+      },
+      "passwordReset": {
+        "title": "Passwort zurücksetzen"
+      },
+      "passwordSet": {
+        "error": "Ungültiger oder abgelaufener Link",
+        "title": "Passwort festlegen",
+        "hint": "Dieser Link ist ungültig. Bitte stellen Sie sicher, dass Sie den gesamten Link aus Ihrer E-Mail kopiert haben, und versuchen Sie es erneut."
+      }
+    },
+    "scopes": {
+      "boxes": {
+        "decided": "{{count}} von {{total}} entschieden",
+        "ideasInBox": "Ideen in dieser Box",
+        "noIdeas": "Noch keine Ideen in dieser Box",
+        "plural": "Boxen",
+        "reviewed": "{{count}} von {{total}} geprüft",
+        "singular": "Box",
+        "allReviewed": "Alle Ideen geprüft",
+        "moveTo": "Weiter zu {{var}}",
+        "advance": "Weiter"
+      },
+      "comments": {
+        "singular": "Verbesserungsvorschlag",
+        "plural": "Verbesserungsvorschläge",
+        "by": "Verbesserungsvorschlag von {{name}}"
+      },
+      "ideas": {
+        "singular": "Idee",
+        "plural": "Ideen",
+        "stats": {
+          "like": "{{count}} Like",
+          "likes": "{{count}} Likes",
+          "vote": "{{count}} Stimme",
+          "votes": "{{count}} Stimmen",
+          "comment": "{{count}} Kommentar",
+          "comments": "{{count}} Kommentare",
+          "voteTurnout": "{{num}} von {{total}} Personen haben abgestimmt",
+          "likeTurnout": "{{num}} von {{total}} Personen gefällt diese Idee",
+          "notVoted": "Nicht abgestimmt"
+        },
+        "status": {
+          "approved": "Genehmigt",
+          "waiting": "Warten",
+          "rejected": "Nicht genehmigt",
+          "votedFor": "Du hast dafür abgestimmt",
+          "votedNeutral": "Du hast neutral abgestimmt",
+          "votedAgainst": "Du hast dagegen abgestimmt",
+          "takenForward": "Angenommen",
+          "notTakenForward": "Nicht angenommen",
+          "outcome": "Ergebnis"
+        },
+        "approval": {
+          "decision": "Genehmigung",
+          "reason": "Grund für die Ablehnung"
+        }
+      },
+      "rooms": {
+        "singular": "Raum",
+        "plural": "Räume"
+      },
+      "messages": {
+        "singular": "Nachricht",
+        "plural": "Nachrichten",
+        "sentOn": "am",
+        "archived": "Nachricht archiviert",
+        "archiveConfirm": "„{{var}}“ wird ins Archiv verschoben.\nMit dem Statusfilter „{{status}}“ lassen sich archivierte Einträge wieder anzeigen.",
+        "restored": "Nachricht wiederhergestellt",
+        "reject": "Ablehnen",
+        "date": "Datum",
+        "select": "Wähle eine Nachricht aus, um sie zu lesen",
+        "notFound": {
+          "title": "Diese Nachricht ist nicht verfügbar",
+          "description": "Vielleicht wurde sie archiviert."
+        },
+        "types": {
+          "label": "Typ",
+          "selected": "Ausgewählte Typen",
+          "messages": "Nachrichten",
+          "requests": "Anfragen",
+          "reports": "Berichte",
+          "bugs": "Fehler"
+        }
+      },
+      "updates": {
+        "singular": "Aktualisierung",
+        "plural": "Aktualisierungen",
+        "onIdeas_one": "zu {{count}} Idee",
+        "onIdeas_other": "zu {{count}} Ideen",
+        "subtitle": "Neue Aktivitäten zu deinen Ideen seit deinem letzten Besuch",
+        "activity": {
+          "comments_one": "{{count}} neuer Kommentar",
+          "comments_other": "{{count}} neue Kommentare",
+          "votes_one": "{{count}} neue Stimme",
+          "votes_other": "{{count}} neue Stimmen",
+          "for": "{{count}} dafür",
+          "against": "{{count}} dagegen",
+          "neutral": "{{count}} neutral"
+        },
+        "empty": {
+          "title": "Keine neuen Aktualisierungen",
+          "description": "Komm später wieder!"
+        },
+        "types": {
+          "label": "Typ",
+          "votes": "Stimmen",
+          "comments": "Kommentare"
+        }
+      }
+    },
     "ui": {
+      "a11y": {
+        "navigation": "Navigationsmenü",
+        "loading": "Wird geladen",
+        "breadcrumb": {
+          "label": "Breadcrumb-Navigation",
+          "description": "Navigieren von {{var}} zu vorherigen Seiten",
+          "nav": "Navigation der übergeordneten Seiten"
+        }
+      },
+      "actions": {
+        "add": "{{var}} hinzufügen",
+        "agree": "Zustimmen",
+        "print": "Diese Seite drucken",
+        "report": "Einen Fehler melden",
+        "search": "Suchen",
+        "searchAndSort": "Suchen und sortieren",
+        "select": "{{var}} auswählen"
+      },
+      "announcement": {
+        "button": "Verstanden",
+        "helper": "Diese Ankündigung erfordert Ihre Zustimmung. Bitte aktivieren Sie das Kontrollkästchen, um fortzufahren."
+      },
+      "button": {
+        "clear": "Löschen",
+        "close": "Schließen",
+        "confirm": "Bestätigen",
+        "delete": "Löschen",
+        "edit": "Bearbeiten",
+        "more": "Mehr Optionen",
+        "report": "Inhalt melden",
+        "share": "Ideen-Link kopieren",
+        "archive": "Archivieren",
+        "unarchive": "Wiederherstellen"
+      },
+      "code": {
+        "button": "Code: {{var}}",
+        "copy": "Instanzcode in die Zwischenablage kopieren",
+        "error": "Fehler beim Kopieren des Instanzcodes in die Zwischenablage",
+        "success": "Instanzcode in die Zwischenablage kopiert"
+      },
+      "darkMode": {
+        "label": "Dunkelmodus"
+      },
+      "dialog": {
+        "archive": {
+          "title": "Archivieren?"
+        },
+        "delete": {
+          "title": "Vorsicht!",
+          "description": "Möchtest du wirklich fortfahren?\nDiese Aktion kann nicht rückgängig gemacht werden.",
+          "descriptionNamed": "Du bist dabei, '{{var}}' zu löschen.\nDiese Aktion kann nicht rückgängig gemacht werden."
+        },
+        "phase": {
+          "title": "In die nächste Phase wechseln?",
+          "description": "„{{box}}“ wechselt zu {{phase}}.\nAlle im Raum sehen die neue Phase sofort."
+        }
+      },
+      "editor": {
+        "label": "Texteditor",
+        "toolbar": "Textformatierung",
+        "bold": "Fett",
+        "italic": "Kursiv",
+        "strikethrough": "Durchgestrichen",
+        "bulletList": "Aufzählung",
+        "orderedList": "Nummerierte Liste",
+        "emoji": "Emoji einfügen",
+        "undo": "Rückgängig",
+        "redo": "Wiederholen",
+        "emojis": {
+          "smile": "Lächelndes Gesicht",
+          "laugh": "Lachendes Gesicht",
+          "heart": "Rotes Herz",
+          "thumbsUp": "Daumen hoch",
+          "party": "Partytröte",
+          "sparkles": "Funkeln",
+          "rocket": "Rakete",
+          "bulb": "Glühbirne",
+          "memo": "Notiz",
+          "check": "Häkchen"
+        }
+      },
+      "error": {
+        "empty": {
+          "title": "Hier gibt es noch nichts!",
+          "description": "Schau bald wieder vorbei oder erstelle etwas Neues, um anzufangen."
+        },
+        "fetch": {
+          "title": "Wir konnten das nicht laden",
+          "description": "Bitte versuche es noch mal. Wenn es immer wieder passiert, sag deine*r Lehrer*in Bescheid."
+        },
+        "generic": {
+          "title": "Hoppla! Etwas ist schief gelaufen",
+          "description": "Das sollte nicht passieren. Bitte versuche es noch mal."
+        },
+        "network": {
+          "title": "Keine Internetverbindung",
+          "description": "Bitte überprüfe deine Verbindung und versuche es noch mal."
+        },
+        "search": {
+          "title": "Keine Ergebnisse gefunden",
+          "description": "Versuche es mit einem anderen Suchbegriff."
+        }
+      },
+      "language": {
+        "label": "Sprache",
+        "hint": "Sprache wechseln"
+      },
+      "lightMode": {
+        "label": "Hellmodus"
+      },
+      "logout": {
+        "button": "Abmelden",
+        "label": "Von Ihrem Konto abmelden"
+      },
+      "menu": {
+        "open": "Hauptmenü öffnen",
+        "close": "Hauptmenü schließen"
+      },
+      "navigation": "Navigationsmenü",
+      "moveToPhase": "Zu {{phase}} wechseln",
+      "roomPhase": "{{room}}: {{var}}",
+      "phases": "Phasennavigation",
       "sort": {
         "label": "Sortieren nach",
+        "default": "Standardreihenfolge",
         "asc": "Aufsteigend sortieren",
         "desc": "Absteigend sortieren",
+        "created": "Erstelldatum",
+        "title": "Titel",
+        "updated": "Letzte Aktualisierung",
+        "user": "Nutzer*in",
         "name": "Name",
+        "ideas": "Anzahl Ideen",
+        "likes": "Anzahl Likes",
         "status": "Zuordnungsstatus",
-        "confidence": "Wahrscheinlichkeit der Übereinstimmung"
+        "confidence": "Wahrscheinlichkeit der Übereinstimmung",
+        "type": "Typ"
+      },
+      "toggle": "{{var}} umschalten",
+      "count": {
+        "ofTotal": "{{count}} von {{total}}"
       },
       "idpSync": {
         "title": "Mit dem Identitätsanbieter synchronisieren",
@@ -46,19 +357,15 @@
         },
         "users": "Personen",
         "search": "Suchen",
-        "staysInAula": "bleibt unverändert",
         "step": {
           "connect": "Melde dich zuerst beim Anbieter an. Damit wird dein aula-Konto verknüpft und die Schule erkannt."
         },
         "state": {
-          "confident": "eindeutig",
-          "ambiguous": "mehrdeutig",
           "pseudonym": "nur Pseudonym"
         },
         "columns": {
           "aula": "In aula",
           "provider": "Beim Anbieter",
-          "state": "Zuordnung",
           "merged": "Ergebnis"
         },
         "actions": {
@@ -164,21 +471,16 @@
           "archived": "In aula archiviert — oft die Klasse vom Vorjahr oder ein ehemaliger Benutzer."
         },
         "legendTitle": "Legende:"
-      }
-    },
-    "form": {
-      "validation": {
-        "required": "Dieses Feld ist erforderlich"
       },
-      "password": {
-        "show": "Passwort anzeigen",
-        "hide": "Passwort verbergen"
+      "dashboard": {
+        "title": "Meine Aktivitäten",
+        "newCount": "{{label}}: {{count}} neu"
       }
     }
   },
   "actions": {
     "activate": "{{var}} aktivieren",
-    "add": "Neue {{var}}",
+    "add": "{{var}} hinzufügen",
     "addToParent": "Zu {{var}} hinzufügen",
     "agree": "Zustimmen",
     "archive": "Archivieren",
@@ -186,16 +488,19 @@
     "cancel": "Abbrechen",
     "change": "{{var}} ändern",
     "clear": {
+      "generic": "Löschen",
       "filters": "Filter löschen"
     },
     "close": "Schließen",
     "confirm": "Bestätigen",
     "contentReport": "Inhalt melden",
+    "contentReportNamed": "'{{var}}' melden",
     "deactivate": "{{var}} deaktivieren",
     "delete": "Löschen",
     "discard": "Verwerfen",
     "download": "Herunterladen",
     "edit": "{{var}} bearbeiten",
+    "editNamed": "'{{var}}' bearbeiten",
     "filter": "Filtern",
     "hide": "Ausblenden",
     "hideFilters": "Filter ausblenden",
@@ -217,52 +522,33 @@
     "set": "{{var}} setzen",
     "show": "Anzeigen",
     "showFilters": "Filter anzeigen",
+    "switchLanguage": "Zu {{var}} wechseln",
     "submitting": "Wird übermittelt",
     "unarchive": "Aus Archiv holen",
     "updating": "Aktualisierung"
   },
   "app": {
     "name": {
-      "icon": "Aula Bildungsplattform Symbol",
-      "logo": "Aula Bildungsplattform Logo"
+      "icon": "Aula Bildungsplattform Symbol"
     }
   },
   "auth": {
     "forgotPassword": {
       "button": "Passwort zurücksetzen",
-      "link": "Passwort vergessen?",
       "message": "Möchtest du wirklich ein neues Passwort für diesen Benutzer anfordern?",
       "messageEmail": "Alle ausgewählten Personen erhalten eine Anleitung zum Zurücksetzen ihrer Passwörter per E-Mail.",
       "messageNoEmail": "Einige der Nutzer haben keine E-Mail-Adresse hinterlegt. Bitte teile das generierte temporäre Passwort mit den betroffenen Nutzern.",
       "messageMultiple": "Möchtest du wirklich neue Passwörter für {{count}} {{target}} anfordern? {{var}}",
-      "recover": "Passwort wiederherstellen",
-      "recovery": "Passwort-Wiederherstellung",
       "success": "Das Passwort für das Konto wurde zurückgesetzt. Registrierte Benutzer erhalten einen Link zum Zurücksetzen in ihrer E-Mail.",
       "successfulUser": "Passwort-Reset für {{user}} angefordert. {{var}}",
       "successfulEmail": "Sie erhalten Anweisungen zum Zurücksetzen per E-Mail.",
       "successfulNoEmail": "Es ist keine E-Mail hinterlegt. Bitte gib das neue Passwort manuell weiter."
     },
-    "login": {
-      "button": "Login",
-      "instanceCode": "Instanzcode: {{var}}",
-      "label": "Nutzername",
-      "noAccount": "Du hast noch kein Konto?",
-      "reset_code": "neuer Code",
-      "title": "Anmelden"
-    },
-    "logout": "Logout",
     "messages": {
-      "agree": "Ich stimme den Nutzungsbedingungen und der Datenschutzrichtlinie zu",
-      "email": "Überprüfe deine E-Mail für weitere Anweisungen",
-      "welcome": "Willkommen bei aula!"
-    },
-    "oauth": {
-      "arialabel": "OAuth-Authentifizierung",
-      "button": "OAuth-Authentifizierung"
+      "email": "Überprüfe deine E-Mail für weitere Anweisungen"
     },
     "sso": {
       "button": "Mit Eduplaces anmelden",
-      "bouncing": "Wir leiten dich gerade über Eduplaces an …",
       "hint": "Du wirst kurz zu Eduplaces und iServ weitergeleitet",
       "unsupportedBrowser": "Achtung: Für die SSO-Anmeldung (Eduplaces/IServ o.ä.) wird Safari {{version}} oder neuer benötigt. Bitte aktualisiere dein Gerät oder verwende einen anderen Browser."
     },
@@ -272,21 +558,16 @@
       "copied": "Passwort in die Zwischenablage kopiert",
       "current": "Aktuelles Passwort",
       "guidelines": {
-        "title": "Passwort-Richtlinien:",
-        "minLength": "Mindestens 12 Zeichen, maximal 64 Zeichen",
-        "hint": "Überleg dir einen Satz, der nichts aussagen muss, den du dir aber leicht merken kannst. Füge die Wörter zusammen, und schon hast du ein starkes Passwort."
+        "tempPassword": "Gib das temporäre Passwort ein, das von deiner Schule bereitgestellt wurde.",
+        "minLength": "Das Passwort muss mindestens {{var}} Zeichen lang sein.",
+        "hint": "Eine gute Idee ist es, sich einen Satz auszudenken, der nichts aussagen muss, den du dir aber leicht merken kannst. Füge die Wörter zusammen, und schon hast du ein starkes Passwort.",
+        "wrongLink": "Dieser Link ist ungültig. Bitte stelle sicher, dass du den gesamten Link aus deiner E-Mail kopiert hast, und versuche es erneut."
       },
       "label": "Passwort",
       "newPassword": "Neues Passwort",
-      "oldPassword": "Aktuelles Passwort",
+      "oldPassword": "Temporäres Passwort",
       "set": "Passwort festlegen",
       "success": "Passwort erfolgreich geändert"
-    },
-    "register": {
-      "button": "Registrieren",
-      "name": "Vollständiger Name",
-      "title": "Konto erstellen",
-      "username": "Benutzername wählen"
     }
   },
   "clipboard": {
@@ -298,24 +579,9 @@
     "announcement": "Optionale Zustimmung",
     "message": "Keine Zustimmung"
   },
-  "delegation": {
-    "already": "Ihre Stimme ist bereits an Sie delegiert",
-    "confirm": "Bist du sicher, dass du das Stimmrecht für diese Ideenbox der folgenden Person {{var}} willst?",
-    "delegate": "Stimme übertragen",
-    "delegated": "{{var}} kann für dich abstimmen",
-    "label": "Delegation abstimmen",
-    "represent": "Du stimmst für mehrere Personen hier ab",
-    "revoke": "Delegation widerrufen",
-    "status": {
-      "delegated": "{{var}} delegierte Ideen",
-      "revoked": "Die Stimmrechtsübertragung für dieses Feld wurde widerrufen.",
-      "success": "Die Stimmabgabe für dieses Feld wurde delegiert.",
-      "undelegated": "{{var}} nicht delegiert Ideen"
-    }
-  },
   "deletion": {
-    "confirm": "Bist du sicher, dass du die ausgewählte {{var}} löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden",
-    "headline": "Ausgewählte {{var}} löschen"
+    "confirm": "{{var}} löschen? Diese Aktion kann nicht rückgängig gemacht werden",
+    "headline": "{{var}} löschen"
   },
   "errors": {
     "boundary": "Etwas ist schiefgelaufen",
@@ -324,28 +590,20 @@
     "accountInactive": "Dein Account ist inaktiv",
     "accountSuspendDate": " bis zum {{var}}",
     "accountSuspended": "Dein Account wurde{{var}} gesperrt. Bitte kontaktiere deinen Administrator",
-    "appOutdated": "Deine App ist veraltet. Bitte aktualisiere Aula, um sie weiter zu nutzen.",
-    "appBelowRecommended": "Du nutzt Aula {{currentVersion}}, aber wir empfehlen ein Update auf {{recommendedVersion}}, um Probleme zu vermeiden.",
-    "appOutdatedImage": "Zwinkernde Charakterillustration als Erinnerung, die App zu aktualisieren",
     "boxClosed": "Diese Box nimmt keine neuen Ideen mehr an",
     "databaseError": "Daten konnten nicht abgerufen werden",
     "default": "Etwas ist schief gelaufen",
     "existingUser": "Benutzername und/oder E-Mail sind bereits vergeben",
     "failed": "Anfrage fehlgeschlagen",
-    "invalidCode": "Ungültiger Benutzercode",
     "invalidCredentials": "Ungültiger Benutzername oder Passwort",
     "invalidPassword": "Leider stimmt entweder Nutzername oder Passwort nicht.",
     "invalidToken": "Der angegebene Authentifizierungsschlüssel ist ungültig.",
     "network": "Netzwerkfehler",
     "noData": "Keine Daten verfügbar",
     "noServer": "Server ist nicht verfügbar",
-    "notFound": "Hier gibt es keine Neuigkeiten",
-    "notFoundImage": "Schlafende Charakterillustration für Seite nicht gefunden",
     "offline": "Der Zugang zu dieser Schule ist gesperrt. Bitte versuchen Sie es später wieder",
-    "schoolClosed": "Die Schule ist derzeit geschlossen. Bitte versuchen Sie es später wieder.",
     "schoolClosedImage": "Schlafende Charakterillustration für Seite 'Schule geschlossen'",
     "timeout": "Zeitüberschreitung der Anfrage",
-    "unauthorized": "Diese Seite erfordert eine Authentifizierung",
     "sso": {
       "invalid_state": "Deine Anmeldesitzung ist abgelaufen oder ungültig. Bitte versuche es erneut.",
       "unknown_tenant": "Diese Schule ist nicht für Single Sign-On konfiguriert.",
@@ -395,41 +653,25 @@
       "violence": "Gewalt oder Drohungen"
     },
     "validation": {
-      "agreement": "Du musst zustimmen, um dich anzumelden",
       "contentTooLong": "Ihr {{scope}} ist zu lang (maximal {{max}} Zeichen)",
-      "duration": "Eine der Phasen muss mindestens einen Tag lang verfügbar sein",
       "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
-      "integer": "Bitte geben Sie eine ganze Zahl ein",
       "maxLength": "Muss kleiner sein als {{var}} Zeichen",
       "minLength": "Muss größer sein als {{var}} Zeichen",
-      "name": "Die Namen sollten nur Buchstaben enthalten",
-      "nonNegative": "Kann keine negative Zahl sein",
       "noOptions": "Keine Optionen verfügbar",
-      "optional": "Optional",
       "passwordMatch": "Passwörter müssen übereinstimmen",
-      "passwordRequirements": "Passwort Anforderungen",
       "passwordMinLength": "Mindestens {{count}} Zeichen",
       "passwordRequireUppercase": "Mindestens ein Großbuchstabe",
       "passwordRequireNumber": "Mindestens eine Zahl",
       "passwordRequireSymbol": "Mindestens ein Sonderzeichen",
-      "phone": "Bitte geben Sie eine gültige Telefonnummer ein",
-      "recipient": "Bitte wählen Sie einen Empfänger aus",
       "required": "Dieses Feld darf nicht leer sein",
       "titleTooLong": "Ihr {{scope}}-Titel ist zu lang (maximal {{max}} Zeichen)"
     }
   },
   "instance": {
-    "chip": "Code",
     "error": "Der Instanzcode ist ungültig",
-    "headline": "Schulname oder Instanz-Code eingeben:",
-    "placeholder": "Paulaschule",
     "autocompleteHint": "Instanzcode",
     "fetchTenantsError": "Fehler bei Übetragung; es stehen keine Schulnamen zur Verfügung, nur Instanzcodes",
-    "label": "Instanzcode",
-    "status": "Instanzstatus"
-  },
-  "patterns": {
-    "on": "{{a}} zur {{b}}"
+    "label": "Instanzcode"
   },
   "phases": {
     "approval": "Prüfung",
@@ -464,38 +706,31 @@
     "accepted": "Deine Datenänderungsanfrage wurde akzeptiert.",
     "cancel": "Datenänderungsanfrage abgelehnt",
     "changeName": {
-      "body": "Für den Benutzer {{var}} wurde ein Datenänderungsverfahren beantragt. Er möchte seine {{old}} in {{new}} ändern",
-      "request": "Datenänderungsprozedur angefordert. Bitte warten Sie auf die Genehmigung.",
+      "body": "Benutzer*in {{var}} hat eine Datenänderung angefragt: „{{old}}“ zu „{{new}}“",
+      "request": "Datenänderung angefragt. Bitte warte auf die Genehmigung.",
       "title": "Datenänderungsanfrage für {{var}}"
     },
     "confirm": "Datenänderungsanfrage bestätigt",
     "confirmation": "Bist du sicher, dass du diese Anfrage bestätigen möchtest?",
     "confirmationTitle": "Anfrage bestätigen",
     "deleteAccount": {
-      "body": "Eine Datenlöschungsprozedur wurde für den Benutzer {{var}} angefordert",
+      "body": "Benutzer*in {{var}} hat eine Kontolöschung angefordert",
       "button": "Kontolöschen anfordern",
       "confirm": "Bist du sicher, dass du dein Konto löschen möchtest? Alle deine Daten werden verloren gehen. Diese Aktion kann nicht rückgängig gemacht werden",
-      "title": "Kontolöschungsanfrage für {{var}}"
+      "title": "Kontolöschungsanfrage für {{var}}",
+      "request": "Kontolöschung angefragt. Bitte warte auf die Genehmigung."
     },
     "denied": "Deine Datenänderungsanfrage wurde abgelehnt. Bitte kontaktiere den Schuladministrator für weitere Informationen.",
     "exportData": {
-      "body": "Eine Datenexportprozedur wurde für den Benutzer {{var}} angefordert",
-      "button": "Datenexport anfordern",
+      "button": "Datenexport herunterladen",
       "info": "Nach Datenschutzanforderungen (DSGVO) müssen Online-Dienste ihren Nutzer auf Anfrage alle gespeicherten Daten zur Verfügung stellen.",
-      "title": "Kontodatenexportanfrage für {{var}}"
+      "legacyHint": "Bitte öffne dein Profil (Klick auf Name / Bild), und klicke dann unter Datenschutz / Kontodaten exportieren auf Datenexport herunterladen."
     },
-    "label": "Anfragen",
     "updateData": {
-      "body": "Eine Datenaktualisierungsprozedur wurde für den Benutzer {{var}} angefordert",
       "confirm": "Bist du sicher, dass du die Aktualisierung deiner Felder anfordern möchtest?",
       "headline": "Datenaktualisierungsanfrage",
-      "title": "Kontodatenaktualisierungsanfrage für {{var}}",
       "validation": "Diese Aktion muss von einem Administrator validiert werden, um wirksam zu werden."
     }
-  },
-  "results": {
-    "approveConfirm": "Bist du sicher, dass du diese Idee genehmigen möchtest?",
-    "rejectConfirm": "Bist du sicher, dass du diese Idee nicht genehmigen möchtest?"
   },
   "roles": {
     "10": "Gast",
@@ -613,28 +848,9 @@
   },
   "settings": {
     "account": {
-      "dataUpdateText": "Sind Sie sicher, dass Sie die Aktualisierung Ihrer {{var}} anfordern möchten? Diese Aktion muss von einem Admin bestätigt werden, damit sie durchgeführt werden kann.",
       "delete": "Konto löschen",
-      "deleteRequest": "Datenlöschung angefordert",
       "deleteText": "Bist du sicher, dass du die Löschung deines Kontos anfordern möchtest? Alle deine Daten werden verloren gehen. Diese Aktion kann nicht rückgängig gemacht werden",
-      "export": "Kontodaten exportieren",
-      "exportBody": "Deine Datenanforderung ist verfügbar. Klicken zum Herunterladen",
-      "exportGranted": "Kontodatenexport gewährt",
-      "exportRequest": "Datenexport angefordert",
-      "update": "Daten aktualisieren",
-      "updateText": "Sind Sie sicher, dass Sie die Aktualisierung Ihrer Felder: {{var}} anfordern möchten? Diese Aktion sollte von einem Admin validiert werden, um durchgeführt zu werden"
-    },
-    "advanced": {
-      "headline": "Erweiterte Optionen",
-      "oauth": "OAuth aktivieren",
-      "offline": "Offline-Modus",
-      "registration": "Registrierung erlauben",
-      "system": "{{var}} Einstellungen"
-    },
-    "backup": {
-      "create": "Backup erstellen",
-      "headline": "Anweisungen zur Backup-Wiederherstellung",
-      "restore": "Backup wiederherstellen"
+      "export": "Kontodaten exportieren"
     },
     "columns": {
       "about_me": "Über mich",
@@ -726,16 +942,6 @@
       "idp_user_id": "Typ",
       "idp_group_id": "Typ"
     },
-    "customFields": {
-      "form": "Benutzerdefiniertes Feld {{var}}",
-      "label": "Benutzerdefinierte Felder",
-      "updated": "Benutzerdefinierte Felder aktualisiert"
-    },
-    "general": {
-      "description": "Beschreibung",
-      "internal": "Interne Notizen",
-      "name": "Name"
-    },
     "labels": {
       "configuration": "Konfigurationen",
       "quorum": "Quorum",
@@ -744,10 +950,8 @@
       "scope": "Geltungsbereich"
     },
     "messages": {
-      "create": "{{var}} erstellt",
       "notUpdated": "{{var}} nicht aktualisiert",
       "to": "An",
-      "update": "{{var}} aktualisieren",
       "updated": "{{var}} aktualisiert"
     },
     "panels": {
@@ -764,16 +968,9 @@
     "time": {
       "actions": "Geplante Aktionen",
       "deleteMessage": "Bist du sicher, dass du diese geplante Aktion löschen möchtest?",
-      "endDate": "Enddatum",
-      "endDay": "Endtag",
-      "endTime": "Endzeit",
       "phase": "Phasendauern",
       "startDate": "Startdatum",
-      "inviteDate": "Einladungsdatum für neue Benutzer",
-      "startDay": "Starttag",
-      "startTime": "Startzeit",
-      "workdays": "Arbeitstage",
-      "workHours": "Arbeitszeiten"
+      "inviteDate": "Einladungsdatum für neue Benutzer"
     },
     "users": {
       "no_users": "keine Benutzer",
@@ -829,22 +1026,12 @@
   "ui": {
     "accessibility": {
       "actionToolbar": "Aktionsleiste",
-      "breadcrumb": "Brotkrümel-Navigation",
-      "breadcrumbMenu": "Von {{page}} navigieren",
-      "schoolName": "Schulname",
       "clearFilter": "Filter löschen",
-      "codeCopied": "Instanzcode in die Zwischenablage kopiert",
       "columnHeader": "Spaltenkopf",
       "confirmDeletion": "Bestätige das Löschen von {{count}} {{type}}",
-      "content": "Inhalt",
-      "contentChanged": "Inhalt wurde geändert",
-      "contentLoaded": "Inhalt geladen",
-      "copyInstanceCode": "Instanzcode {{code}} in die Zwischenablage kopieren",
-      "dialogClosed": "Dialog geschlossen",
       "editingStarted": "Erstelle neue {{type}}",
       "editUserAvatar": "Benutzeravatar bearbeiten",
       "enterFilterValue": "Filterwert eingeben",
-      "errorOccurred": "Ein Fehler ist aufgetreten",
       "filterApplied": "Filter angewendet: {{field}} enthält {{value}}",
       "filterCleared": "Filter gelöscht",
       "filterFieldSelected": "Filterfeld {{field}} ausgewählt",
@@ -857,48 +1044,31 @@
       "formSubmitted": "Formular erfolgreich übermittelt",
       "itemsDeleted": "{{count}} {{type}} gelöscht",
       "loading": "{{var}} wird geladen",
-      "menuClosed": "Navigationsmenü geschlossen",
-      "menuItemSelected": "{{item}} aus dem Navigationsmenü ausgewählt",
-      "modalClosed": "Dialog geschlossen",
-      "navigationMenu": "Navigation zu übergeordneten Seiten",
-      "modalOpened": "{{title}} Dialog geöffnet",
-      "navigationDescription": "Verwenden Sie die Pfeiltasten zur Navigation zwischen den Menüpunkten, Enter zum Auswählen und Escape zum Schließen des Menüs",
-      "newContent": "Neuer Inhalt verfügbar",
-      "pressToClose": "Drücken Sie Escape zum Schließen",
-      "pressToContinue": "Drücken Sie Enter zum Fortfahren, Escape zum Abbrechen",
       "processingRequest": "Ihre Anfrage wird verarbeitet",
       "requestedChanges": "Angeforderte Änderungen",
       "roomRolesList": "Raumrollen Liste",
       "selectFieldFirst": "Wähle zuerst ein Feld zum Filtern aus",
       "selectFilterField": "Wähle ein Feld zum Filtern aus",
-      "sidebarActions": "Seitenleistenaktionen",
       "sortColumn": "Sortieren nach {{column}}, aktuell {{direction}}",
       "tableCell": "Tabellenzelle",
       "tableData": "Tabellendaten",
-      "add": "Hinzufügen",
-      "addComment": "Kommentar hinzufügen",
-      "addIdea": "Idee hinzufügen",
       "scheduledActionsTable": "Geplante Aktionen",
-      "togglePasswordVisibility": "Passwortsichtbarkeit umschalten",
-      "updatingContent": "Inhalt wird aktualisiert"
+      "togglePasswordVisibility": "Passwortsichtbarkeit umschalten"
+    },
+    "announcement": {
+      "title": "Ankündigung"
     },
     "common": {
       "all": "Alle",
-      "and": "und",
       "back": "Zurück",
       "dismiss": "Schließen",
       "from": "von",
       "next": "nächste",
       "no": "Nein",
-      "noContent": "Kein Inhalt verfügbar",
-      "on": "an",
       "or": "oder",
-      "search": "Suchen",
-      "success": "Erfolg",
       "to": "zu",
       "yes": "Ja"
     },
-    "darkMode": "Dunkelmodus",
     "empty": {
       "announcements": {
         "description": "Es wurden noch keine Ankündigungen erstellt.",
@@ -960,13 +1130,11 @@
     "files": {
       "download": "Beispieldatei herunterladen",
       "image": {
-        "change": "Bild ändern",
         "label": "Bild",
         "upload": "Klicken, um ein Bild auszuwählen"
       },
       "upload": "Datei hochladen"
     },
-    "lightMode": "Hellermodus",
     "pagination": {
       "rowsPerPage": "Zeilen pro Seite:"
     },
@@ -983,6 +1151,7 @@
       "closeMenu": "Hauptmenü schließen",
       "mainMenu": "Hauptnavigation",
       "openMenu": "Hauptmenü öffnen",
+      "inbox": "Inbox",
       "messages": "Nachrichten",
       "privacy": "Datenschutz",
       "profile": "Profil",
@@ -997,23 +1166,8 @@
       "updates": "Aktualisierungen",
       "users": "Benutzer"
     },
-    "sort": {
-      "asc": "Aufsteigend",
-      "ascending": "aufsteigend",
-      "by": "Sortieren nach",
-      "created": "Erstelldatum",
-      "default": "Standardsortierung",
-      "desc": "Absteigend",
-      "descending": "absteigend",
-      "direction": "Sortierrichtung",
-      "importance": "Wichtigkeit",
-      "updated": "Aktualisiert am"
-    },
     "units": {
       "days": "Tage",
-      "ideas": "Ideen",
-      "likes": "Likes",
-      "updates": "Updates",
       "votes": "Stimmen"
     }
   },
@@ -1034,41 +1188,11 @@
   "pageTitles": {
     "welcome": "Willkommen",
     "about": "Über aula",
-    "messages": "Nachrichten",
-    "announcements": "Ankündigungen",
-    "announcement": "Ankündigung",
-    "message": "Nachricht",
-    "report": "Meldung",
-    "phase": "Phase {{phase}}",
-    "room": "Raum",
-    "roomPhase": "{{room}} - Phase {{phase}}",
-    "idea": "Idee",
-    "ideaBox": "Ideenbox",
+    "inbox": "Inbox",
     "updates": "Aktualisierungen",
-    "offline": "Offline",
-    "notFound": "Seite nicht gefunden",
     "settings": {
-      "profile": "Mein Profil",
-      "announcements": "Ankündigungen verwalten",
-      "boxes": "Boxen verwalten",
-      "configuration": "Konfiguration",
-      "ideas": "Ideen verwalten",
-      "messages": "Nachrichten verwalten",
-      "reports": "Meldungen verwalten",
-      "bugs": "Fehler verwalten",
-      "requests": "Anfragen verwalten",
-      "rooms": "Räume verwalten",
-      "users": "Benutzer verwalten"
+      "profile": "Mein Profil"
     }
-  },
-  "weekDays": {
-    "friday": "Freitag",
-    "monday": "Montag",
-    "saturday": "Samstag",
-    "sunday": "Sonntag",
-    "thursday": "Donnerstag",
-    "tuesday": "Dienstag",
-    "wednesday": "Mittwoch"
   },
   "idp": {
     "claim": {

@@ -1,14 +1,15 @@
-import { localStorageGet } from '@/utils';
-import useMediaQuery from '@mui/material/useMediaQuery';
 import {
   ComponentType,
   createContext,
   Dispatch,
   FunctionComponent,
   PropsWithChildren,
+  useCallback,
   useContext,
+  useMemo,
   useReducer,
 } from 'react';
+import { addToast } from '@/v2/components/ui/Toast/toastQueue';
 import AppReducer from './AppReducer';
 import { getAccessToken } from '@/services/session';
 
@@ -16,9 +17,11 @@ import { getAccessToken } from '@/services/session';
  * AppState structure and initial values
  */
 
-export interface PopupType {
+export interface ToastMessage {
   message: string;
-  type: 'error' | 'success' | 'info';
+  type: 'error' | 'success' | 'warning' | 'info';
+  /** Survives navigation. */
+  persistent?: boolean;
 }
 
 export interface AppStoreState {
@@ -26,7 +29,6 @@ export interface AppStoreState {
   isAuthenticated: boolean;
   hasConsent: boolean;
   currentUser?: object | undefined;
-  messages: PopupType[];
   breadcrumb: [string, string][];
   lastScroll: number;
   lastIdeaList: string;
@@ -39,15 +41,12 @@ export type AppAction =
   | { type: 'HAS_CONSENT'; payload: boolean }
   | { type: 'SET_BREADCRUMB'; breadcrumb: [string, string][] }
   | { type: 'DARK_MODE'; payload: boolean }
-  | { type: 'ADD_POPUP'; message: PopupType }
-  | { type: 'REMOVE_POPUP'; index: number }
-  | { type: 'REMOVE_ALL_POPUP' };
+  | { type: 'ADD_TOAST'; message: ToastMessage };
 
 const INITIAL_APP_STATE: AppStoreState = {
   darkMode: false, // Overridden by useMediaQuery('(prefers-color-scheme: dark)') in AppStore
   isAuthenticated: false, // Overridden in AppStore by checking auth token
   hasConsent: false,
-  messages: [],
   breadcrumb: [],
   lastScroll: 0,
   lastIdeaList: '',
@@ -69,9 +68,9 @@ const AppContext = createContext<AppContextReturningType>([INITIAL_APP_STATE, ()
  * </AppStoreProvider>
  */
 const AppStoreProvider: FunctionComponent<PropsWithChildren> = ({ children }) => {
-  const prefersDarkMode = useMediaQuery('(prefers-color-scheme: dark)');
-  const previousDarkMode = Boolean(localStorageGet('darkMode'));
-  const darkMode = previousDarkMode !== undefined ? previousDarkMode : prefersDarkMode;
+  const savedDarkMode = localStorage.getItem('darkMode');
+  const darkMode =
+    savedDarkMode !== null ? savedDarkMode === 'true' : window.matchMedia('(prefers-color-scheme: dark)').matches;
   const tokenExists = Boolean(getAccessToken());
 
   const initialState: AppStoreState = {
@@ -79,7 +78,12 @@ const AppStoreProvider: FunctionComponent<PropsWithChildren> = ({ children }) =>
     isAuthenticated: tokenExists,
     darkMode: darkMode,
   };
-  const value: AppContextReturningType = useReducer(AppReducer, initialState);
+  const [state, reducerDispatch] = useReducer(AppReducer, initialState);
+  const dispatch = useCallback<Dispatch<AppAction>>(
+    (action) => (action.type === 'ADD_TOAST' ? addToast(action.message) : reducerDispatch(action)),
+    []
+  );
+  const value = useMemo<AppContextReturningType>(() => [state, dispatch], [state, dispatch]);
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

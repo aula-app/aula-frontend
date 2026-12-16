@@ -7,14 +7,325 @@
       "sleeping": "Sleeping owl illustration",
       "winking": "An illustration of a winking owl, representing the error page"
     },
+    "form": {
+      "autocomplete": {
+        "noOptions": "No matches"
+      },
+      "code": {
+        "label": "Instance code"
+      },
+      "email": {
+        "label": "Email"
+      },
+      "login": {
+        "label": "Username"
+      },
+      "password": {
+        "label": "Password",
+        "show": "Show password",
+        "hide": "Hide password"
+      },
+      "passwordConfirm": {
+        "label": "Confirm password"
+      },
+      "passwordNew": {
+        "label": "New password",
+        "helper": "Your password must be at least {{var}} characters long.",
+        "hint": "A good idea is to come up with a sentence that doesn't really mean anything, but you can still remember it easily."
+      },
+      "passwordTemporary": {
+        "label": "Temporary password",
+        "helper": "Enter the temporary password provided by your school."
+      },
+      "validation": {
+        "email": "Please enter a valid email address",
+        "minLength": "Must be at least {{var}} characters",
+        "maxLength": "Must be less than {{var}} characters",
+        "required": "This field is required",
+        "passwordMatch": "Passwords must match"
+      }
+    },
+    "page": {
+      "about": {
+        "button": "About Aula",
+        "email": "Email",
+        "legal": "aula gGmbH is registered at the Charlottenburg district court under number 244593 B. Represented by: Alexa Schaegner (Managing Director), Steffen Wenzel (Managing Director)",
+        "publisher": "Publisher",
+        "phone": "Phone",
+        "title": "aula app",
+        "version": "Version"
+      },
+      "code": {
+        "hint": "Please enter the instance code provided by your school to access the platform."
+      },
+      "login": {
+        "button": "Sign in",
+        "link": "Back to sign in",
+        "title": "Welcome to {{var}}"
+      },
+      "notFound": {
+        "title": "No news here",
+        "hint": "The page you are looking for doesn't exist or has been moved. Please check the URL or return to the homepage."
+      },
+      "offline": {
+        "title": "School is currently closed",
+        "hint": "Please check back later or contact your administrator for more information."
+      },
+      "recovery": {
+        "link": "Forgot your password?",
+        "title": "Password recovery"
+      },
+      "passwordReset": {
+        "title": "Reset your password"
+      },
+      "passwordSet": {
+        "error": "Invalid or expired link",
+        "title": "Set your password",
+        "hint": "This link is invalid. Please make sure you copied the entire link from your email and try again."
+      }
+    },
+    "scopes": {
+      "boxes": {
+        "decided": "{{count}} of {{total}} decided",
+        "ideasInBox": "Ideas in this box",
+        "noIdeas": "No ideas in this box yet",
+        "plural": "boxes",
+        "reviewed": "{{count}} of {{total}} reviewed",
+        "singular": "box",
+        "allReviewed": "All ideas reviewed",
+        "moveTo": "Move to {{var}}",
+        "advance": "Move on"
+      },
+      "comments": {
+        "singular": "comment",
+        "plural": "comments",
+        "by": "Comment by {{name}}"
+      },
+      "ideas": {
+        "singular": "idea",
+        "plural": "ideas",
+        "stats": {
+          "like": "{{count}} like",
+          "likes": "{{count}} likes",
+          "vote": "{{count}} vote",
+          "votes": "{{count}} votes",
+          "comment": "{{count}} comment",
+          "comments": "{{count}} comments",
+          "voteTurnout": "{{num}} of {{total}} people voted",
+          "likeTurnout": "{{num}} of {{total}} people liked this",
+          "notVoted": "Not voted"
+        },
+        "status": {
+          "approved": "Approved",
+          "waiting": "Waiting",
+          "rejected": "Not approved",
+          "votedFor": "You voted for",
+          "votedNeutral": "You voted neutral",
+          "votedAgainst": "You voted against",
+          "takenForward": "Taken forward",
+          "notTakenForward": "Not taken forward",
+          "outcome": "Outcome"
+        },
+        "approval": {
+          "decision": "Approval",
+          "reason": "Reason for rejection"
+        }
+      },
+      "rooms": {
+        "singular": "Room",
+        "plural": "Rooms"
+      },
+      "messages": {
+        "singular": "message",
+        "plural": "messages",
+        "sentOn": "on",
+        "archived": "Message archived",
+        "archiveConfirm": "'{{var}}' will be moved to the archive.\nArchived items can be shown again with the status filter '{{status}}'.",
+        "restored": "Message restored",
+        "reject": "Reject",
+        "date": "date",
+        "select": "Select a message to read it",
+        "notFound": {
+          "title": "This message isn't available",
+          "description": "It may have been archived."
+        },
+        "types": {
+          "label": "Type",
+          "selected": "Selected types",
+          "messages": "Messages",
+          "requests": "Requests",
+          "reports": "Reports",
+          "bugs": "Bugs"
+        }
+      },
+      "updates": {
+        "singular": "update",
+        "plural": "updates",
+        "onIdeas_one": "on {{count}} idea",
+        "onIdeas_other": "on {{count}} ideas",
+        "subtitle": "New activity on your ideas since your last visit",
+        "activity": {
+          "comments_one": "{{count}} new comment",
+          "comments_other": "{{count}} new comments",
+          "votes_one": "{{count}} new vote",
+          "votes_other": "{{count}} new votes",
+          "for": "{{count}} for",
+          "against": "{{count}} against",
+          "neutral": "{{count}} neutral"
+        },
+        "empty": {
+          "title": "No new updates",
+          "description": "Come back later!"
+        },
+        "types": {
+          "label": "Type",
+          "votes": "Votes",
+          "comments": "Comments"
+        }
+      }
+    },
     "ui": {
+      "a11y": {
+        "navigation": "Navigation menu",
+        "loading": "Loading",
+        "breadcrumb": {
+          "label": "Breadcrumb navigation",
+          "description": "Navigate from {{var}} to previous pages",
+          "nav": "Parent pages navigation"
+        }
+      },
+      "actions": {
+        "add": "Add {{var}}",
+        "agree": "Agree",
+        "print": "Print this page",
+        "report": "Report a bug",
+        "search": "Search",
+        "searchAndSort": "Search and sort",
+        "select": "Select {{var}}"
+      },
+      "announcement": {
+        "button": "Got it",
+        "helper": "This announcement requires your consent. Please check the box to proceed."
+      },
+      "button": {
+        "clear": "Clear",
+        "close": "Close",
+        "confirm": "Confirm",
+        "delete": "Delete",
+        "edit": "Edit",
+        "more": "More options",
+        "report": "Report content",
+        "share": "Copy idea link",
+        "archive": "Archive",
+        "unarchive": "Unarchive"
+      },
+      "code": {
+        "button": "Code: {{var}}",
+        "copy": "Copy instance code to clipboard",
+        "error": "Failed to copy instance code to clipboard",
+        "success": "Instance code copied to clipboard"
+      },
+      "darkMode": {
+        "label": "Dark mode"
+      },
+      "dialog": {
+        "archive": {
+          "title": "Archive?"
+        },
+        "delete": {
+          "title": "Caution!",
+          "description": "Are you sure you want to continue?\nThis action cannot be undone.",
+          "descriptionNamed": "You are about to delete '{{var}}'.\nThis action cannot be undone."
+        },
+        "phase": {
+          "title": "Move to the next phase?",
+          "description": "'{{box}}' moves to {{phase}}.\nEveryone in the room sees the new phase right away."
+        }
+      },
+      "editor": {
+        "label": "Text editor",
+        "toolbar": "Text formatting",
+        "bold": "Bold",
+        "italic": "Italic",
+        "strikethrough": "Strikethrough",
+        "bulletList": "Bullet list",
+        "orderedList": "Numbered list",
+        "emoji": "Add emoji",
+        "undo": "Undo",
+        "redo": "Redo",
+        "emojis": {
+          "smile": "Smiling face",
+          "laugh": "Laughing face",
+          "heart": "Red heart",
+          "thumbsUp": "Thumbs up",
+          "party": "Party popper",
+          "sparkles": "Sparkles",
+          "rocket": "Rocket",
+          "bulb": "Light bulb",
+          "memo": "Memo",
+          "check": "Check mark"
+        }
+      },
+      "error": {
+        "empty": {
+          "title": "Nothing here yet!",
+          "description": "Check back soon or create something new to get started."
+        },
+        "fetch": {
+          "title": "We had trouble loading that",
+          "description": "Please try again. If it keeps happening, let your teacher know."
+        },
+        "generic": {
+          "title": "Oops! Something went wrong",
+          "description": "That wasn't supposed to happen. Please try again."
+        },
+        "network": {
+          "title": "No internet connection",
+          "description": "Please check your connection and try again."
+        },
+        "search": {
+          "title": "No results found",
+          "description": "Try a different search term."
+        }
+      },
+      "language": {
+        "label": "Language",
+        "hint": "Switch language"
+      },
+      "lightMode": {
+        "label": "Light mode"
+      },
+      "logout": {
+        "button": "Sign out",
+        "label": "Sign out of your account"
+      },
+      "menu": {
+        "open": "Open navigation menu",
+        "close": "Close navigation menu"
+      },
+      "navigation": "Navigation menu",
+      "moveToPhase": "Move to {{phase}}",
+      "roomPhase": "{{room}}: {{var}}",
+      "phases": "Phase navigation",
       "sort": {
         "label": "Sort by",
+        "default": "Default order",
         "asc": "Sort ascending",
         "desc": "Sort descending",
+        "created": "Creation date",
+        "title": "Title",
+        "updated": "Last update",
+        "user": "User",
         "name": "Name",
+        "ideas": "Number of ideas",
+        "likes": "Number of likes",
         "status": "Link status",
-        "confidence": "Match confidence"
+        "confidence": "Match confidence",
+        "type": "Type"
+      },
+      "toggle": "Toggle {{var}}",
+      "count": {
+        "ofTotal": "{{count}} of {{total}}"
       },
       "idpSync": {
         "title": "Sync with the identity provider",
@@ -46,19 +357,15 @@
         },
         "users": "People",
         "search": "Search",
-        "staysInAula": "stays as it is",
         "step": {
           "connect": "Sign in at the provider first. That links your aula account and identifies the school."
         },
         "state": {
-          "confident": "confident",
-          "ambiguous": "ambiguous",
           "pseudonym": "pseudonym only"
         },
         "columns": {
           "aula": "In aula",
           "provider": "At the provider",
-          "state": "Match",
           "merged": "Result"
         },
         "actions": {
@@ -164,21 +471,16 @@
           "archived": "Archived in aula — often last year's class or a former user."
         },
         "legendTitle": "Legend:"
-      }
-    },
-    "form": {
-      "validation": {
-        "required": "This field is required"
       },
-      "password": {
-        "show": "Show password",
-        "hide": "Hide password"
+      "dashboard": {
+        "title": "My activity",
+        "newCount": "{{label}}: {{count}} new"
       }
     }
   },
   "actions": {
     "activate": "Activate {{var}}",
-    "add": "New {{var}}",
+    "add": "Add {{var}}",
     "addToParent": "Add to {{var}}",
     "agree": "Agree",
     "archive": "Archive",
@@ -186,16 +488,19 @@
     "cancel": "Cancel",
     "change": "Change {{var}}",
     "clear": {
+      "generic": "Clear",
       "filters": "Clear filters"
     },
     "close": "Close",
     "confirm": "Confirm",
     "contentReport": "Report content",
+    "contentReportNamed": "Report '{{var}}'",
     "deactivate": "Deactivate {{var}}",
     "delete": "Delete",
     "discard": "Discard",
     "download": "Download",
     "edit": "Edit {{var}}",
+    "editNamed": "Edit '{{var}}'",
     "filter": "Filter",
     "hide": "Hide",
     "hideFilters": "Hide filters",
@@ -217,52 +522,33 @@
     "set": "Set {{var}}",
     "show": "Show",
     "showFilters": "Show filters",
+    "switchLanguage": "Switch to {{var}}",
     "submitting": "Submitting",
     "unarchive": "Unarchive",
     "updating": "Updating"
   },
   "app": {
     "name": {
-      "icon": "Aula Education Platform Icon",
-      "logo": "Aula Education Platform Logo"
+      "icon": "Aula Education Platform Icon"
     }
   },
   "auth": {
     "forgotPassword": {
       "button": "Reset password",
-      "link": "Forgot password?",
       "message": "Are you sure you want to request a new password for this user?",
       "messageEmail": "Each selected user will receive reset instructions via email.",
       "messageNoEmail": "Some users didn't register their emails. Remember to share the new password manually with them.",
       "messageMultiple": "Are you sure you want to request new passwords for {{count}} {{target}}? {{var}}",
-      "recover": "Recover password",
-      "recovery": "Password Recovery",
       "success": "The password was reset. Registered users will receive a reset link in their email.",
       "successfulUser": "Password reset requested for {{user}}. {{var}}",
       "successfulEmail": "They will receive reset instructions via email.",
       "successfulNoEmail": "No email is registered. Share the new password manually."
     },
-    "login": {
-      "button": "Login",
-      "instanceCode": "Instance code: {{var}}",
-      "label": "Username",
-      "noAccount": "Need an account?",
-      "reset_code": "New code",
-      "title": "Sign in"
-    },
-    "logout": "Sign out",
     "messages": {
-      "agree": "I agree to the Terms of Use and Privacy Policy",
-      "email": "Check your email for further instructions",
-      "welcome": "Welcome!"
-    },
-    "oauth": {
-      "arialabel": "OAuth authentication",
-      "button": "OAuth authentication"
+      "email": "Check your email for further instructions"
     },
     "sso": {
       "button": "Sign in with Eduplaces",
-      "bouncing": "Signing you in via Eduplaces…",
       "hint": "You will be briefly redirected to Eduplaces and iServ",
       "unsupportedBrowser": "Please note: Single Sign-On (via Eduplaces/IServ, etc.) requires Safari {{version}} or newer. Please update your device or use a different browser."
     },
@@ -272,21 +558,16 @@
       "copied": "Password copied to the clipboard",
       "current": "Current password",
       "guidelines": {
-        "title": "Password Guidelines:",
-        "minLength": "Minimum 12 characters, maximum 64 characters",
-        "hint": "Come up with a sentence that doesn't really mean anything, but you can still remember it easily."
+        "tempPassword": "Enter the temporary password provided by your school.",
+        "minLength": "The password must have at least {{var}} characters.",
+        "hint": "A good idea is to come up with a sentence that doesn't really mean anything, but you can still remember it easily.",
+        "wrongLink": "This link is invalid. Please make sure you copied the entire link from your email and try again."
       },
       "label": "Password",
       "newPassword": "New password",
-      "oldPassword": "Password",
+      "oldPassword": "Temporary password",
       "set": "Set your password",
       "success": "Password changed successfully"
-    },
-    "register": {
-      "button": "Sign up",
-      "name": "Full name",
-      "title": "Create account",
-      "username": "Choose username"
     }
   },
   "clipboard": {
@@ -298,24 +579,9 @@
     "announcement": "Optional consent",
     "message": "No consent"
   },
-  "delegation": {
-    "already": "Their vote is already delegated to you",
-    "confirm": "Are you sure you want to {{var}} the voting rights on this box to the following person?",
-    "delegate": "delegate",
-    "delegated": "<strong>{{var}}</strong> can vote for you",
-    "label": "Vote delegation",
-    "represent": "You are voting for multiple people",
-    "revoke": "revoke delegation",
-    "status": {
-      "delegated": "{{var}} delegated ideas",
-      "revoked": "Vote delegation revoked",
-      "success": "Votes successfully delegated",
-      "undelegated": "{{var}} ideas"
-    }
-  },
   "deletion": {
-    "confirm": "Are you sure you want to delete the selected {{var}}? This action cannot be undone",
-    "headline": "Delete selected {{var}}"
+    "confirm": "Delete {{var}}? This action cannot be undone",
+    "headline": "Delete {{var}}"
   },
   "errors": {
     "boundary": "Something went wrong",
@@ -324,28 +590,20 @@
     "accountInactive": "Your account is inactive",
     "accountSuspendDate": " until {{var}}",
     "accountSuspended": "Your account has been suspended{{var}}. Please contact your administrator",
-    "appOutdated": "Your app is outdated. Please update aula to continue using it.",
-    "appBelowRecommended": "You are running an outdated aula version {{currentVersion}}. Please update as soon as possible.",
-    "appOutdatedImage": "Winking character illustration reminding you to update the app",
     "boxClosed": "This box is no longer accepting new ideas",
     "databaseError": "Failed to fetch data",
     "default": "Something went wrong",
     "existingUser": "Username and/or email already in use",
     "failed": "Request failed",
-    "invalidCode": "Invalid user code",
     "invalidCredentials": "Invalid username or password",
     "invalidPassword": "Invalid password",
     "invalidToken": "Invalid authentication token",
     "network": "Network error",
     "noData": "No data available",
     "noServer": "Server is not available",
-    "notFound": "There are no news here",
-    "notFoundImage": "Sleeping character illustration for not found page",
     "offline": "The access to this school is suspended. Please try again later",
-    "schoolClosed": "The school is currently closed. Please try again later.",
     "schoolClosedImage": "Sleeping character illustration for school closed page",
     "timeout": "The request timed out",
-    "unauthorized": "This page requires authentication",
     "sso": {
       "invalid_state": "Your login session expired or is invalid. Please try again.",
       "unknown_tenant": "This school is not configured for Single Sign-On.",
@@ -395,41 +653,25 @@
       "violence": "Violence or Threats"
     },
     "validation": {
-      "agreement": "You must accept the terms to continue",
       "contentTooLong": "Your {{scope}} is too long (maximum {{max}} characters)",
-      "duration": "One of the phases must be available for at least one day.",
       "email": "Please enter a valid email address",
-      "integer": "Please enter a whole number",
       "maxLength": "Must be less than {{var}} characters",
       "minLength": "Must be at least {{var}} characters",
-      "name": "Name can only contain letters",
-      "nonNegative": "Number cannot be negative",
       "noOptions": "No options available",
-      "optional": "Optional",
       "passwordMatch": "Passwords must match",
-      "passwordRequirements": "Password requirements",
       "passwordMinLength": "At least {{count}} characters",
       "passwordRequireUppercase": "At least one uppercase letter",
       "passwordRequireNumber": "At least one number",
       "passwordRequireSymbol": "At least one special character",
-      "phone": "Please enter a valid phone number",
-      "recipient": "Please select a recipient",
       "required": "This field is required",
       "titleTooLong": "Your {{scope}} title is too long (maximum {{max}} characters)"
     }
   },
   "instance": {
-    "chip": "Code",
     "error": "The instance code is invalid",
-    "headline": "Enter school name or instance code:",
-    "placeholder": "Paula Elementary",
     "autocompleteHint": "Instance Code",
     "fetchTenantsError": "Error while fetching school names; only instance codes available",
-    "label": "Instance code",
-    "status": "Instance status"
-  },
-  "patterns": {
-    "on": "{{a}} on {{b}}"
+    "label": "Instance code"
   },
   "phases": {
     "approval": "Approval",
@@ -462,40 +704,33 @@
   },
   "requests": {
     "accepted": "Your data change request has been accepted.",
-    "cancel": "Data request change denied",
+    "cancel": "Data change request denied",
     "changeName": {
-      "body": "A data change procedure was requested for user {{var}}. They want to change their {{old}} to {{new}}",
-      "request": "Data change procedure requested. Please wait for approval.",
+      "body": "User {{var}} requested a data change: “{{old}}” to “{{new}}”",
+      "request": "Data change requested. Please wait for approval.",
       "title": "Data change request for {{var}}"
     },
     "confirm": "Data request change confirmed",
     "confirmation": "Are you sure you want to confirm this request?",
     "confirmationTitle": "Confirm request",
     "deleteAccount": {
-      "body": "A data deletion procedure was requested for user {{var}}",
+      "body": "User {{var}} has requested an account deletion",
       "button": "Request account deletion",
       "confirm": "Are you sure you want to delete your account? All your data will be lost. This action cannot be undone",
-      "title": "Account deletion request for {{var}}"
+      "title": "Account deletion request for {{var}}",
+      "request": "Account deletion requested. Please wait for confirmation."
     },
     "denied": "Your data change request has been denied. Please contact the school admin for further information.",
     "exportData": {
-      "body": "A data export procedure was requested for user {{var}}",
-      "button": "Request data export",
+      "button": "Download data export",
       "info": "According to data protection requirements (GDPR), online services must provide their users with all stored data upon request.",
-      "title": "Account data export request for {{var}}"
+      "legacyHint": "Please navigate to your profile page (click on your name / picture), go to Privacy / Export account data and click on Download data export"
     },
-    "label": "Requests",
     "updateData": {
-      "body": "A data update procedure was requested for user {{var}}",
       "confirm": "Are you sure you want to request the update of your fields?",
       "headline": "Data update request",
-      "title": "Account data update request for {{var}}",
       "validation": "This action should be validated by an Admin to take place."
     }
-  },
-  "results": {
-    "approveConfirm": "Are you sure you want to approve this idea?",
-    "rejectConfirm": "Are you sure you want to not approve this idea?"
   },
   "roles": {
     "10": "Guest",
@@ -613,28 +848,9 @@
   },
   "settings": {
     "account": {
-      "dataUpdateText": "Are you sure you want to request the update of your {{var}}? This action must be confirmed by an Admin to take place.",
       "delete": "Delete account",
-      "deleteRequest": "Data deletion requested",
       "deleteText": "Are you sure you want to request the deletion of your account? All your data will be lost. This action cannot be undone",
-      "export": "Export account data",
-      "exportBody": "Your data request is available. Click to download",
-      "exportGranted": "Account data export granted",
-      "exportRequest": "Data export requested",
-      "update": "Update data",
-      "updateText": "Are you sure you want to request the update of your fields: {{var}}? This action should be validated by an Admin to take place"
-    },
-    "advanced": {
-      "headline": "Advanced options",
-      "oauth": "Enable OAuth",
-      "offline": "Offline Mode",
-      "registration": "Allow Registration",
-      "system": "{{var}} settings"
-    },
-    "backup": {
-      "create": "Create Backup",
-      "headline": "Backup restore instructions",
-      "restore": "Restore Backup"
+      "export": "Export account data"
     },
     "columns": {
       "about_me": "About Me",
@@ -726,16 +942,6 @@
       "idp_user_id": "Type",
       "idp_group_id": "Type"
     },
-    "customFields": {
-      "form": "Custom field {{var}}",
-      "label": "Custom fields",
-      "updated": "Custom fields updated"
-    },
-    "general": {
-      "description": "Description",
-      "internal": "Internal Notes",
-      "name": "Name"
-    },
     "labels": {
       "configuration": "Configurations",
       "quorum": "Quorum",
@@ -744,10 +950,8 @@
       "scope": "Scope"
     },
     "messages": {
-      "create": "{{var}} created",
       "notUpdated": "{{var}} not updated",
       "to": "To",
-      "update": "Update {{var}}",
       "updated": "{{var}} updated"
     },
     "panels": {
@@ -764,16 +968,9 @@
     "time": {
       "actions": "Scheduled actions",
       "deleteMessage": "Are you sure you want to delete this scheduled action?",
-      "endDate": "End Date",
-      "endDay": "Ending day",
-      "endTime": "Ending time",
       "phase": "Phase durations",
       "startDate": "Start Date",
-      "inviteDate": "New Users Invite Date",
-      "startDay": "Starting day",
-      "startTime": "Starting time",
-      "workdays": "Work Days",
-      "workHours": "Work Hours"
+      "inviteDate": "New Users Invite Date"
     },
     "users": {
       "no_users": "No users",
@@ -829,22 +1026,12 @@
   "ui": {
     "accessibility": {
       "actionToolbar": "Action toolbar",
-      "breadcrumb": "Breadcrumb navigation",
-      "breadcrumbMenu": "Navigate from {{page}}",
-      "schoolName": "School name",
       "clearFilter": "Clear filter",
-      "codeCopied": "Instance code copied to clipboard",
       "columnHeader": "column header",
       "confirmDeletion": "Confirm deletion of {{count}} {{type}}",
-      "content": "content",
-      "contentChanged": "Content has changed",
-      "contentLoaded": "Content loaded",
-      "copyInstanceCode": "Copy instance code {{code}} to clipboard",
-      "dialogClosed": "Dialog closed",
       "editingStarted": "Creating new {{type}}",
       "editUserAvatar": "Edit user avatar",
       "enterFilterValue": "Enter filter value",
-      "errorOccurred": "An error occurred",
       "filterApplied": "Filter applied: {{field}} contains {{value}}",
       "filterCleared": "Filter cleared",
       "filterFieldSelected": "Filter field {{field}} selected",
@@ -857,48 +1044,31 @@
       "formSubmitted": "Form submitted successfully",
       "itemsDeleted": "{{count}} {{type}} deleted",
       "loading": "Loading {{var}}",
-      "menuClosed": "Navigation menu closed",
-      "menuItemSelected": "Selected {{item}} from navigation menu",
-      "modalClosed": "Dialog closed",
-      "navigationMenu": "Parent pages navigation",
-      "modalOpened": "{{title}} dialog opened",
-      "navigationDescription": "Use arrow keys to navigate between menu items, Enter to select, and Escape to close the menu",
-      "newContent": "New content available",
-      "pressToClose": "Press Escape to close",
-      "pressToContinue": "Press Enter to continue, Escape to cancel",
       "processingRequest": "Processing your request",
       "requestedChanges": "Requested changes",
       "roomRolesList": "Room roles list",
       "selectFieldFirst": "Select a field to filter by first",
       "selectFilterField": "Select field to filter by",
-      "sidebarActions": "Sidebar actions",
       "sortColumn": "Sort by {{column}}, currently {{direction}}",
       "tableCell": "table cell",
       "tableData": "table data",
-      "add": "Add",
-      "addComment": "Add comment",
-      "addIdea": "Add idea",
       "scheduledActionsTable": "Scheduled actions",
-      "togglePasswordVisibility": "Toggle password visibility",
-      "updatingContent": "Updating content"
+      "togglePasswordVisibility": "Toggle password visibility"
+    },
+    "announcement": {
+      "title": "Announcement"
     },
     "common": {
       "all": "All",
-      "and": "and",
       "back": "Back",
       "dismiss": "Dismiss",
       "from": "from",
       "next": "Next",
       "no": "No",
-      "noContent": "No content available",
-      "on": "on",
       "or": "or",
-      "search": "Search",
-      "success": "Success",
       "to": "to",
       "yes": "Yes"
     },
-    "darkMode": "Dark mode",
     "empty": {
       "announcements": {
         "description": "There are no announcements created yet",
@@ -960,13 +1130,11 @@
     "files": {
       "download": "Download sample file",
       "image": {
-        "change": "Change image",
         "label": "Image",
         "upload": "Click to select an image"
       },
       "upload": "File upload"
     },
-    "lightMode": "Light mode",
     "pagination": {
       "rowsPerPage": "Rows per page:"
     },
@@ -983,6 +1151,7 @@
       "closeMenu": "Close main menu",
       "mainMenu": "Main navigation",
       "openMenu": "Open main menu",
+      "inbox": "Inbox",
       "messages": "Messages",
       "privacy": "Privacy",
       "profile": "Profile",
@@ -997,23 +1166,8 @@
       "updates": "Updates",
       "users": "Users"
     },
-    "sort": {
-      "asc": "Ascending",
-      "ascending": "ascending",
-      "by": "Sort by",
-      "created": "Created date",
-      "default": "Default order",
-      "desc": "Descending",
-      "descending": "descending",
-      "direction": "Sort direction",
-      "importance": "Importance",
-      "updated": "Updated date"
-    },
     "units": {
       "days": "days",
-      "ideas": "ideas",
-      "likes": "likes",
-      "updates": "updates",
       "votes": "votes"
     }
   },
@@ -1034,41 +1188,11 @@
   "pageTitles": {
     "welcome": "Welcome",
     "about": "About aula",
-    "messages": "Messages",
-    "announcements": "Announcements",
-    "announcement": "Announcement",
-    "message": "Message",
-    "report": "Report",
-    "phase": "Phase {{phase}}",
-    "room": "Room",
-    "roomPhase": "{{room}} - Phase {{phase}}",
-    "idea": "Idea",
-    "ideaBox": "Idea Box",
+    "inbox": "Inbox",
     "updates": "Updates",
-    "offline": "Offline",
-    "notFound": "Page Not Found",
     "settings": {
-      "profile": "My Profile",
-      "announcements": "Manage Announcements",
-      "boxes": "Manage Boxes",
-      "configuration": "Configuration",
-      "ideas": "Manage Ideas",
-      "messages": "Manage Messages",
-      "reports": "Manage Reports",
-      "bugs": "Manage Bugs",
-      "requests": "Manage Requests",
-      "rooms": "Manage Rooms",
-      "users": "Manage Users"
+      "profile": "My Profile"
     }
-  },
-  "weekDays": {
-    "friday": "Friday",
-    "monday": "Monday",
-    "saturday": "Saturday",
-    "sunday": "Sunday",
-    "thursday": "Thursday",
-    "tuesday": "Tuesday",
-    "wednesday": "Wednesday"
   },
   "idp": {
     "claim": {
