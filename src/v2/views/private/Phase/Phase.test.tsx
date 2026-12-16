@@ -1,5 +1,5 @@
 import { IdeaType } from '@/types/Scopes';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -12,6 +12,9 @@ const useIdeaVotes = vi.fn<(...args: unknown[]) => object>(() => ({}));
 vi.mock('@/services/dashboard', () => ({ getWildIdeasByUser: () => getWildIdeasByUser() }));
 vi.mock('@/services/ideas', () => ({ getUserIdeasByPhase: (phase: number) => getUserIdeasByPhase(phase) }));
 vi.mock('@/store/AppStore', () => ({ useAppStore: () => [{ breadcrumb: [] }, () => {}] }));
+vi.mock('@/v2/components/ui/Icon/Icon', () => ({
+  default: ({ type }: { type: string }) => <span data-testid={`icon-${type}`} />,
+}));
 vi.mock('@/v2/hooks/useQuorum', () => ({ useQuorum: () => 0 }));
 vi.mock('@/v2/hooks/useIdeaVotes', () => ({ useIdeaVotes: (...args: unknown[]) => useIdeaVotes(...args) }));
 vi.mock('@/v2/components/dashboard/Dashboard', () => ({ default: () => <div data-testid="dashboard" /> }));
@@ -97,6 +100,21 @@ describe('Phase', () => {
     renderView('0');
 
     await screen.findByTestId('phase-ideas-error-state');
+  });
+
+  it('shows the descending sort icon on the closed toggle after reversing the sort', async () => {
+    renderView('0');
+    const user = userEvent.setup();
+    await screen.findAllByTestId('phase-idea-item');
+
+    await user.click(screen.getByTestId('search-button'));
+    await user.click(screen.getByTestId('sort-select-direction'));
+    await user.click(screen.getByTestId('search-button'));
+    expect(within(screen.getByTestId('search-button')).getByTestId('icon-sortDesc')).toBeTruthy();
+
+    // The sort persists per list across mounts; restore it for the next tests.
+    await user.click(screen.getByTestId('search-button'));
+    await user.click(screen.getByTestId('sort-select-direction'));
   });
 
   it('narrows the list to the search, and says so when nothing matches', async () => {

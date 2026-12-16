@@ -109,6 +109,7 @@ const Messages = () => {
                 setTypes(MESSAGE_VARIANTS);
                 setStatus('active');
               }}
+              sortReversed={reversed}
             >
               <div className="flex min-w-0 flex-1 flex-col gap-2">
                 <TextInput

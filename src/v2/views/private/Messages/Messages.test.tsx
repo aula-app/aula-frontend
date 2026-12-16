@@ -19,6 +19,9 @@ vi.mock('@/utils', async (importOriginal) => ({
   checkPermissions: (...args: unknown[]) => checkPermissions(...args),
 }));
 vi.mock('@/store/AppStore', () => ({ useAppStore: () => [{ breadcrumb: [] }, () => {}] }));
+vi.mock('@/v2/components/ui/Icon/Icon', () => ({
+  default: ({ type }: { type: string }) => <span data-testid={`icon-${type}`} />,
+}));
 vi.mock('@/v2/hooks/useIsDrawerMode', () => ({ default: () => isDrawerMode() }));
 vi.mock('@/v2/components/message/MessageCard', () => ({
   default: ({ message, selected }: { message: MessageType; selected: boolean }) => (
@@ -158,6 +161,21 @@ describe('Messages', () => {
     await user.click(types.getByText('v2.scopes.messages.types.messages'));
     await waitFor(() => expect(screen.getAllByTestId('message-item')).toHaveLength(1));
     expect(screen.getByText('Data export request')).toBeTruthy();
+  });
+
+  it('shows the descending sort icon on the closed toggle after reversing the sort', async () => {
+    renderView();
+    const user = userEvent.setup();
+    await screen.findAllByTestId('message-item');
+
+    await user.click(screen.getByTestId('search-button'));
+    await user.click(screen.getByTestId('sort-select-direction'));
+    await user.click(screen.getByTestId('search-button'));
+    expect(within(screen.getByTestId('search-button')).getByTestId('icon-sortDesc')).toBeTruthy();
+
+    // The sort persists per list across mounts; restore it for the next tests.
+    await user.click(screen.getByTestId('search-button'));
+    await user.click(screen.getByTestId('sort-select-direction'));
   });
 
   // Last: the search persists per list across mounts, by design.
