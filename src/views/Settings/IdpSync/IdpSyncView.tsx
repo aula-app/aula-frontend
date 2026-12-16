@@ -22,11 +22,20 @@ import Loading from '@/v2/components/ui/Loading';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import ArchivedToggle from './ArchivedToggle';
 import CandidateFilter from './CandidateFilter';
 import ReviewTable from './ReviewTable';
 import Legend from './ReviewTable/Legend';
 import { useLeaveGuard } from './useLeaveGuard';
-import { arrange, membersByRoom, realName, resultName, rivalsOf, searchRows } from './ReviewTable/candidates';
+import {
+  arrange,
+  matchesArchived,
+  membersByRoom,
+  realName,
+  resultName,
+  rivalsOf,
+  searchRows,
+} from './ReviewTable/candidates';
 import { getAccessToken } from '@/services/session';
 
 const PER_PAGE = 50;
@@ -64,6 +73,10 @@ const IdpSyncView: React.FC = () => {
   const [search, setSearch] = useState<Record<CandidateKind, string>>({ room: '', user: '' });
   const [roomFilter, setRoomFilter] = useState<number | null>(null);
   const [personFilter, setPersonFilter] = useState<number | null>(null);
+  const [showArchived, setShowArchived] = useState<Record<CandidateKind, boolean>>({
+    room: false,
+    user: false,
+  });
   // Cleared on the next save: the admin re-applies to recheck.
   const [problems, setProblems] = useState<Record<number, string>>({});
 
@@ -233,18 +246,18 @@ const IdpSyncView: React.FC = () => {
 
   const shownRooms = useMemo(
     () =>
-      searchRows(rooms, search.room).filter(
-        (room) => personFilter === null || !!members.get(room.id)?.ids.has(personFilter)
-      ),
-    [rooms, members, personFilter, search.room]
+      searchRows(rooms, search.room)
+        .filter(matchesArchived(showArchived.room))
+        .filter((room) => personFilter === null || !!members.get(room.id)?.ids.has(personFilter)),
+    [rooms, members, personFilter, search.room, showArchived.room]
   );
 
   const shownPeople = useMemo(
     () =>
-      searchRows(people, search.user).filter(
-        (person) => roomFilter === null || !!members.get(roomFilter)?.ids.has(person.id)
-      ),
-    [people, members, roomFilter, search.user]
+      searchRows(people, search.user)
+        .filter(matchesArchived(showArchived.user))
+        .filter((person) => roomFilter === null || !!members.get(roomFilter)?.ids.has(person.id)),
+    [people, members, roomFilter, search.user, showArchived.user]
   );
 
   const roomEntries = useMemo(
@@ -280,6 +293,18 @@ const IdpSyncView: React.FC = () => {
     onConfirm: confirm,
     problems,
   });
+
+  const archivedToggleFor = (kind: CandidateKind) => (
+    <ArchivedToggle
+      kind={kind}
+      checked={showArchived[kind]}
+      onChange={(checked) => {
+        setShowArchived((current) => ({ ...current, [kind]: checked }));
+        firstPage(kind);
+      }}
+      data-testid={`idp-review-show-archived-${kind}`}
+    />
+  );
 
   const peopleFilter = (
     <CandidateFilter
@@ -415,7 +440,13 @@ const IdpSyncView: React.FC = () => {
                 panel: loading ? (
                   waiting('room')
                 ) : (
-                  <ReviewTable {...tableProps('room')} rows={shownRooms} members={members} filter={peopleFilter} />
+                  <ReviewTable
+                    {...tableProps('room')}
+                    rows={shownRooms}
+                    members={members}
+                    filter={peopleFilter}
+                    toolbarEnd={archivedToggleFor('room')}
+                  />
                 ),
               },
               {
@@ -425,7 +456,12 @@ const IdpSyncView: React.FC = () => {
                 panel: loading ? (
                   waiting('user')
                 ) : (
-                  <ReviewTable {...tableProps('user')} rows={shownPeople} filter={roomsFilter} />
+                  <ReviewTable
+                    {...tableProps('user')}
+                    rows={shownPeople}
+                    filter={roomsFilter}
+                    toolbarEnd={archivedToggleFor('user')}
+                  />
                 ),
               },
             ]}

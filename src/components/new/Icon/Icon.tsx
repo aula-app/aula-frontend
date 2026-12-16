@@ -3,6 +3,7 @@ import { IconBaseProps } from 'react-icons';
 import {
   HiOutlineAcademicCap,
   HiOutlineArchiveBox,
+  HiOutlineArchiveBoxArrowDown,
   HiOutlineArrowRightEndOnRectangle,
   HiOutlineBarsArrowDown,
   HiOutlineBarsArrowUp,
@@ -48,6 +49,7 @@ export const ICONS = {
   alert: HiOutlineExclamationTriangle,
   announcement: HiOutlineMegaphone,
   announcements: HiOutlineMegaphone,
+  archived: HiOutlineArchiveBoxArrowDown,
   back: HiOutlineChevronLeft,
   chevronDown: HiOutlineChevronDown,
   box: HiOutlineArchiveBox,

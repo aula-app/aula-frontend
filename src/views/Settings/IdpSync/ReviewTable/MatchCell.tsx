@@ -2,10 +2,11 @@ import Icon from '@/components/new/Icon/Icon';
 import { MergeCandidate } from '@/services/idpMigration';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { avatarUrl, isAulaOnly, isProviderOnly, Members, rowKind } from './candidates';
+import ArchivedTag from './ArchivedTag';
+import { avatarUrl, isArchived, isAulaOnly, isProviderOnly, Members, rowKind } from './candidates';
 import MemberCount from './MemberCount';
 import EntityMeta from './EntityMeta';
-import { CARD, CONTENT, DIM, FOCUS, HOLE, PLAIN } from './styles';
+import { CARD, CONTENT, DIM, FOCUS, HOLE, ON_BORDER, PLAIN } from './styles';
 import { Matching } from './useMatching';
 
 type Side = 'aula' | 'provider';
@@ -67,6 +68,7 @@ const MatchCell = ({ row, side, tone, matching, isPerson, connector, members }: 
   const { over, setOver, isPicked, isTarget, select, pick, cancel, place } = matching;
 
   const name = side === 'aula' ? row.local_name : row.idp_name;
+  const archived = side === 'aula' && !!name && isArchived(row);
   const source = side === 'aula' ? isAulaOnly(row) : isProviderOnly(row);
   const droppable = isTarget(row) && !name;
   // Both cells share the row id; only the half holding the record is picked.
@@ -190,6 +192,7 @@ const MatchCell = ({ row, side, tone, matching, isPerson, connector, members }: 
       ) : (
         <div className={`flex items-center gap-2 ${CONTENT}`}>{content}</div>
       )}
+      {archived && !picked && <ArchivedTag className={ON_BORDER} data-testid={`idp-review-archived-${row.id}`} />}
       <Connector icon={connector} />
     </td>
   );

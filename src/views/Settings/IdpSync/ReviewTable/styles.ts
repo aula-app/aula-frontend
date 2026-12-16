@@ -20,6 +20,10 @@ const TONE: Record<RowKind, string> = { merge: MERGED, pending: PENDING, create:
 
 export const toneFor = (kind: RowKind) => TONE[kind];
 
+export const TAG_SHAPE = 'flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold whitespace-nowrap';
+export const ON_BORDER = 'absolute top-0 right-0 z-1 translate-x-1 -translate-y-1/2';
+export const ARCHIVED_TAG = 'bg-archived-fg text-archived';
+
 export const TAG: Record<RowKind, string> = {
   merge: 'bg-success-fg text-success',
   pending: 'bg-warning-fg text-warning',
