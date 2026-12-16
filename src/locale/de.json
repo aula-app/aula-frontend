@@ -59,7 +59,7 @@
           "aula": "In aula",
           "provider": "Beim Anbieter",
           "state": "Zuordnung",
-          "merged": "Zusammengeführt"
+          "merged": "Ergebnis"
         },
         "actions": {
           "connect": "Verbinden",
@@ -148,7 +148,7 @@
           "local_row_already_linked": "Dieser aula-Datensatz ist beim Anbieter schon mit jemand anderem verknüpft."
         },
         "outcome": {
-          "merge": "Zusammengeführt",
+          "merge": "Zugeordnet",
           "pending": "Bestätigung nötig",
           "create": "Neu in aula",
           "keep": "Unverändert",
@@ -156,12 +156,12 @@
         },
         "checking": "Status der Synchronisation wird geprüft",
         "legend": {
-          "merge": "Zugeordnet — beide werden ein Konto.",
+          "merge": "Zugeordnet — beide werden eins.",
           "pending": "Vorgeschlagen — bestätige sie, sonst bleibt beides getrennt.",
-          "create": "Nur beim Anbieter — ein neues aula-Konto entsteht.",
+          "create": "Nur beim Anbieter — wird in aula neu angelegt.",
           "keep": "Nur in aula — bleibt unverändert.",
           "empty": "Leerer Platz für eine Zuordnung.",
-          "archived": "In aula archiviert — oft die Klasse vom Vorjahr oder ein ehemaliges Konto."
+          "archived": "In aula archiviert — oft die Klasse vom Vorjahr oder ein ehemaliger Benutzer."
         },
         "legendTitle": "Legende:"
       }

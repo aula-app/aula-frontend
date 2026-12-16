@@ -59,7 +59,7 @@
           "aula": "In aula",
           "provider": "At the provider",
           "state": "Match",
-          "merged": "Merged"
+          "merged": "Result"
         },
         "actions": {
           "connect": "Connect",
@@ -148,7 +148,7 @@
           "local_row_already_linked": "This aula record is already linked to someone else at the provider."
         },
         "outcome": {
-          "merge": "Merged",
+          "merge": "Matched",
           "pending": "Needs confirming",
           "create": "New in aula",
           "keep": "Unchanged",
@@ -156,12 +156,12 @@
         },
         "checking": "Checking the sync status",
         "legend": {
-          "merge": "Matched — the two become one account.",
+          "merge": "Matched — the two become one.",
           "pending": "Proposed — confirm it, or both stay as they are.",
-          "create": "Only at the provider — a new aula account is made.",
+          "create": "Only at the provider — it is created in aula.",
           "keep": "Only in aula — stays as it is.",
           "empty": "Empty space where you can assign a match.",
-          "archived": "Archived in aula — often last year's class or a former account."
+          "archived": "Archived in aula — often last year's class or a former user."
         },
         "legendTitle": "Legend:"
       }
