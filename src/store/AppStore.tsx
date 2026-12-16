@@ -1,4 +1,3 @@
-import { localStorageGet } from '@/utils';
 import {
   ComponentType,
   createContext,
@@ -12,6 +11,7 @@ import {
 } from 'react';
 import { addToast } from '@/v2/components/ui/Toast/toastQueue';
 import AppReducer from './AppReducer';
+import { getAccessToken } from '@/services/session';
 
 /**
  * AppState structure and initial values
@@ -71,8 +71,7 @@ const AppStoreProvider: FunctionComponent<PropsWithChildren> = ({ children }) =>
   const savedDarkMode = localStorage.getItem('darkMode');
   const darkMode =
     savedDarkMode !== null ? savedDarkMode === 'true' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const token = localStorageGet('token');
-  const tokenExists = Boolean(token !== undefined);
+  const tokenExists = Boolean(getAccessToken());
 
   const initialState: AppStoreState = {
     ...INITIAL_APP_STATE,

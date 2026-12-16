@@ -1,4 +1,5 @@
 import { recoverPassword } from '@/services/login';
+import { getAccessToken } from '@/services/session';
 import { localStorageGet, localStorageSet } from '@/utils';
 import { useToast } from '@/v2/hooks';
 import { useState } from 'react';
@@ -24,7 +25,7 @@ export const useRecoverySubmit = () => {
       const response = await recoverPassword(
         localStorageGet('api_url'),
         formData.email,
-        localStorageGet('token'),
+        getAccessToken(),
         controller.signal
       );
 

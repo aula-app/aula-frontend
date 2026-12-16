@@ -1,5 +1,5 @@
 import Toast from '@/v2/components/ui/Toast';
-import { useConsentSync, useIsAuthenticated } from '@/hooks/auth';
+import { useConsentSync, useIsAuthenticated, useSessionExpiry } from '@/hooks/auth';
 import { ModalProvider } from '@/v2/hooks/useModal';
 import Private from '@/v2/views/private';
 import Public from '@/v2/views/public';
@@ -13,6 +13,7 @@ const Routes = () => {
   const isAuthenticated = useIsAuthenticated(); // Variant 2
 
   useConsentSync(isAuthenticated, location.pathname);
+  useSessionExpiry();
 
   const authentication = () => (isAuthenticated ? <Private /> : <Public />);
 

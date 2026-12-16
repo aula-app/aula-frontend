@@ -1,10 +1,11 @@
 import { useSsoStatus } from '@/hooks';
 import { handleOAuthLogin } from '@/services/auth';
 import { declineAccountClaim } from '@/services/idpMigration';
-import { loginUser } from '@/services/login';
-import { completeSsoLink, initiateSso } from '@/services/sso';
+import { OAuthError, passwordGrant } from '@/services/oauth';
+import { storeSession } from '@/services/session';
+import { completeSsoLink, initiateSso, type InitiateSsoOptions } from '@/services/sso';
 import { useAppStore } from '@/store';
-import { isSsoBrowserSupported, localStorageGet, localStorageSet, parseJwt } from '@/utils';
+import { isSsoBrowserSupported, localStorageGet, parseJwt } from '@/utils';
 import { useToast } from '@/v2/hooks';
 import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
@@ -72,46 +73,20 @@ export const useLoginSubmit = (instanceCode?: string) => {
     try {
       setLoading(true);
 
-      const jwt_token = localStorageGet('token');
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 10000);
 
-      const response = await loginUser(instanceApiUrl, formData, jwt_token, controller.signal);
+      const session = await passwordGrant(instanceApiUrl, formData, controller.signal);
       clearTimeout(timeoutId);
       setLoading(false);
 
-      if (response.online_mode !== undefined && response.online_mode !== 1) {
-        navigate('/offline', { replace: true });
-        return;
-      }
-
-      if (response.data || !('JWT' in response)) {
-        if ('error_code' in response && response.error_code === 3) {
-          const reason = 'error' in response && response.error ? String(response.error) : 'use_sso';
-          setError(t(`errors.sso.${reason}`, { defaultValue: t('errors.sso.use_sso') }));
-          return;
-        }
-        const message =
-          'user_status' in response && response.user_status !== null
-            ? response.user_status === 0
-              ? t('errors.accountInactive')
-              : t('errors.accountSuspended', {
-                  var: response.data ? t('errors.accountSuspendDate', { var: response.data }) : '',
-                })
-            : t('errors.invalidCredentials');
-        toast.error(message);
-        return;
-      }
-
-      const responseJWT = parseJwt(response.JWT || '');
-
-      if (responseJWT?.temp_pw) {
-        navigate(`/password`, { replace: true, state: { tmp_jwt: response.JWT } });
+      if (parseJwt(session.accessToken)?.temp_pw) {
+        navigate(`/password`, { replace: true, state: { tmp_jwt: session.accessToken } });
         return;
       }
 
       if (ssoLinkToken) {
-        const linkResult = await completeSsoLink(instanceApiUrl, ssoLinkToken, response.JWT || '');
+        const linkResult = await completeSsoLink(instanceApiUrl, ssoLinkToken, session.accessToken);
         if (!linkResult.success) {
           setError(t(`errors.sso.${linkResult.error}`, { defaultValue: t('errors.sso.link_failed') }));
           return;
@@ -119,24 +94,34 @@ export const useLoginSubmit = (instanceCode?: string) => {
         setSsoLinkToken(null);
       }
 
-      localStorageSet('token', response.JWT);
+      storeSession(session);
       dispatch({ type: 'LOG_IN' });
       navigate('/', { replace: true });
     } catch (e) {
       setLoading(false);
-      if (e instanceof Error) {
-        if (e.name === 'AbortError') {
-          toast.error(t('errors.timeout'));
-        } else if (e.name === 'NetworkError') {
-          toast.error(t('errors.network'));
+
+      if (e instanceof OAuthError) {
+        // invalid_grant covers wrong password, inactive/suspended and SSO-managed accounts alike.
+        if (e.error === 'access_denied') {
+          setError(t('errors.sso.tenant_requires_sso'));
         } else {
-          toast.error(t('errors.default'));
+          toast.error(e.error === 'invalid_grant' ? t('errors.invalidCredentials') : t('errors.default'));
         }
+        return;
+      }
+
+      if (e instanceof Error && e.name === 'AbortError') {
+        toast.error(t('errors.timeout'));
+      } else if (e instanceof TypeError) {
+        // fetch rejects with a TypeError when the server cannot be reached.
+        toast.error(t('errors.network'));
+      } else {
+        toast.error(t('errors.default'));
       }
     }
   };
 
-  const handleSsoLogin = async (options: { loginHint?: string } = {}) => {
+  const handleSsoLogin = async (options: InitiateSsoOptions = {}) => {
     const instanceApiUrl = localStorageGet('api_url');
     if (!instanceApiUrl) {
       toast.error(t('errors.noServer'));
@@ -161,11 +146,18 @@ export const useLoginSubmit = (instanceCode?: string) => {
 
   useEffect(() => {
     if (searchParams.get('via') !== 'eduplaces') return;
+    const ssoError = searchParams.get('sso_error');
+    if (ssoError === 'school_not_provisioned') {
+      // Without a remembered instance the code field asks for one, and confirming it resumes the launch.
+      navigate('/login?via=eduplaces', { replace: true });
+      return;
+    }
+    if (ssoError) return;
     if (ssoStatus === undefined) return;
     if (!ssoAvailable) return;
     if (!ssoBrowserSupported) return;
     const loginHint = searchParams.get('login_hint') ?? undefined;
-    handleSsoLogin({ loginHint });
+    handleSsoLogin({ loginHint, resumesLaunch: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams, ssoAvailable, ssoStatus]);
 
