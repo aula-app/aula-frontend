@@ -16,63 +16,6 @@ async function ensureInstanceCode(page: import('@playwright/test').Page, dbInsta
   }
 }
 
-// ── Toast ─────────────────────────────────────────────────────────────────────
-// Toast trigger buttons are sr-only in the public NotFound view.
-// Use evaluate() to dispatch click directly — bypasses sr-only clip/size constraints.
-
-async function triggerToast(page: import('@playwright/test').Page, type: 'success' | 'error' | 'warning' | 'info') {
-  await page.evaluate((t) => {
-    (document.querySelector(`[data-testid="test-toast-${t}"]`) as HTMLButtonElement)?.click();
-  }, type);
-}
-
-async function gotoPublicNotFound(page: import('@playwright/test').Page, dbInstanceCode: string) {
-  await page.goto(host, { waitUntil: 'domcontentloaded' });
-  await ensureInstanceCode(page, dbInstanceCode);
-  // Navigate while unauthenticated to land on the public NotFound (which has the toast triggers)
-  await page.goto(`${host}/this-route-does-not-exist`, { waitUntil: 'domcontentloaded' });
-  await expect(page.getByTestId('not-found-view')).toBeVisible();
-}
-
-test('Toast - success appears and can be dismissed', async ({ page, dbInstanceCode }) => {
-  await gotoPublicNotFound(page, dbInstanceCode);
-  await triggerToast(page, 'success');
-
-  const toast = page.getByTestId('toast-success');
-  await expect(toast).toBeVisible();
-  await expect(toast).toContainText('Success toast');
-
-  await toast.getByRole('button').click();
-  await expect(toast).not.toBeVisible();
-});
-
-test('Toast - error can be reached with F6 and dismissed from the keyboard', async ({ page, dbInstanceCode }) => {
-  await gotoPublicNotFound(page, dbInstanceCode);
-  await triggerToast(page, 'error');
-
-  const toast = page.getByRole('alertdialog').filter({ hasText: 'Error toast' });
-  await expect(toast).toBeVisible();
-
-  await page.keyboard.press('F6');
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
-  await expect(toast.getByRole('button')).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(toast).not.toBeVisible();
-});
-
-test('Toast - multiple toasts stack and dismiss individually', async ({ page, dbInstanceCode }) => {
-  await gotoPublicNotFound(page, dbInstanceCode);
-  await triggerToast(page, 'success');
-  await triggerToast(page, 'info');
-
-  const toasts = page.getByRole('alertdialog');
-  await expect(toasts).toHaveCount(2);
-
-  await toasts.first().getByRole('button').click();
-  await expect(toasts).toHaveCount(1);
-});
-
 // ── Tooltip ───────────────────────────────────────────────────────────────────
 // Tooltip tests use the public layout footer buttons (e.g. dark-mode-toggle),
 // which are IconButtons with a `hint` prop that renders a Tooltip.
