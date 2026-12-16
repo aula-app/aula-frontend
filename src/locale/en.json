@@ -692,7 +692,8 @@
     "name-30": "Voting",
     "name-40": "Results",
     "phase": "{{var}} phase",
-    "rejected": "{{var}} ideas not approved",
+    "rejected_one": "{{count}} idea not approved",
+    "rejected_other": "{{count}} ideas not approved",
     "results": "Results",
     "voting": "Voting",
     "wild": "Wild Ideas"

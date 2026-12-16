@@ -692,7 +692,8 @@
     "name-30": "Abstimmung",
     "name-40": "Ergebnisse",
     "phase": "{{var}}-Phase",
-    "rejected": "{{var}} Ideen nicht genehmigt",
+    "rejected_one": "{{count}} Idee nicht genehmigt",
+    "rejected_other": "{{count}} Ideen nicht genehmigt",
     "results": "Ergebnisse",
     "voting": "Abstimmung",
     "wild": "Wilde Ideen"
