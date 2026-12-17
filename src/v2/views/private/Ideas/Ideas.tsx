@@ -16,7 +16,8 @@ import { ListFilterConfig, useListFilter } from '@/v2/hooks/useListFilter';
 import { useModal } from '@/v2/hooks/useModal';
 import { useQuorum } from '@/v2/hooks/useQuorum';
 import { useRoomUsers } from '@/v2/hooks/useRoomUsers';
-import React, { useState } from 'react';
+import { useToast } from '@/v2/hooks/useToast';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { useIdeasByRoom } from './useIdeasByRoom';
@@ -30,10 +31,10 @@ const Ideas: React.FC = () => {
   const { t } = useTranslation();
   const { room_id } = useParams<{ room_id: string }>();
   const { openModal, closeModal } = useModal();
+  const { toast } = useToast();
   const quorum = useQuorum(PHASE.wild);
   const users = useRoomUsers(room_id);
   const { ideas, isLoading, error, refetch } = useIdeasByRoom(room_id);
-  const [formError, setFormError] = useState<string | null>(null);
   const {
     visibleItems: visibleIdeas,
     searchQuery,
@@ -49,7 +50,6 @@ const Ideas: React.FC = () => {
 
   const handleAddIdea = async (data: any): Promise<boolean> => {
     try {
-      setFormError(null);
       const response = await addIdea({
         room_id: data.room || room_id,
         title: data.title,
@@ -58,7 +58,7 @@ const Ideas: React.FC = () => {
       });
 
       if (response.error) {
-        setFormError(response.error);
+        toast.error(response.error);
         return false;
       }
 
@@ -67,7 +67,7 @@ const Ideas: React.FC = () => {
       return true;
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : t('errors.default');
-      setFormError(errorMessage);
+      toast.error(errorMessage);
       console.error('Error adding idea:', error);
       return false;
     }
@@ -114,14 +114,7 @@ const Ideas: React.FC = () => {
             onClick={() =>
               openModal(
                 addIdeaLabel,
-                <IdeaForm
-                  contextRoomId={room_id}
-                  contextBoxId=""
-                  onSubmit={handleAddIdea}
-                  onCancel={closeModal}
-                  error={formError}
-                  onErrorClose={() => setFormError(null)}
-                />
+                <IdeaForm contextRoomId={room_id} contextBoxId="" onSubmit={handleAddIdea} onCancel={closeModal} />
               )
             }
             className="fixed bottom-4 self-center z-10"

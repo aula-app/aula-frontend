@@ -13,7 +13,8 @@ import ScopeTitle from '@/v2/components/ui/ScopeTitle';
 import { CommentForm } from '@/v2/forms';
 import { ListFilterConfig, useListFilter } from '@/v2/hooks/useListFilter';
 import { useModal } from '@/v2/hooks/useModal';
-import React, { useState } from 'react';
+import { useToast } from '@/v2/hooks/useToast';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useComments } from './useComments';
 
@@ -31,8 +32,8 @@ interface CommentsProps {
 const Comments: React.FC<CommentsProps> = ({ idea_id, phase }) => {
   const { t } = useTranslation();
   const { openModal, closeModal } = useModal();
+  const { toast } = useToast();
   const { comments, isLoading, error, refetch } = useComments(idea_id);
-  const [formError, setFormError] = useState<string | null>(null);
   const {
     visibleItems: visibleComments,
     searchQuery,
@@ -49,11 +50,10 @@ const Comments: React.FC<CommentsProps> = ({ idea_id, phase }) => {
 
   const handleAddComment = async (data: any): Promise<boolean> => {
     try {
-      setFormError(null);
       const response = await addComment({ idea_id, content: data.content });
 
       if (response.error) {
-        setFormError(response.error);
+        toast.error(response.error);
         return false;
       }
 
@@ -61,7 +61,7 @@ const Comments: React.FC<CommentsProps> = ({ idea_id, phase }) => {
       refetch();
       return true;
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : t('errors.default'));
+      toast.error(err instanceof Error ? err.message : t('errors.default'));
       return false;
     }
   };
@@ -102,17 +102,7 @@ const Comments: React.FC<CommentsProps> = ({ idea_id, phase }) => {
           icon={<Icon type="add" />}
           aria-label={addCommentLabel}
           data-testid={TEST_IDS.ADD_COMMENT_BUTTON}
-          onClick={() =>
-            openModal(
-              addCommentLabel,
-              <CommentForm
-                onSubmit={handleAddComment}
-                onCancel={closeModal}
-                error={formError}
-                onErrorClose={() => setFormError(null)}
-              />
-            )
-          }
+          onClick={() => openModal(addCommentLabel, <CommentForm onSubmit={handleAddComment} onCancel={closeModal} />)}
           className="fixed bottom-4 self-center z-10"
         />
       )}
