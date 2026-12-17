@@ -22,8 +22,6 @@ interface IdeaFormProps {
   isLoading?: boolean;
   contextRoomId?: string;
   contextBoxId?: string;
-  error?: string | null;
-  onErrorClose?: () => void;
 }
 
 const IdeaForm: React.FC<IdeaFormProps> = ({
@@ -33,8 +31,6 @@ const IdeaForm: React.FC<IdeaFormProps> = ({
   isLoading = false,
   contextRoomId,
   contextBoxId,
-  error,
-  onErrorClose,
 }) => {
   const { t } = useTranslation();
 
@@ -170,19 +166,9 @@ const IdeaForm: React.FC<IdeaFormProps> = ({
         )}
       </div>
 
-      {((errors.root as any)?.message || error) && (
+      {(errors.root as any)?.message && (
         <div className="flex items-center justify-between text-sm text-red-600 p-3 bg-red-50 rounded-lg" role="alert">
-          <span>{(errors.root as any)?.message || error}</span>
-          {onErrorClose && (
-            <button
-              type="button"
-              onClick={onErrorClose}
-              className="text-red-600 hover:text-red-700 font-semibold"
-              aria-label={t('ui.common.dismiss')}
-            >
-              ✕
-            </button>
-          )}
+          <span>{(errors.root as any).message}</span>
         </div>
       )}
 
