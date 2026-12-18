@@ -30,16 +30,20 @@ Reach out to `dev [at] aula.de` for more information. <!-- @TODO: we should add 
 
 ### Development, docker-compose
 
-1. Clone the repository:
+1. Clone the repositories:
 
    ```
+   git clone https://github.com/aula-app/aula-backend.git
    git clone https://github.com/aula-app/aula-frontend.git
-   ```
-
-2. Navigate to the project directory:
-
-   ```
    cd aula-frontend
+   ```
+
+3. Set up environment.  
+   Edit .env if backend is not at `../aula-backend`.
+
+   ```
+   cp .env.example .env
+   cp .env.docker-compose-frontend.example .env.docker-compose-frontend
    ```
 
 3. Run backend (v2 + legacy) and frontend (vite devserver) in docker compose
@@ -48,15 +52,31 @@ Reach out to `dev [at] aula.de` for more information. <!-- @TODO: we should add 
    docker compose up
    ```
 
-   The application will start in development mode.
+   The application will start in development mode.  
    Open <http://localhost:8080>.
 
-4. To run backend tests
+#### oauth
+
+1. Find the client ID:
 
    ```
-   make backend-dev-setup
-   ./artisan test
+   ./artisan db
+   SELECT id FROM oauth_clients WHERE name = 'password_grants_tenant_users';
+   # a UUID: 01234567-abcd-...
    ```
+
+2. Put it in `.env.docker-compose-frontend`
+
+   ```
+   VITE_APP_OAUTH_CLIENT_ID=012345467-abcd-...
+   ```
+
+#### Run backend tests
+
+```
+make backend-dev-setup
+./artisan test
+```
 
 ### Development, backend docker-compose + frontend yarn dev
 

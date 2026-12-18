@@ -148,12 +148,12 @@ services:
     # and will fail with cryptically "node_modules mount path must be absolute"
     image: node:22.22-trixie-slim
     restart: unless-stopped
+    env_file: .env.docker-compose-frontend
     # TODO don't run yarn/npm as root?
     environment:
       VITE_APP_API_URL: http://127.0.0.1:8080
       VITE_APP_MULTI_AULA: https://neu.aula.de/instances
       VITE_APP_MULTI: true
-      VITE_APP_OAUTH: false
       VITE_APP_SSO: true
       APP_FRONTEND_URL: http://127.0.0.1:8080
       APP_FRONTEND_HOST: http://127.0.0.1

@@ -1,5 +1,6 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 .env
+.env.docker-compose-frontend
  
 # Ignore plawright saved browser contexts (moved to tests/auth-states)
 *-context.json

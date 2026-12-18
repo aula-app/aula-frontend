@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   base: process.env.VITE_APP_BASENAME || '/',
   define: {
-    'process.env.VITE_APP_VERSION': JSON.stringify(process.env.VITE_APP_VERSION),
+    'process.env.VITE_APP_VERSION': JSON.stringify(process.env.VITE_APP_VERSION ?? process.env.npm_package_version),
   },
   plugins: [
     tailwindcss(),
