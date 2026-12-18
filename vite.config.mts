@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   base: process.env.VITE_APP_BASENAME || '/',
   define: {
-    'process.env.VITE_APP_VERSION': JSON.stringify(process.env.VITE_APP_VERSION),
+    'process.env.VITE_APP_VERSION': JSON.stringify(process.env.VITE_APP_VERSION ?? process.env.npm_package_version),
   },
   plugins: [
     tailwindcss(),
@@ -26,6 +26,9 @@ export default defineConfig({
     open: true,
     port: 3000,
     watch: { ignored: ['**/tests/**', '**/auth_states/**', '**/ios/**', '**/android/**'] },
+    hmr: {
+      path:  '/ws/'
+    }
   },
   build: {
     outDir: 'build',

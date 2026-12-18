@@ -1,6 +1,6 @@
 -- Layered on 120-seed.sql: the student becomes an SSO user, class 1A a synced room,
 -- plus a synced room the student is not in and a local room.
-UPDATE `au_users_basedata` SET idp_user_id = 'e2e-idp-student' WHERE hash_id = 'e2e.user.20.student';
+UPDATE `au_users_basedata` SET idp_user_id = 'e2e-idp-student' WHERE username = 'student';
 -- Phase durations set: the room form cannot save a room whose durations are NULL.
 UPDATE `au_rooms` SET idp_group_id = 'e2e-idp-group-1a', phase_duration_1 = 14, phase_duration_3 = 14 WHERE hash_id = '1a';
 
