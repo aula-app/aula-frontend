@@ -1,4 +1,5 @@
 import { localStorageGet } from '@/utils';
+import { getAccessToken } from '@/services/session';
 
 export type MigrationStatus = 'flagged' | 'connected' | 'reviewing' | 'importing' | 'linking' | 'completed' | null;
 
@@ -9,6 +10,7 @@ export type CandidateOutcome = 'confident' | 'ambiguous' | 'none';
 export interface RoomRef {
   id: number;
   name: string;
+  status?: number;
 }
 
 export interface GroupRef {
@@ -24,6 +26,8 @@ export interface MergeCandidate {
   idp_name_kind: 'real' | 'pseudonym' | null;
   local_id: number | null;
   local_name: string | null;
+  /** Of the aula record; null without one. */
+  local_status?: number | null;
   /** Users only. */
   local_displayname?: string | null;
   local_realname?: string | null;
@@ -52,7 +56,7 @@ export interface CandidatePage {
 const headers = (): Record<string, string> => ({
   Accept: 'application/json',
   'Content-Type': 'application/json',
-  Authorization: `Bearer ${localStorageGet('token')}`,
+  Authorization: `Bearer ${getAccessToken()}`,
   'aula-instance-code': localStorageGet('code') ?? '',
   'aula-frontend-version': import.meta.env.VITE_APP_VERSION ?? 'unknown',
 });

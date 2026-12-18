@@ -13,11 +13,11 @@
         "asc": "Aufsteigend sortieren",
         "desc": "Absteigend sortieren",
         "name": "Name",
-        "status": "Status",
+        "status": "Zuordnungsstatus",
         "confidence": "Wahrscheinlichkeit der Übereinstimmung"
       },
       "idpSync": {
-        "title": "Mit dem Identitätsanbieter synchroisieren",
+        "title": "Mit dem Identitätsanbieter synchronisieren",
         "notEnabled": "Für diese Schule ist keine Synchronisation mit einem Identitätsanbieter (z. B. IServ/Eduplaces) aktiviert. Wende dich an das aula-Team, um diese zu aktivieren.",
         "connectReturned": "Beim Anbieter angemeldet. Dein aula-Konto ist jetzt verknüpft und die Schule erkannt.",
         "reviewWarning": "Bitte prüfe die Zuordnungen. Eine falsche Zusammenführung gibt einer Person das Konto einer anderen — inklusive aller Beiträge(z.B. Ideen, Verbesserungsvorschläge usw.).",
@@ -26,6 +26,13 @@
         "filterRoom": "Raum",
         "allRooms": "Alle Räume",
         "noClasses": "Keine Klasse",
+        "archived": "Archiviert",
+        "showArchived": {
+          "room": "Archivierte aula-Räume anzeigen",
+          "user": "Archivierte aula-Benutzer anzeigen"
+        },
+        "archivedInfo": "Archivierte aula-Räume und -Benutzer bleiben auch nach dem Zuordnen archiviert. Das Zuordnen ändert ihren Status nicht, passe ihn danach manuell an.",
+        "archivedInfoLabel": "Zu archivierten aula-Räumen und -Benutzern",
         "filterPerson": "Person",
         "allPeople": "Alle Personen",
         "members_one": "{{count}} Person",
@@ -52,7 +59,7 @@
           "aula": "In aula",
           "provider": "Beim Anbieter",
           "state": "Zuordnung",
-          "merged": "Zusammengeführt"
+          "merged": "Ergebnis"
         },
         "actions": {
           "connect": "Verbinden",
@@ -132,7 +139,6 @@
         "leaveWarning": "Möchtest du diese Ansicht wirklich verlassen? Deine gesamte Arbeit geht dabei verloren.",
         "leaveRebuild": "Diese Liste entstand zu Beginn der Prüfung — beim erneuten Öffnen wird sie aus den dann aktuellen Personen, Klassen und Mitgliedschaften neu aufgebaut.",
         "resetWarning": "Beim Zurücksetzen gehen alle von Ihnen vorgenommenen Zuordnungen verloren. Die Tabelle wird aus den Daten des Anbieters neu aufgebaut, genau wie zu Beginn.",
-        "pending": "Vorgeschlagen, nicht bestätigt: Nur bestätigte Zuordnungen werden zusammengeführt.",
         "pendingContested_one": "Auch für {{count}} weitere Person vorgeschlagen. Wenn du diese bestätigst, wird die andere getrennt.",
         "pendingContested_other": "Auch für {{count}} weitere Personen vorgeschlagen. Wenn du diese bestätigst, werden die anderen getrennt.",
         "problems": {
@@ -142,7 +148,7 @@
           "local_row_already_linked": "Dieser aula-Datensatz ist beim Anbieter schon mit jemand anderem verknüpft."
         },
         "outcome": {
-          "merge": "Zusammengeführt",
+          "merge": "Zugeordnet",
           "pending": "Bestätigung nötig",
           "create": "Neu in aula",
           "keep": "Unverändert",
@@ -150,11 +156,12 @@
         },
         "checking": "Status der Synchronisation wird geprüft",
         "legend": {
-          "merge": "Zugeordnet — beide werden ein Konto.",
+          "merge": "Zugeordnet — beide werden eins.",
           "pending": "Vorgeschlagen — bestätige sie, sonst bleibt beides getrennt.",
-          "create": "Nur beim Anbieter — ein neues aula-Konto entsteht.",
+          "create": "Nur beim Anbieter — wird in aula neu angelegt.",
           "keep": "Nur in aula — bleibt unverändert.",
-          "empty": "Leerer Platz für eine Zuordnung."
+          "empty": "Leerer Platz für eine Zuordnung.",
+          "archived": "In aula archiviert — oft die Klasse vom Vorjahr oder ein ehemaliger Benutzer."
         },
         "legendTitle": "Legende:"
       }
@@ -320,6 +327,7 @@
     "appOutdated": "Deine App ist veraltet. Bitte aktualisiere Aula, um sie weiter zu nutzen.",
     "appBelowRecommended": "Du nutzt Aula {{currentVersion}}, aber wir empfehlen ein Update auf {{recommendedVersion}}, um Probleme zu vermeiden.",
     "appOutdatedImage": "Zwinkernde Charakterillustration als Erinnerung, die App zu aktualisieren",
+    "boxClosed": "Diese Box nimmt keine neuen Ideen mehr an",
     "databaseError": "Daten konnten nicht abgerufen werden",
     "default": "Etwas ist schief gelaufen",
     "existingUser": "Benutzername und/oder E-Mail sind bereits vergeben",
@@ -357,6 +365,7 @@
       "idp_user_missing": "Deine Schule hat uns nicht mitgeteilt, wer du bist. Bitte wende dich an deinen Administrator.",
       "idp_identity_taken": "Dieses Schulkonto ist bereits mit einem anderen aula-Konto verknüpft. Bitte wende dich an deinen Administrator.",
       "link_user_not_found": "Wir konnten dein aula-Konto nicht finden. Bitte versuche erneut, dich anzumelden.",
+      "school_mismatch": "Du bist gerade bei einer anderen Schule angemeldet. Vielleicht hast du dich bei der Auswahl der Schulen oder in aula einfach vertippt. Bitte tippe den Namen deiner Schule oder ihren Instanzcode ein, um Deine Anmeldung zu bestätigen.",
       "school_not_provisioned": "Diese Schule ist noch nicht eingerichtet. Bitte wende dich an deinen Administrator.",
       "sso_disabled": "Single Sign-On ist für diese Schule nicht aktiviert.",
       "login_cancelled": "Die Anmeldung wurde abgebrochen. Du kannst es erneut versuchen.",

@@ -7,6 +7,12 @@ export const isPair = (row: MergeCandidate) => !!row.local_id && !!row.idp_id;
 export const isAulaOnly = (row: MergeCandidate) => !!row.local_id && !row.idp_id;
 export const isProviderOnly = (row: MergeCandidate) => !!row.idp_id && !row.local_id;
 
+const ARCHIVED = 3;
+
+export const isArchived = (row: MergeCandidate) => row.local_status === ARCHIVED;
+
+export const matchesArchived = (showArchived: boolean) => (row: MergeCandidate) => showArchived || !isArchived(row);
+
 /** `pending`: a proposed pair the admin has not confirmed; apply leaves it unmerged. */
 export type RowKind = 'merge' | 'pending' | 'create' | 'keep';
 

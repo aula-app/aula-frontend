@@ -21,6 +21,9 @@
   --color-warning: hsl(45, 100%, 90%);
   --color-warning-fg: hsl(35, 85%, 30%);
 
+  --color-archived: hsl(25, 40%, 92%);
+  --color-archived-fg: hsl(20, 40%, 30%);
+
   --color-info: hsl(204, 82%, 90%);
   --color-info-fg: hsl(204, 70%, 30%);
 
@@ -130,6 +133,9 @@
 
   --color-warning: hsl(40, 55%, 24%);
   --color-warning-fg: hsl(35, 85%, 70%);
+
+  --color-archived: hsl(20, 30%, 22%);
+  --color-archived-fg: hsl(25, 50%, 72%);
 
   --color-info: hsl(204, 45%, 26%);
   --color-info-fg: hsl(204, 75%, 72%);
@@ -243,6 +249,8 @@
   --color-error-fg: var(--color-error-fg);
   --color-warning: var(--color-warning);
   --color-warning-fg: var(--color-warning-fg);
+  --color-archived: var(--color-archived);
+  --color-archived-fg: var(--color-archived-fg);
   --color-info: var(--color-info);
   --color-info-fg: var(--color-info-fg);
   --color-success: var(--color-success);
