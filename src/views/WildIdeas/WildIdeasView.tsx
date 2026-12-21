@@ -11,7 +11,7 @@ import { useSearchAndSort, createTextFilter, useFilter } from '@/hooks';
 import { Drawer, Fab, Stack } from '@mui/material';
 import { SyntheticEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { RoomPhases } from '@/types/SettingsTypes';
 
 interface RouteParams extends Record<string, string | undefined> {

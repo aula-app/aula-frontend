@@ -1,6 +1,6 @@
 import { localStorageGet, localStorageSet } from '@/utils';
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router';
 
 export const useCodeManagement = () => {
   const location = useLocation();

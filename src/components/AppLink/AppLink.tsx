@@ -1,6 +1,6 @@
 import MuiLink, { LinkProps as MuiLinkProps } from '@mui/material/Link';
 import { forwardRef, ForwardRefRenderFunction, ReactNode } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { APP_LINK_COLOR, APP_LINK_UNDERLINE } from '../config';
 
 interface AppLinkProps extends MuiLinkProps {

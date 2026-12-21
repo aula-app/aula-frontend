@@ -368,10 +368,10 @@ const MarkdownEditor = <T extends FieldValues = FieldValues>({
         }}
         tabIndex={0}
         role="textbox"
-        aria-label={t(`settings.columns.${name}`)}
+        aria-label={t(`settings.columns.${String(name)}`)}
       >
         <StyledFormLabel id={`editor-${name}-label`} className={fieldState.error ? 'error' : getCharCountClass()}>
-          {t(`settings.columns.${name}`)}
+          {t(`settings.columns.${String(name)}`)}
           {required ? '*' : ''}
         </StyledFormLabel>
         <Editor

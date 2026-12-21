@@ -12,7 +12,7 @@ import {
   Stack,
   useTheme,
 } from '@mui/material';
-import React, { useRef, useState, useEffect } from 'react';
+import React, { JSX, useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 

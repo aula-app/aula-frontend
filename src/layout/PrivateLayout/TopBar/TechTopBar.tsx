@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 interface TopBarProps {
   mobileMenuOpen?: boolean;
   onToggleMobileMenu?: () => void;
-  menuButtonRef?: React.RefObject<HTMLButtonElement>;
+  menuButtonRef?: React.RefObject<HTMLButtonElement | null>;
 }
 
 const TechTopBar: React.FC<TopBarProps> = () => {

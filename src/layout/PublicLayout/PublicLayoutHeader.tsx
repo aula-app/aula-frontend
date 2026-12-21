@@ -3,7 +3,7 @@ import LocaleSwitch from '@/components/LocaleSwitch';
 import { Box, Chip, Stack } from '@mui/material';
 import { FunctionComponent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import { getRuntimeConfig } from '@/config';
 import { useCodeManagement } from '@/hooks/instance';
 

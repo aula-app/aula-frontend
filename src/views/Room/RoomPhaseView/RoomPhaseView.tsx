@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { PhaseType } from '@/types/SettingsTypes';
 import { phases } from '@/utils/phases';
 import BoxPhaseView from '@/views/BoxPhase';

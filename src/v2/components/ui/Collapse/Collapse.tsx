@@ -53,7 +53,7 @@ const Collapse = ({
         isClipped ? 'overflow-hidden' : 'overflow-visible',
         className
       )}
-      inert={open ? undefined : ''}
+      inert={!open}
       onTransitionEnd={handleTransitionEnd}
       {...props}
     >

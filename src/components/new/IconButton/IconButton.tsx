@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { ReactNode, ButtonHTMLAttributes, forwardRef } from 'react';
 import { useRipple } from '@/hooks/useRipple';
 

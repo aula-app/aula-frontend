@@ -5,7 +5,7 @@ import { CommentType } from '@/types/Scopes';
 import { Stack, StackProps } from '@mui/material';
 import LikeButton from '../../Buttons/LikeButton';
 import UserBar from '../UserBar';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import { checkPermissions } from '@/utils';
 
 interface Props extends Omit<StackProps, 'children'> {
