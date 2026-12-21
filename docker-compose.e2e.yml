@@ -119,6 +119,10 @@ services:
       CENTRAL_DB_NAME: aula_database
       CENTRAL_DB_USER: aula_user
       CENTRAL_DB_PASS: e2e_pass
+    volumes:
+      # Public half of the Passport keypair, to verify tokens issued by backend-v2-e2e.
+      # Created by the backend repo's legacy/docker-prepare-local.sh.
+      - ${BACKEND_DIR:-../aula-backend}/legacy/config/oauth-public.key:/var/www/html/config/oauth-public.key
     networks:
       default:
         aliases: [aula-backend-legacy]
@@ -152,6 +156,10 @@ services:
       SESSION_DRIVER: array
       QUEUE_CONNECTION: sync
       LOG_CHANNEL: stderr
+    volumes:
+      # Same Passport keypair as the legacy public key above, so legacy accepts v2 tokens.
+      - ${BACKEND_DIR:-../aula-backend}/storage/oauth-private.key:/opt/laravel/storage/oauth-private.key
+      - ${BACKEND_DIR:-../aula-backend}/storage/oauth-public.key:/opt/laravel/storage/oauth-public.key
     networks:
       default:
         aliases: [aula-backend.v2]
