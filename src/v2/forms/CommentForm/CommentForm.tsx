@@ -17,18 +17,9 @@ interface CommentFormProps {
   onSubmit: (data: any) => Promise<boolean>;
   onCancel: () => void;
   isLoading?: boolean;
-  error?: string | null;
-  onErrorClose?: () => void;
 }
 
-const CommentForm: React.FC<CommentFormProps> = ({
-  defaultValues,
-  onSubmit,
-  onCancel,
-  isLoading = false,
-  error,
-  onErrorClose,
-}) => {
+const CommentForm: React.FC<CommentFormProps> = ({ defaultValues, onSubmit, onCancel, isLoading = false }) => {
   const { t } = useTranslation();
   const { idea_id } = useParams<{ idea_id: string }>();
 
@@ -87,19 +78,9 @@ const CommentForm: React.FC<CommentFormProps> = ({
         )}
       />
 
-      {((errors.root as any)?.message || error) && (
+      {(errors.root as any)?.message && (
         <div className="flex items-center justify-between text-sm text-red-600 p-3 bg-red-50 rounded-lg" role="alert">
-          <span>{(errors.root as any)?.message || error}</span>
-          {onErrorClose && (
-            <button
-              type="button"
-              onClick={onErrorClose}
-              className="text-red-600 hover:text-red-700 font-semibold"
-              aria-label={t('ui.common.dismiss')}
-            >
-              ✕
-            </button>
-          )}
+          <span>{(errors.root as any).message}</span>
         </div>
       )}
 

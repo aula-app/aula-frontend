@@ -21,7 +21,8 @@ import { ListFilterConfig, useListFilter } from '@/v2/hooks/useListFilter';
 import { useModal } from '@/v2/hooks/useModal';
 import { useQuorum } from '@/v2/hooks/useQuorum';
 import { useRoomUsers } from '@/v2/hooks/useRoomUsers';
-import React, { useEffect, useId, useState } from 'react';
+import { useToast } from '@/v2/hooks/useToast';
+import React, { useEffect, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useBox } from './useBox';
@@ -38,9 +39,9 @@ const Box: React.FC = () => {
   const { room_id, phase, box_id } = useParams<{ room_id: string; phase: string; box_id: string }>();
   const [, dispatch] = useAppStore();
   const { openModal, closeModal } = useModal();
+  const { toast } = useToast();
   const { box, isLoading, error, refetch } = useBox(box_id);
   const { ideas, isLoading: isIdeasLoading, error: ideasError, refetch: refetchIdeas } = useIdeasByBox(box_id);
-  const [formError, setFormError] = useState<string | null>(null);
   const {
     visibleItems: visibleIdeas,
     searchQuery,
@@ -97,7 +98,6 @@ const Box: React.FC = () => {
 
   const handleAddIdea = async (data: any): Promise<boolean> => {
     try {
-      setFormError(null);
       const response = await addIdea({
         room_id: data.room || room_id,
         title: data.title,
@@ -106,7 +106,7 @@ const Box: React.FC = () => {
       });
 
       if (response.error) {
-        setFormError(response.error);
+        toast.error(response.error);
         return false;
       }
 
@@ -115,7 +115,7 @@ const Box: React.FC = () => {
       return true;
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : t('errors.default');
-      setFormError(errorMessage);
+      toast.error(errorMessage);
       console.error('Error adding idea:', error);
       return false;
     }
@@ -180,8 +180,6 @@ const Box: React.FC = () => {
                     contextBoxId={box_id ?? ''}
                     onSubmit={handleAddIdea}
                     onCancel={closeModal}
-                    error={formError}
-                    onErrorClose={() => setFormError(null)}
                   />
                 )
               }
