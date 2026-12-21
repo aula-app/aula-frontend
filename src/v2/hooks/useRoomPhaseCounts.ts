@@ -2,7 +2,7 @@ import { getBoxesByPhase } from '@/services/boxes';
 import { getIdeasByRoom } from '@/services/ideas';
 import { RoomPhases } from '@/types/SettingsTypes';
 import { GenericResponse } from '@/services/requests';
-import { PHASE, toPhase } from '@/utils';
+import { PHASE } from '@/utils';
 import { useCallback, useEffect, useState } from 'react';
 
 export type PhaseCounts = Partial<Record<`${RoomPhases}`, number>>;
@@ -46,10 +46,11 @@ export const useRoomPhaseCounts = (
 
         if (!failed(boxes)) {
           BOX_PHASES.forEach((phase) => (roomCounts[phase] = 0));
-          (Array.isArray(boxes.data) ? boxes.data : []).forEach((box) => {
-            const phase = toPhase(box.phase_id);
-            roomCounts[phase] = (roomCounts[phase] ?? 0) + 1;
-          });
+          boxes.data?.forEach((box) => { 
+            BOX_PHASES.includes('10');
+            if (!(box.phase_id in roomCounts)) return;
+            roomCounts[box.phase_id]! += 1;
+          })
         }
 
         return [hash_id, roomCounts];

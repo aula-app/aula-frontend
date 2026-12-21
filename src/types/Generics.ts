@@ -1,3 +1,5 @@
+import { RoomPhases } from "./SettingsTypes";
+
 // Helper to read object's properties as obj['name']
 export type ObjectPropByName = Record<string, any>;
 
@@ -7,7 +9,7 @@ export interface DefaultUpdate {
   id: string;
   idea_id: string;
   topic_id: string | null;
-  phase_id: string | null;
+  phase_id: `${RoomPhases}`;
   room_id: string;
   title: string;
   /** Votes only: 1 for, -1 against, 0 neutral. */
