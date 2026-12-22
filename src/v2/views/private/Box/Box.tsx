@@ -3,7 +3,7 @@ import { getRoom } from '@/services/rooms';
 import { useAppStore } from '@/store/AppStore';
 import { TEST_IDS } from '@/test-ids';
 import { IdeaType } from '@/types/Scopes';
-import { checkPermissions, PHASE, POST_APPROVAL_PHASES, PRE_APPROVAL_PHASES, toPhase } from '@/utils';
+import { checkPermissions, PHASE, POST_APPROVAL_PHASES, PRE_APPROVAL_PHASES } from '@/utils';
 import BoxCard from '@/v2/components/box/BoxCard';
 import { countSettled, inTheRunning } from '@/v2/components/box/countSettled';
 import Fab from '@/v2/components/button/Fab/Fab';
@@ -35,7 +35,7 @@ const ideasFilterConfig: ListFilterConfig<IdeaType> = {
 const Box: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { room_id, phase, box_id } = useParams<{ room_id: string; phase: string; box_id: string }>();
+  const { room_id, phase: routePhase, box_id } = useParams<{ room_id: string; phase: string; box_id: string }>();
   const [, dispatch] = useAppStore();
   const { openModal, closeModal } = useModal();
   const { box, isLoading, error, refetch } = useBox(box_id);
@@ -52,25 +52,30 @@ const Box: React.FC = () => {
     setReversed,
   } = useListFilter(ideas, ideasFilterConfig, `box-ideas-${box_id}`);
 
-  const boxPhase = toPhase(box?.phase_id ?? phase);
-  const isDecided = POST_APPROVAL_PHASES.includes(boxPhase);
-  const running = inTheRunning(ideas, boxPhase);
-  const listedIdeas = inTheRunning(visibleIdeas, boxPhase);
+  // when box wasn't fetched yet, all dependencies fall back to sane defaults,
+  // they will be displayed only very shortly, until the `navigate` happens below
+  // FIXME: can't we even navigate faster and handle this case (not render?) at all?
+  const isDecided = box ? POST_APPROVAL_PHASES.includes(box.phase_id) : false;
+  const running = box ? inTheRunning(ideas, box.phase_id) : [];
+  const listedIdeas = box ? inTheRunning(visibleIdeas, box.phase_id) : [];
   const archivedIdeas = isDecided ? visibleIdeas.filter((idea) => idea.approved === -1) : [];
   const archiveId = useId();
 
-  const settled = countSettled(running, boxPhase);
+  const settled = box ? countSettled(running, box.phase_id) : 0;
 
-  const votes = useIdeaVotes(running, boxPhase === PHASE.voting);
-  const quorum = useQuorum(boxPhase);
+  const votes = useIdeaVotes(running, box?.phase_id === PHASE.voting);
+  const quorum = useQuorum(box?.phase_id);
   const users = useRoomUsers(room_id);
 
   // `:phase` goes stale when the box moves.
   useEffect(() => {
     if (!box || !room_id) return;
-    if (String(box.phase_id) === phase) return;
-    navigate(`/room/${room_id}/phase/${box.phase_id}/idea-box/${box_id}`, { replace: true });
-  }, [box, room_id, box_id, phase, navigate]);
+    // when box is actually fetched, but it does not match the url, fix by navigating
+    if (String(box.phase_id) !== routePhase) {
+      navigate(`/room/${room_id}/phase/${box.phase_id}/idea-box/${box_id}`, { replace: true });
+      return;
+    }
+  }, [box, room_id, box_id, routePhase, navigate]);
 
   useEffect(() => {
     if (!box || !room_id) return;
@@ -89,10 +94,10 @@ const Box: React.FC = () => {
 
   const handleBoxChanged = async () => {
     const updated = await refetch();
-    if (!updated) navigate(`/room/${room_id}/phase/${phase}`);
+    if (!updated) navigate(`/room/${room_id}/phase/${routePhase}`);
   };
 
-  const canAddIdeas = checkPermissions('ideas', 'create') && !!box && PRE_APPROVAL_PHASES.includes(boxPhase);
+  const canAddIdeas = box ? checkPermissions('ideas', 'create') && PRE_APPROVAL_PHASES.includes(box.phase_id) : false;
   const addIdeaLabel = t('v2.ui.actions.add', { var: t('v2.scopes.ideas.singular') });
 
   const handleAddIdea = async (data: any): Promise<boolean> => {

@@ -2,7 +2,7 @@ import { editBox } from '@/services/boxes';
 import { TEST_IDS } from '@/test-ids';
 import { BoxType } from '@/types/Scopes';
 import { RoomPhases } from '@/types/SettingsTypes';
-import { PHASE, phases, toPhase } from '@/utils';
+import { PHASE, phases } from '@/utils';
 import Button from '@/v2/components/button/Button';
 import Dialog from '@/v2/components/ui/Dialog';
 import Icon from '@/v2/components/ui/Icon';
@@ -33,10 +33,10 @@ const PhaseAdvance = ({ box, onAdvanced, className }: PhaseAdvanceProps) => {
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
 
-  const next = NEXT_PHASE[toPhase(box.phase_id)];
+  const next = NEXT_PHASE[box.phase_id];
   if (!next) return null;
 
-  const color = phases[next] ?? 'wild';
+  const color = phases[next];
   const name = t(`phases.name-${next}`);
 
   const advance = async () => {
@@ -45,7 +45,7 @@ const PhaseAdvance = ({ box, onAdvanced, className }: PhaseAdvanceProps) => {
       const response = await editBox({
         topic_id: box.hash_id,
         room_id: box.room_hash_id,
-        phase_id: Number(next),
+        phase_id: next,
         name: box.name,
         description_public: box.description_public,
       });

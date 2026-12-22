@@ -18,6 +18,14 @@ export async function getBox(topic_id: string): Promise<GetBoxResponse> {
     arguments: { topic_id },
   });
 
+  // with BEv1 we can not assume that the response is actually valid w.r.t. types
+  // e.g. phase_id can be 1 -- it is just dumped straight from the DB.
+  // If we did any "runtime type check" validation it should happen right here,
+  // so any code beyond this point can assume type safeness,
+  // e.g. that phase_ids are correct (and not 1).
+  // But, instead, BEv2 should "just" have a stricter contract
+  // (OpenAPI scheme, or manually synced DTOs<->FooResponseType)
+
   return response as GetBoxResponse;
 }
 
@@ -81,7 +89,7 @@ interface AddBoxArguments extends BoxArguments {
 interface EditBoxArguments extends BoxArguments {
   topic_id?: string;
   room_id?: number | string;
-  phase_id?: number | string;
+  phase_id: `${RoomPhases}`;
   room_hash_id?: string;
   hash_id?: string;
 }
@@ -108,7 +116,7 @@ export async function addBox(args: AddBoxArguments): Promise<addResponse> {
 }
 
 /**
- * Edit an box on the database
+ * Edit a box on the database
  */
 
 export async function editBox(args: EditBoxArguments): Promise<GenericResponse> {
@@ -116,7 +124,11 @@ export async function editBox(args: EditBoxArguments): Promise<GenericResponse> 
     {
       model: 'Topic',
       method: 'editTopic',
-      arguments: args,
+      arguments: {
+        ...args,
+        // cast to Number/int for BEv1
+        phase_id: Number(args.phase_id),
+      }
     },
     ['updater_id']
   );

@@ -2,7 +2,7 @@ import { deleteBox, editBox } from '@/services/boxes';
 import { BoxType, IdeaType } from '@/types/Scopes';
 import { RoomPhases } from '@/types/SettingsTypes';
 import { TEST_IDS } from '@/test-ids';
-import { checkPermissions, PHASE, phases, toPhase, Vote } from '@/utils';
+import { checkPermissions, PHASE, phases, Vote } from '@/utils';
 import DeleteButton from '@/v2/components/button/DeleteButton';
 import EditButton from '@/v2/components/button/EditButton';
 import ReportButton from '@/v2/components/button/ReportButton';
@@ -44,7 +44,7 @@ const PHASE_DURATION: Record<`${RoomPhases}`, `phase_duration_${0 | 1 | 2 | 3 | 
 const COUNTDOWN_PHASES: `${RoomPhases}`[] = [PHASE.discussion, PHASE.voting];
 
 const phaseProgress = (box: BoxType): { days: number; remaining: number } => {
-  const days = Number(box[PHASE_DURATION[toPhase(box.phase_id)]]) || 0;
+  const days = Number(box[PHASE_DURATION[box.phase_id]]) || 0;
 
   const endDate = new Date(box.phase_start ?? box.created);
   endDate.setDate(endDate.getDate() + days);
@@ -55,8 +55,8 @@ const phaseProgress = (box: BoxType): { days: number; remaining: number } => {
 
 const BoxCard = ({ box, ideas, progress, categories, votes, onChanged }: BoxCardProps) => {
   const { t } = useTranslation();
-  const phase = toPhase(box.phase_id);
-  const phaseColor = phases[phase] ?? 'wild';
+  const phase = box.phase_id;
+  const phaseColor = phases[box.phase_id];
   const to = `/room/${box.room_hash_id}/phase/${box.phase_id}/idea-box/${box.hash_id}`;
 
   const running = ideas && inTheRunning(ideas, phase);
@@ -120,7 +120,7 @@ const BoxCard = ({ box, ideas, progress, categories, votes, onChanged }: BoxCard
                   const response = await editBox({
                     topic_id: box.hash_id,
                     room_id: data.room || box.room_hash_id,
-                    phase_id: Number(data.phase_id),
+                    phase_id: data.phase_id,
                     name: data.name,
                     description_public: data.description_public,
                   });

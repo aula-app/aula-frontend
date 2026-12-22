@@ -22,9 +22,6 @@ export const PRE_APPROVAL_PHASES: `${RoomPhases}`[] = [PHASE.wild, PHASE.discuss
 /** Rejected ideas are out of the running. */
 export const POST_APPROVAL_PHASES: `${RoomPhases}`[] = [PHASE.voting, PHASE.results];
 
-/** The API sends `phase_id` as a number despite its string type; a missing one is wild. */
-export const toPhase = (phase_id?: number | string | null) => String(phase_id ?? PHASE.wild) as `${RoomPhases}`;
-
 export const phases = {
   '0': 'wild',
   '10': 'discussion',
