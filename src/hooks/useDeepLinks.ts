@@ -2,7 +2,7 @@ import { App, type URLOpenListenerEvent } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
 import { useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 import { handleOAuthLogin } from '@/services/auth';
 import { validateAndSaveInstanceCode } from '@/services/instance';

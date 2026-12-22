@@ -90,6 +90,8 @@ export const goToRoom = async (page: Page, roomName: string) => {
   await page.getByTestId(TEST_IDS.ROOM_CARD).filter({ hasText: roomName }).first().waitFor({ state: 'visible' });
   await page.getByTestId(TEST_IDS.ROOM_CARD).filter({ hasText: roomName, visible: true }).click();
   await page.waitForURL((url) => url.pathname.includes('/room') || url.pathname.includes('/rooms'));
+  // React Router renders navigations as transitions: the URL changes before the dashboard unmounts.
+  await page.getByTestId(TEST_IDS.ROOM_CARD).first().waitFor({ state: 'detached' });
 };
 
 export const goToWildIdea = async (page: Page, roomName: string, ideaName: string) => {

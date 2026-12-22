@@ -1,6 +1,6 @@
 import PhaseBar from '@/components/PhaseBar';
 import { Stack } from '@mui/material';
-import { Navigate, Outlet, useParams } from 'react-router-dom';
+import { Navigate, Outlet, useParams } from 'react-router';
 
 /**
  * Renders the Room view with phase navigation and content

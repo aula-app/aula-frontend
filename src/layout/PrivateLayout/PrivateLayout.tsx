@@ -1,6 +1,6 @@
 import OfflineView from '@/views/OfflineView';
 import { FunctionComponent, useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import LayoutContainer from './LayoutContainer';
 import { fetchIsOnline } from '@/hooks/auth';
 

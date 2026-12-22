@@ -5,7 +5,7 @@ import { FormControl, FormHelperText, FormLabel, InputAdornment, Stack, TextFiel
 import { useEffect, useState } from 'react';
 import { Control, Controller, FieldValues, Path, PathValue, UseFormSetValue } from 'react-hook-form-mui';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 interface Props<T extends FieldValues = FieldValues> {
   room?: string;

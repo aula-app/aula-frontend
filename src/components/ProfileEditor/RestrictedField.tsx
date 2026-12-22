@@ -46,7 +46,7 @@ const RestrictedField = <T extends FieldValues = FieldValues>({
         <TextField
           fullWidth
           required={required}
-          label={t(`settings.columns.${name}`)}
+          label={t(`settings.columns.${String(name)}`)}
           id={`profile-${name}`}
           size="small"
           {...field}

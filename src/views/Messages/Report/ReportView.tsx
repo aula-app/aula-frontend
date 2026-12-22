@@ -4,7 +4,7 @@ import { getMessage } from '@/services/messages';
 import { MessageType } from '@/types/Scopes';
 import { Stack } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 
 /**
  * Renders "Report" view

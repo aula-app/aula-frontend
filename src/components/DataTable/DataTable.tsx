@@ -2,7 +2,7 @@ import { PossibleFields, SettingType } from '@/types/Scopes';
 import { SettingNamesType } from '@/types/SettingsTypes';
 import { getDataLimit, localStorageGet, localStorageSet } from '@/utils';
 import { Stack } from '@mui/material';
-import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
+import { Dispatch, JSX, SetStateAction, useEffect, useRef, useState } from 'react';
 import PaginationBar from './PaginationBar';
 import Table from './Table';
 import ToolBar from './ToolBar';

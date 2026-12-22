@@ -8,7 +8,7 @@ import { useAppStore } from '@/store';
 import { InstanceResponse } from '@/types/Generics';
 import { checkPermissions, localStorageGet } from '@/utils';
 import { isTokenValid } from '@/utils/jwt';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useCallback, useEffect } from 'react';
 import { getUserConsent } from '@/services/consent';
 

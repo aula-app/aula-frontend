@@ -1,7 +1,7 @@
 import { getUpdates } from '@/services/dashboard';
 import { Skeleton } from '@mui/material';
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import Chip from '../Chip/Chip';
 
 const UpdateBadge = () => {

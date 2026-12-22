@@ -7,7 +7,7 @@ on:
 
 env:
   AULA_PORT: "80"
-  PLAYWRIGHT_VERSION: "1.58.2"
+  PLAYWRIGHT_VERSION: "1.66.1"
 
 jobs:
   sanitize_project_name:
@@ -153,10 +153,10 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
 
       - name: Install yarn
-        run: corepack install --global yarn
+        run: npm install --global yarn@1.22.22
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile

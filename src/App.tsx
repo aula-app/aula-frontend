@@ -1,4 +1,4 @@
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter } from 'react-router';
 import { ErrorBoundary } from './components';
 import { getRuntimeConfig } from './config';
 import { useAndroidBackButton, useDeepLinks } from './hooks';

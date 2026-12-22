@@ -6,7 +6,7 @@ import { Button, Stack, Typography } from '@mui/material';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form-mui';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import * as yup from 'yup';
 import { MarkdownEditor } from '../DataFields';
 
