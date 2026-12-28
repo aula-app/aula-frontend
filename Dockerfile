@@ -4,6 +4,8 @@ WORKDIR /app
 ARG VITE_APP_BASENAME=/
 ARG DOCKER_TAG
 ENV VITE_APP_VERSION=$DOCKER_TAG
+LABEL maintainer "aula gGmbH <dev@aula.de>"
+LABEL org.opencontainers.image.authors "aula gGmbH <dev@aula.de>"
 
 # Copy package.json and package-lock.json/yarn.lock to install dependencies
 COPY package.json yarn.lock ./
