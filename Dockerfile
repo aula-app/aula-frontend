@@ -20,8 +20,8 @@ RUN yarn build
 
 # Stage 2: Serve the app (as built assets) using Nginx
 FROM nginx:stable-alpine-slim AS runtime
-LABEL maintainer "aula gGmbH <dev@aula.de>"
-LABEL org.opencontainers.image.authors "aula gGmbH <dev@aula.de>"
+LABEL maintainer="aula gGmbH <dev@aula.de>"
+LABEL org.opencontainers.image.authors="aula gGmbH <dev@aula.de>"
 ENV VITE_APP_BASENAME=/
 
 COPY --from=assets /app/build /usr/share/nginx/html
