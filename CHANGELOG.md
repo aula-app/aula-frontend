@@ -1,3 +1,7 @@
+## 1.12.1
+- **Bug fixes**
+  - Login issue affecting the latest version fixed.
+
 ## 1.12.0
 
 - **New features**
