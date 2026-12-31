@@ -3,6 +3,7 @@
  */
 import { announceToScreenReader } from './accessibility';
 import { useCallback, useEffect, useRef } from 'react';
+import { TFunction } from 'i18next';
 
 const FOCUSABLE_ELEMENTS = 
   'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -16,9 +17,9 @@ const FOCUSABLE_ELEMENTS =
  */
 export const useFocusTrap = (
   isOpen: boolean,
-  modalRef: React.RefObject<HTMLElement>,
-  initialFocusRef?: React.RefObject<HTMLElement>,
-  finalFocusRef?: React.RefObject<HTMLElement>
+  modalRef: React.RefObject<HTMLElement | null>,
+  initialFocusRef?: React.RefObject<HTMLElement | null>,
+  finalFocusRef?: React.RefObject<HTMLElement | null>
 ) => {
   // Store the element that had focus before opening the modal
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -190,7 +191,7 @@ export const useFocusTrap = (
 export const useModalAnnouncement = (
   isOpen: boolean,
   title: string,
-  translationFunction: (key: string, options?: Record<string, unknown>) => string
+  translationFunction: TFunction
 ) => {
   // Track previous open state to detect changes
   const wasOpen = useRef(false);

@@ -5,7 +5,7 @@ import { Stack, Typography } from '@mui/material';
 import AccessibleTooltip from '../AccessibleTooltip/AccessibleTooltip';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router';
 
 import { PHASE_CLIP_PATH, phaseStyles } from './styles';
 

@@ -11,7 +11,7 @@ import { Stack } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import DashBoard from '../Welcome/Dashboard';
 import { RoomPhases } from '@/types/SettingsTypes';
 

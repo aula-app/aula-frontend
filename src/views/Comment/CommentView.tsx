@@ -9,7 +9,7 @@ import { checkPermissions } from '@/utils';
 import { Drawer, Fab, Stack } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 interface RouteParams extends Record<string, string | undefined> {
   room_id: string;

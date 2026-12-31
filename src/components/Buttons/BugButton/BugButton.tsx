@@ -6,7 +6,7 @@ import { TEST_IDS } from '@/test-ids';
 import { Drawer, IconButtonProps } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import { versionsRequest } from '@/services/requests-v2';
 
 const BugButton = ({ disabled = false, ...restOfProps }: IconButtonProps) => {

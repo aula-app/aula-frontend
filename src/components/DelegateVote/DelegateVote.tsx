@@ -8,7 +8,7 @@ import { Button, FilledInput, Slide, Stack, Typography } from '@mui/material';
 import { grey } from '@mui/material/colors';
 import { ChangeEvent, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import UserAvatar from '../UserAvatar';
 import { getAccessToken } from '@/services/session';
 
@@ -16,7 +16,7 @@ interface Props {
   open: boolean;
   onClose: () => void;
   delegate?: string;
-  triggerRef?: React.RefObject<HTMLElement>; // Optional reference to the trigger element
+  triggerRef?: React.RefObject<HTMLElement | null>; // Optional reference to the trigger element
 }
 
 /**

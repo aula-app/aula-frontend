@@ -2,7 +2,7 @@ import { PhaseType, RoomPhases } from '@/types/SettingsTypes';
 import { phases } from '@/utils';
 import { Box, Stack, StackProps } from '@mui/material';
 import { FC } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 interface ChatBubbleProps extends StackProps {
   children: React.ReactElement | string | number;

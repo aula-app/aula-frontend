@@ -3,7 +3,7 @@ import { BoxType } from '@/types/Scopes';
 import { Autocomplete, CircularProgress, TextField } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 interface Props {
   onChange: (value: string) => void;

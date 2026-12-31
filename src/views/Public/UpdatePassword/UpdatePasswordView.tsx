@@ -2,7 +2,7 @@ import ChangePassword from "@/components/ChangePassword";
 import {
   Stack
 } from "@mui/material";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 
 const UpdatePasswordView = () => {
   const location = useLocation();

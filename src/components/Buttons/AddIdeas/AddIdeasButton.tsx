@@ -15,7 +15,7 @@ import {
 } from '@mui/material';
 import { forwardRef, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 interface Props extends ButtonProps {
   ideas?: IdeaType[];

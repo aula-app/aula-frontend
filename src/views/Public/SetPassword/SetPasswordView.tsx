@@ -10,7 +10,7 @@ import { Alert, Button, Collapse, InputAdornment, Stack, TextField, Typography, 
 import { useEffect, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router';
 import * as yup from 'yup';
 
 

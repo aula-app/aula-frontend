@@ -54,12 +54,12 @@ interface AccessibleDialogProps extends Omit<DialogProps, 'title'> {
   /**
    * Element that should receive focus when the dialog is opened
    */
-  initialFocusRef?: React.RefObject<HTMLElement>;
+  initialFocusRef?: React.RefObject<HTMLElement | null>;
 
   /**
    * Element that should receive focus when the dialog is closed
    */
-  finalFocusRef?: React.RefObject<HTMLElement>;
+  finalFocusRef?: React.RefObject<HTMLElement | null>;
 
   /**
    * Additional aria attributes

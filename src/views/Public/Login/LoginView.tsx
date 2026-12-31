@@ -26,7 +26,7 @@ import Grid from '@mui/material/Grid2';
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router";
 import * as yup from "yup";
 
 const LOGIN_TIMEOUT_MS = 10000;

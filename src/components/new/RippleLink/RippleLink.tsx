@@ -1,4 +1,4 @@
-import { Link, LinkProps } from 'react-router-dom';
+import { Link, LinkProps } from 'react-router';
 import { ReactNode, forwardRef, ButtonHTMLAttributes } from 'react';
 import { useRipple } from '@/hooks/useRipple';
 
@@ -9,7 +9,7 @@ interface RippleLinkProps extends Omit<LinkProps, 'className' | 'to'> {
 }
 
 /**
- * A react-router-dom Link styled with a ripple effect.
+ * A react-router Link styled with a ripple effect.
  * Falls back to a button element when `to` prop is missing.
  * @component RippleLink
  */

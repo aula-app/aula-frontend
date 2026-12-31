@@ -1,6 +1,6 @@
 import { useRipple } from '@/hooks/useRipple';
 import { ButtonHTMLAttributes, ReactNode, forwardRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { twMerge } from 'tailwind-merge';
 
 type BaseButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement | HTMLAnchorElement>, 'children'> & {

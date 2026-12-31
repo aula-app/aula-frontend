@@ -45,12 +45,12 @@ interface AccessibleModalProps extends Omit<ModalProps, 'children'> {
   /**
    * Element that should receive focus when the modal is opened
    */
-  initialFocusRef?: React.RefObject<HTMLElement>;
+  initialFocusRef?: React.RefObject<HTMLElement | null>;
 
   /**
    * Element that should receive focus when the modal is closed
    */
-  finalFocusRef?: React.RefObject<HTMLElement>;
+  finalFocusRef?: React.RefObject<HTMLElement | null>;
 
   /**
    * Maximum width of the modal

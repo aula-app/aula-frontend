@@ -3,7 +3,7 @@ import { Alert, Autocomplete, Button, CircularProgress, createFilterOptions, Sta
 import TextField from '@mui/material/TextField';
 import React, { KeyboardEvent, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router';
 import { validateAndSaveInstanceCode } from '@/services/instance';
 import { getTenantInstancesRequest, TenantInstance, GetTenantInstancesResponse } from '@/services/requests-v2';
 

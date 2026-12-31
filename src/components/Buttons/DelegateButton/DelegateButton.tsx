@@ -5,7 +5,7 @@ import { DelegationType, UserType } from '@/types/Scopes';
 import { Box, Button, Stack, StackProps, Typography } from '@mui/material';
 import { forwardRef, useCallback, useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 /**
  * Makes an Acknowledgement requiring consent inside the Dialog.

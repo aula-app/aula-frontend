@@ -5,7 +5,7 @@ import { StatusTypes } from '@/types/Generics';
 import { PossibleFields, SettingType } from '@/types/Scopes';
 import { SettingNamesType } from '@/types/SettingsTypes';
 import { Drawer, Stack } from '@mui/material';
-import { ReactNode } from 'react';
+import { JSX, ReactNode } from 'react';
 
 type Props<T extends SettingType> = {
   scope: SettingNamesType;

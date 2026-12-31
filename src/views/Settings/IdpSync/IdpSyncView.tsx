@@ -21,7 +21,7 @@ import FeedbackState from '@/v2/components/ui/FeedbackState';
 import Loading from '@/v2/components/ui/Loading';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router';
 import ArchivedToggle from './ArchivedToggle';
 import CandidateFilter from './CandidateFilter';
 import ReviewTable from './ReviewTable';

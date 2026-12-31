@@ -13,9 +13,6 @@ export default defineConfig({
     tailwindcss(),
     react({
       jsxImportSource: '@emotion/react',
-      babel: {
-        plugins: ['@emotion/babel-plugin'],
-      },
     }),
     svgr({
       include: '**/*.svg?react',
@@ -31,6 +28,6 @@ export default defineConfig({
     outDir: 'build',
   },
   resolve: {
-    alias: [{ find: '@', replacement: path.resolve(__dirname, 'src') }],
+    alias: [{ find: '@', replacement: path.resolve(import.meta.dirname, 'src') }],
   },
 });

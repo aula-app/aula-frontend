@@ -62,7 +62,7 @@ interface ConfirmDialogProps {
    * Reference to the element that should receive focus when the dialog is closed
    * Typically the button or element that opened the dialog
    */
-  finalFocusRef?: React.RefObject<HTMLElement>;
+  finalFocusRef?: React.RefObject<HTMLElement | null>;
 }
 
 /**

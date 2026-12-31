@@ -12,7 +12,7 @@ import Grid from '@mui/material/Grid2';
 import { useCallback, useEffect, useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchAndSort, createTextFilter, useFilter } from '@/hooks';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 /**
  * Renders "IdeaBoxes" view as the second view in the Room Phases

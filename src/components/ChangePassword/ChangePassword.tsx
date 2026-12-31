@@ -16,12 +16,13 @@ import {
 } from '@mui/material';
 import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
+import { TFunction } from 'i18next';
 import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import * as yup from 'yup';
 import AppIconButton from '../AppIconButton';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useAppStore } from '@/store';
 
 // Password complexity configuration
@@ -246,7 +247,7 @@ const ChangePassword: React.FC<Props> = ({
 export const usePasswordRequirements = (
   password: string,
   passwordComplexity: PasswordComplexity,
-  t: (key: string, options?: Record<string, unknown>) => string
+  t: TFunction
 ) => {
   const passwordRequirements = {
     length: password.length >= passwordComplexity.minLength,

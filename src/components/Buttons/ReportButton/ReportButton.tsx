@@ -5,7 +5,7 @@ import { TEST_IDS } from '@/test-ids';
 import { IconButtonProps, Drawer } from '@mui/material';
 import { forwardRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 
 interface Props extends IconButtonProps {
   target: string;

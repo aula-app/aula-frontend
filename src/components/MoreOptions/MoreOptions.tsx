@@ -8,7 +8,7 @@ import DeleteButton from '../Buttons/DeleteButton';
 import EditButton from '../Buttons/EditButton';
 import ReportButton from '../Buttons/ReportButton';
 import { checkPermissions } from '@/utils';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 interface Props extends IconButtonOwnProps {
   item: ScopeType;

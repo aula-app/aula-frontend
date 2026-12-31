@@ -37,7 +37,7 @@ const SelectField = <T extends FieldValues = FieldValues>({
       render={({ field, fieldState }) => (
         <FormControl sx={{ flex: 1, minWidth: 'min(150px, 100%)', ...sx }}>
           <TextField
-            label={t(`settings.columns.${name}`)}
+            label={t(`settings.columns.${String(name)}`)}
             id={`select-field-${name}`}
             data-testid={`select-field-${name}`}
             required={required}

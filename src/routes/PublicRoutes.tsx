@@ -2,7 +2,7 @@ import { useInstanceGuard } from '@/hooks/useInstanceGuard';
 import { InstanceCodeView, Login, OAuthLogin, PublicNotFoundView, Recovery, SetPassword } from '@/views/Public';
 import PublicOfflineView from '@/views/Public/PublicOfflineView';
 import UpdatePasswordView from '@/views/Public/UpdatePassword';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router';
 import { useSsoRequired } from '@/hooks';
 
 /** Recovery is unavailable only where SSO is enforced; send those users back to login. */

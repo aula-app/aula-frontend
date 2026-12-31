@@ -30,7 +30,7 @@ import WelcomeView from '@/views/Welcome';
 import { useIdpImportGate } from '@/hooks/useIdpImportGate';
 import SchoolSetupView from '@/views/Public/SchoolSetupView';
 import { useEffect } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router';
 
 /**
  * List of routes available only for authenticated users

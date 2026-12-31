@@ -4,7 +4,7 @@ import { announceToScreenReader } from '@/utils';
 
 type KeyboardNavigationOptions<T> = {
   items: T[];
-  containerRef: React.RefObject<HTMLElement>;
+  containerRef: React.RefObject<HTMLElement | null>;
   onItemSelect?: (item: T, index: number) => void;
   onClose?: () => void;
   getItemLabel?: (item: T) => string;

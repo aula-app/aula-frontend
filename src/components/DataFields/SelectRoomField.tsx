@@ -3,7 +3,7 @@ import { RoomType } from '@/types/Scopes';
 import { SelectOptionsType } from '@/types/SettingsTypes';
 import { useEffect, useState } from 'react';
 import { Control, FieldValues, Path, PathValue, UseFormSetValue } from 'react-hook-form-mui';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import SelectField from './SelectField';
 
 interface Props<T extends FieldValues = FieldValues> {
