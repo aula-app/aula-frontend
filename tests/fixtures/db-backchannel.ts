@@ -4,15 +4,30 @@ import fs from 'fs';
 
 export class DbBackchannel {
   private static _instances: { [instanceCode: string]: DbBackchannel } = {};
-  public static getByInstanceCode = async (instanceCode: string) => {
-    if (!this._instances[instanceCode]) {
-      const centralConnection = await mariadb.createConnection({
+  private static _central: mariadb.Connection;
+
+  public static getCentral = async () => {
+    if (!this._central) {
+      this._central = await mariadb.createConnection({
         host: process.env.DB_HOST,
         port: Number(process.env.DB_PORT),
         user: process.env.DB_USER,
         password: process.env.DB_PASS,
         database: process.env.DB_NAME,
+        multipleStatements: true,
       });
+    }
+    return this._central;
+  }
+
+  public static getByInstanceCode = async (instanceCode: string) => {
+    if (!this._instances[instanceCode]) {
+      const centralConnection = await this.getCentral();
+      const tenantSql = fs.readFileSync(path.join(path.resolve(__dirname, 'sql'), '010-tenants-database-user.sql'), 'utf8')
+        .replaceAll('{{UUID}}', instanceCode.substring(4) + '0000000-0000-4000-8000-000000000000')
+        .replaceAll('{{CODE}}', instanceCode)
+        .replaceAll('{{NAME}}', instanceCode.replace('TEST', 'TEST.'))
+      await centralConnection.query(tenantSql);
 
       let result;
       try {
@@ -49,6 +64,10 @@ export class DbBackchannel {
    */
   private constructor() { }
   private tenantConnectionsPool!: mariadb.Pool;
+
+  public async tables(): Promise<void> {
+    await this.runSqlFile(path.join(path.resolve(__dirname, 'sql'), '020-tables.sql'));
+  }
 
   public async truncateAll(): Promise<void> {
     await this.runSqlFile(path.join(path.resolve(__dirname, 'sql'), '100-truncate-all.sql'));
