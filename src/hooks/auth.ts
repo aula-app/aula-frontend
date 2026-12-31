@@ -1,11 +1,13 @@
 import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
 
+import { SESSION_EXPIRED_EVENT } from '@/services/oauth';
 import { databaseRequest } from '@/services/requests';
+import { clearSession, getAccessToken } from '@/services/session';
 import { useAppStore } from '@/store';
 import { InstanceResponse } from '@/types/Generics';
-import { checkPermissions, localStorageDelete, localStorageGet } from '@/utils';
-import { parseJwt } from '@/utils/jwt';
+import { checkPermissions, localStorageGet } from '@/utils';
+import { isTokenValid } from '@/utils/jwt';
 import { useNavigate } from 'react-router-dom';
 import { useCallback, useEffect } from 'react';
 import { getUserConsent } from '@/services/consent';
@@ -17,29 +19,28 @@ const CONSENT_REQUEST_TIMEOUT_MS = 10000;
  * @returns {boolean} true if user is authenticated, false otherwise
  */
 export function useIsAuthenticated() {
-  const [state] = useAppStore();
-  let result = state.isAuthenticated;
+  // Subscribe to the store so auth changes (login/logout) re-run this check.
+  useAppStore();
 
-  // Verify token exists and is valid
-  const token = localStorageGet('token');
-  if (token) {
-    const payload = parseJwt(token);
-
-    // Check if token is valid and not expired
-    if (payload && typeof payload.exp === 'number') {
-      const currentTime = Math.floor(Date.now() / 1000); // Current time in seconds
-      result = payload.exp === 0 || payload.exp > currentTime;
-    } else {
-      result = false;
-    }
-  } else {
-    result = false;
-  }
-
-  return result;
+  return isTokenValid(getAccessToken());
 }
 
-export async function useIsOnline(): Promise<boolean> {
+/**
+ * Logs out when the refresh token is rejected, i.e. the backend ended the
+ * session (revoked, expired after 60 days, user deleted).
+ */
+export function useSessionExpiry() {
+  const [, dispatch] = useAppStore();
+
+  useEffect(() => {
+    const onExpired = () => dispatch({ type: 'LOG_OUT' });
+    window.addEventListener(SESSION_EXPIRED_EVENT, onExpired);
+
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, onExpired);
+  }, [dispatch]);
+}
+
+export async function fetchIsOnline(): Promise<boolean> {
   const response = await databaseRequest<InstanceResponse>({
     model: 'Settings',
     method: 'getInstanceSettings',
@@ -62,7 +63,7 @@ export function useEventLogout() {
   return useCallback(async () => {
     const apiUrl = localStorageGet('api_url');
     const instanceCode = localStorageGet('code');
-    const token = localStorageGet('token');
+    const token = getAccessToken();
 
     let ssoLogoutUrl: string | null = null;
 
@@ -93,7 +94,8 @@ export function useEventLogout() {
       localStorage.setItem('sso_force_login', 'true');
     }
 
-    localStorageDelete('token');
+    // Passport exposes no revocation endpoint; the refresh token simply stops being used.
+    clearSession();
     dispatch({ type: 'LOG_OUT' });
 
     if (!ssoLogoutUrl) {
@@ -122,7 +124,7 @@ export function useEventLogout() {
 export const useConsentSync = (isAuthenticated: boolean, locationKey: string) => {
   const [, dispatch] = useAppStore();
   const apiUrl = localStorageGet('api_url');
-  const jwtToken = localStorageGet('token');
+  const jwtToken = getAccessToken();
 
   const fetchConsent = useCallback(async () => {
     if (!jwtToken || !apiUrl) return;
@@ -135,12 +137,12 @@ export const useConsentSync = (isAuthenticated: boolean, locationKey: string) =>
       window.clearTimeout(timeoutId);
 
       dispatch({
-        action: 'HAS_CONSENT',
+        type: 'HAS_CONSENT',
         payload: result.data !== 0,
       });
-    } catch (error) {
+    } catch {
       dispatch({
-        action: 'HAS_CONSENT',
+        type: 'HAS_CONSENT',
         payload: false,
       });
     }

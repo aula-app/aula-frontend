@@ -8,6 +8,7 @@ import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import * as yup from 'yup';
+import { getAccessToken } from '@/services/session';
 
 interface FormData {
   email: string;
@@ -18,7 +19,7 @@ const RecoveryPasswordView = () => {
   const navigate = useNavigate();
   const [, dispatch] = useAppStore();
   const [isLoading, setLoading] = useState(false);
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
 
   const schema = yup.object().shape({
     email: yup.string().email(t('forms.validation.email')).required(t('forms.validation.required')),
@@ -44,7 +45,7 @@ const RecoveryPasswordView = () => {
       const response = await recoverPassword(
         localStorageGet('api_url'),
         formData.email,
-        localStorageGet('token'),
+        getAccessToken(),
         controller.signal
       );
 
@@ -54,7 +55,7 @@ const RecoveryPasswordView = () => {
       } else {
         dispatch({ type: 'ADD_POPUP', message: { message: t('errors.default'), type: 'error' } });
       }
-    } catch (error) {
+    } catch {
       dispatch({ type: 'ADD_POPUP', message: { message: t('errors.default'), type: 'error' } });
     } finally {
       setLoading(false);

@@ -1,3 +1,50 @@
+## 1.12.1
+- **Bug fixes**
+  - Login issue affecting the latest version fixed.
+
+## 1.12.0
+
+- **New features**
+  - SSO merge view marks archived rooms and users, with a filter to show or hide them
+- **Bug fixes**
+  - Eduplaces launch for a newly provisioned school no longer requires a second login
+  - Boxes that no longer accept ideas are hidden from the idea creation form
+- **Technical improvements**
+  - Login uses the backend v2 OAuth2 token endpoint; deployments must set `OAUTH_CLIENT_ID` (`DOCKER_AULA_OAUTH_CLIENT_ID` / `VITE_APP_OAUTH_CLIENT_ID`)
+
+## 1.11.1
+
+- **Bug fixes**
+  - Users cannot be removed from the main room
+  - Auditors and super moderators with voting rights see all rooms again, not only the main room
+  - SSO-related fields are hidden for non-SSO schools
+
+## 1.11.0
+
+- **New features**
+  - Log in by (autocompleted) school name as well as instance code
+  - SSO-managed schools (EDUPLACES): merge workflow to match existing aula users and rooms with the identity provider
+- **Bug fixes**
+  - SSO-managed schools (EDUPLACES): add, delete and CSV import are blocked only when SSO is mandatory, not when it is merely offered
+  - Default room can be edited when phase durations are not set
+  - Updated German translations for the idea result phase
+- **Technical improvements**
+  - Removed the Tech Admin role and its related room permissions
+  - ESLint added and baseline errors fixed
+  - Dependency updates
+
+## 1.10.2
+
+- **Bug fixes**
+  - Reenable 'forgot password' route when SSO is not mandatory
+
+## 1.10.1
+
+- **Bug fixes**
+  - fix "?" tooltips (aka. KnowMore) for interations on mobile
+  - SSO-managed schools (EDUPLACES): review guards for SSO login available and/or mandatory
+  - Manage SSO requirements for login, and display a versioning alert message when required
+
 ## 1.10.0
 
 - **New features**

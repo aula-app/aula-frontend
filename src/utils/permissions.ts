@@ -1,6 +1,6 @@
 import { RoleTypes } from '@/types/SettingsTypes';
 import { parseJwt } from './jwt';
-import { localStorageGet } from './localStorage';
+import { getAccessToken } from '@/services/session';
 
 /** User roles:
  * 10 => "guest",
@@ -12,16 +12,19 @@ import { localStorageGet } from './localStorage';
  * 44 => "principal",
  * 45 => "principal_v",
  * 50 => "admin",
- * 60 => "tech_admin"
  */
 
-export const roles = [10, 20, 30, 31, 40, 41, 44, 45, 50, 60] as Array<RoleTypes>;
+export const roles = [10, 20, 30, 31, 40, 41, 44, 45, 50] as Array<RoleTypes>;
 
 const USER_ROLES = [20, 30, 31, 40, 41, 44, 45];
 const VOTING_ROLES = [20, 31, 41, 45];
 const ADMIN = [50];
 const USERS_ADMIN = USER_ROLES.concat(ADMIN);
 
+/* N.B.: when .role is an Array, it is checked by .includes() below;
+ * when it is a Number it is compared >=, e.g.:
+ * { role: 40 } allows 41, { role: [40, 50] } doesn't.
+ */
 const permissions = {
   announcements: {
     create: { role: 50 },
@@ -109,7 +112,6 @@ const permissions = {
     profile: { role: 20 },
     access: { role: 50 },
     edit: { role: 40 },
-    hide: { role: 60 },
   },
   users: {
     addRole: { role: 50 },
@@ -128,7 +130,7 @@ const permissions = {
 export function checkPermissions(model: keyof typeof permissions, action: string, user_id?: string): boolean {
   try {
     // Check user permissions
-    const jwt = localStorageGet('token');
+    const jwt = getAccessToken();
     if (!jwt) return false;
 
     const user = parseJwt(jwt);
@@ -139,7 +141,7 @@ export function checkPermissions(model: keyof typeof permissions, action: string
 
     // Get room ID
     const location = window.location.pathname;
-    const roomMatch = location.match(/\/room\/([^\/]+)/);
+    const roomMatch = location.match(/\/room\/([^/]+)/);
     const room_id = roomMatch ? roomMatch[1] : '';
 
     const permissionRule = permissions[model][action];
@@ -186,7 +188,7 @@ export function checkPermissions(model: keyof typeof permissions, action: string
       typeof permissionRole === 'number' ? user.user_level >= permissionRole : permissionRole.includes(user.user_level);
 
     return checkSelfPermission(hasGlobalRolePermission);
-  } catch (error) {
+  } catch {
     return false;
   }
 }
